@@ -59,8 +59,16 @@ jobs:
     - name: Copy Release APK to Web Download Locations
       run: |
         mkdir -p public/download
-        cp android-webview-app/app/build/outputs/apk/release/app-release.apk public/download/MDX_Fashion.apk
-        cp android-webview-app/app/build/outputs/apk/release/app-release.apk MDX_Fashion.apk
+        APK_PATH=$(find android-webview-app/app/build/outputs/apk -name "*.apk" | grep -v "androidTest" | head -n 1)
+        echo "Found APK at: $APK_PATH"
+        if [ -z "$APK_PATH" ] || [ ! -f "$APK_PATH" ]; then
+          echo "ERROR: No APK found!"
+          find android-webview-app -name "*apk*" || true
+          exit 1
+        fi
+        cp "$APK_PATH" public/download/MDX_Fashion.apk
+        cp "$APK_PATH" MDX_Fashion.apk
+        ls -la public/download/MDX_Fashion.apk
 
     - name: Upload APK Artifact
       uses: actions/upload-artifact@v4
