@@ -1697,90 +1697,6 @@
            EXACT VIDEO PARITY MOBILE ENHANCEMENTS (Video 00:00 - 02:30 1:1)
            ===================================================================== */
 
-        /* Desktop Mobile Simulator Toggle Bar (Positioned at bottom-left to avoid obstructing header profile & cart) */
-        .m-desktop-preview-bar {
-            position: fixed;
-            bottom: 24px;
-            left: 24px;
-            z-index: 9999;
-            background: #111827;
-            color: #FFFFFF;
-            padding: 9px 18px;
-            border-radius: 30px;
-            font-size: 12.5px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
-            border: 1px solid #374151;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .m-desktop-preview-bar:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 26px rgba(0,0,0,0.45);
-        }
-        @media (max-width: 768px) {
-            .m-desktop-preview-bar { display: none !important; }
-        }
-
-        /* Desktop Force Mobile Simulator Mode */
-        body.force-mobile-view {
-            background: #18181B !important;
-            padding: 24px 0 !important;
-        }
-        body.force-mobile-view .lr-top-header,
-        body.force-mobile-view .lr-subnav-section,
-        body.force-mobile-view .banners-strip-wrap,
-        body.force-mobile-view .lr-feed-container,
-        body.force-mobile-view .scroll-top-fab {
-            display: none !important;
-        }
-        body.force-mobile-view .mobile-app-root {
-            display: block !important;
-            max-width: 430px !important;
-            min-height: 880px !important;
-            margin: 0 auto !important;
-            border-radius: 28px !important;
-            box-shadow: 0 16px 50px rgba(0,0,0,0.65) !important;
-            overflow: hidden !important;
-            position: relative !important;
-            border: 6px solid #27272A !important;
-        }
-        body.force-mobile-view .m-topbar {
-            position: sticky !important;
-            top: 0 !important;
-        }
-        body.force-mobile-view .m-bottom-tabs {
-            position: fixed !important;
-            bottom: auto !important;
-            top: auto !important;
-            max-width: 418px !important;
-            margin: 0 auto !important;
-            left: 50% !important;
-            transform: translateX(-50%) !important;
-            border-radius: 0 0 22px 22px !important;
-        }
-        body.force-mobile-view .m-pip-promo {
-            position: absolute !important;
-            right: 12px !important;
-            bottom: 74px !important;
-        }
-        body.force-mobile-view .m-call-help-btn {
-            position: absolute !important;
-            right: 14px !important;
-            bottom: 125px !important;
-        }
-        body.force-mobile-view .m-pdp-sticky-bar {
-            position: absolute !important;
-            bottom: 60px !important;
-            max-width: 418px !important;
-        }
-        body.force-mobile-view .m-center-spinner-overlay {
-            position: absolute !important;
-        }
-
         /* Center Circular Lime-Green Loading Spinner (Video 00:48, 00:52, 00:54, 01:24) */
         .m-center-spinner-overlay {
             position: fixed;
@@ -1964,12 +1880,6 @@
     </style>
 </head>
 <body>
-    <!-- Floating Desktop Simulator Mode Switcher -->
-    <div class="m-desktop-preview-bar" id="desktopPreviewBar" onclick="toggleDesktopMobileMode()">
-        <span id="dtModeIcon">📱</span>
-        <span id="dtModeText">Preview Exact Mobile App (Video 1:1)</span>
-    </div>
-
     <div id="lrToast" class="lr-toast"></div>
 
     <!-- =====================================================
@@ -3996,15 +3906,6 @@
         let currentMobileGender = 'men';
         let currentSubcatFilter = 'all';
         let previousMobileScrollPos = 0;
-
-        function toggleDesktopMobileMode() {
-            document.body.classList.toggle('force-mobile-view');
-            const isForced = document.body.classList.contains('force-mobile-view');
-            document.getElementById('dtModeIcon').textContent = isForced ? '💻' : '📱';
-            document.getElementById('dtModeText').textContent = isForced ? 'Return to Desktop View' : 'Preview Exact Mobile App (Video 1:1)';
-            showToast(isForced ? '📱 Switched to 1:1 Mobile App View!' : '💻 Returned to Desktop View');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
 
         function toggleMobileDarkDrawer(open) {
             document.getElementById('mDarkDrawer')?.classList.toggle('open', open);
