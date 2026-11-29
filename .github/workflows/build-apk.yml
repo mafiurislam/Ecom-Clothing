@@ -42,33 +42,24 @@ jobs:
     - name: Build Official Release APK
       run: |
         cd android-webview-app
-        gradle assembleRelease --stacktrace --info 2>&1 | tee ../build.log
-
-    - name: Push Build Diagnostics on Failure
-      if: failure()
-      run: |
-        git config --global user.name "github-actions[bot]"
-        git config --global user.email "github-actions[bot]@users.noreply.github.com"
-        git fetch origin || true
-        git checkout -B diagnostics
-        cp ../build.log ./build_error.log || true
-        git add -f ./build_error.log
-        git commit -m "chore: record build error log [skip ci]" || true
-        git push -f origin diagnostics || true
-
-    - name: Copy Release APK to Web Download Locations
-      run: |
+        gradle :app:assembleRelease --stacktrace --info 2>&1 | tee ../build.log
+        cd ..
+        echo "=== ALL GENERATED APKs ==="
+        find android-webview-app -name "*.apk" || true
         mkdir -p public/download
-        APK_PATH=$(find android-webview-app/app/build/outputs/apk -name "*.apk" | grep -v "androidTest" | head -n 1)
-        echo "Found APK at: $APK_PATH"
-        if [ -z "$APK_PATH" ] || [ ! -f "$APK_PATH" ]; then
-          echo "ERROR: No APK found!"
-          find android-webview-app -name "*apk*" || true
+        APK_FILE=$(find android-webview-app -name "*release*.apk" | grep -v "androidTest" | head -n 1)
+        if [ -z "$APK_FILE" ]; then
+          APK_FILE=$(find android-webview-app -name "*.apk" | grep -v "androidTest" | head -n 1)
+        fi
+        echo "Selected APK: $APK_FILE"
+        if [ -n "$APK_FILE" ] && [ -f "$APK_FILE" ]; then
+          cp -f "$APK_FILE" public/download/MDX_Fashion.apk
+          cp -f "$APK_FILE" MDX_Fashion.apk
+          ls -lh public/download/MDX_Fashion.apk
+        else
+          echo "ERROR: No release APK found!"
           exit 1
         fi
-        cp "$APK_PATH" public/download/MDX_Fashion.apk
-        cp "$APK_PATH" MDX_Fashion.apk
-        ls -la public/download/MDX_Fashion.apk
 
     - name: Upload APK Artifact
       uses: actions/upload-artifact@v4
@@ -107,11 +98,19 @@ jobs:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       continue-on-error: true
 
-    - name: Upload Failure Log
+    - name: Push Build Diagnostics on Failure
       if: failure()
-      uses: actions/upload-artifact@v4
-      with:
-        name: build-failure-diagnostic
-        path: |
-          android-webview-app/app/build/reports/
-          android-webview-app/build/
+      run: |
+        git config --global user.name "github-actions[bot]"
+        git config --global user.email "github-actions[bot]@users.noreply.github.com"
+        git fetch origin || true
+        git checkout -B diagnostics
+        echo "=== WORKSPACE LISTING ===" > build_error.log
+        find . -maxdepth 5 >> build_error.log || true
+        if [ -f build.log ]; then
+          echo "=== BUILD LOG (TAIL 300) ===" >> build_error.log
+          tail -n 300 build.log >> build_error.log
+        fi
+        git add -f build_error.log
+        git commit -m "chore: record build error log [skip ci]" || true
+        git push -f origin diagnostics || true
