@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="theme-color" content="{{ $settings['primary_color'] ?? '#D3145A' }}">
-    <title>{{ $settings['site_name'] ?? 'LimeRoad' }} - Shop Women, Men, Kids, Home & Exclusive Stories</title>
+    <meta name="theme-color" content="#111827">
+    <title>MDX Fashion - অনলাইন ফ্যাশন শপিং | শাড়ি, কুর্তি, ড্রেস ও ট্রেন্ডি পোশাক</title>
     <link rel="manifest" href="/manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1533,6 +1533,55 @@
             color: #365314;
         }
 
+        /* Floating WhatsApp Helpline Button */
+        .floating-whatsapp-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: #25D366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 18px rgba(37, 211, 102, 0.45);
+            z-index: 550;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+        }
+        .floating-whatsapp-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 24px rgba(37, 211, 102, 0.65);
+        }
+        @media (max-width: 900px) {
+            .floating-whatsapp-btn {
+                bottom: 74px;
+                right: 14px;
+                width: 48px;
+                height: 48px;
+            }
+        }
+
+        /* APK Download Pill Button */
+        .apk-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: #FFFFFF !important;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-decoration: none !important;
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+            transition: transform 0.15s;
+        }
+        .apk-pill-btn:hover {
+            transform: translateY(-1px);
+        }
+
         /* Mobile Screen Views (Home / Store / Categories / Offers / SignIn / MobilePDP) */
         .m-screen-view {
             display: none;
@@ -1883,17 +1932,23 @@
     <div id="lrToast" class="lr-toast"></div>
 
     <!-- =====================================================
-         1. EXACT LIMEROAD STICKY HEADER
+         1. MDX FASHION STICKY HEADER
          ===================================================== -->
     <header class="lr-top-header">
         <div class="lr-header-container">
             <div class="lr-header-left">
-                <a href="{{ route('home') }}" class="lr-brand-logo">{{ $settings['site_name'] ?? 'LimeRoad' }}</a>
+                <a href="{{ route('home') }}" class="lr-brand-logo" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+                    <img src="{{ asset('images/logo.png') }}" alt="MDX Fashion" style="height:44px;width:44px;object-fit:cover;border-radius:50%;border:2px solid #D4AF37;box-shadow:0 2px 6px rgba(0,0,0,0.12);">
+                    <div style="display:flex;flex-direction:column;line-height:1.15;">
+                        <span style="font-size:20px;font-weight:900;letter-spacing:0.5px;color:#111827;">MDX <span style="color:#D4AF37;">Fashion</span></span>
+                        <span style="font-size:10px;font-weight:700;color:#854D0E;">অনলাইন ফ্যাশন শপ</span>
+                    </div>
+                </a>
 
                 <nav class="lr-primary-nav" id="primaryMegaNav">
                     <!-- WOMEN -->
                     <div class="lr-nav-item has-mega">
-                        <a href="{{ route('home', ['segment' => 'women']) }}" class="lr-nav-link {{ $segment === 'women' ? 'active' : '' }}">WOMEN</a>
+                        <a href="{{ route('home', ['segment' => 'women']) }}" class="lr-nav-link {{ $segment === 'women' ? 'active' : '' }}">মহিলা</a>
                         <div class="mega-dropdown-box">
                             <div class="mega-col">
                                 <a href="{{ route('home', ['segment' => 'women', 'category' => 'women-ethnic-sets']) }}" class="mega-pill-heading">Ethnic Wear</a>
@@ -2184,77 +2239,84 @@
 
                     <!-- OFFERS -->
                     <div class="lr-nav-item no-mega">
-                        <a href="{{ route('home', ['segment' => 'offers']) }}" class="lr-nav-link offers-color {{ $segment === 'offers' ? 'active' : '' }}">OFFERS</a>
+                        <a href="{{ route('home', ['segment' => 'offers']) }}" class="lr-nav-link offers-color {{ $segment === 'offers' ? 'active' : '' }}">সেরা অফার</a>
                     </div>
 
-                    <!-- VMART -->
+                    <!-- ALL / STORE -->
                     <div class="lr-nav-item no-mega">
-                        <a href="{{ route('home', ['segment' => 'all']) }}" class="lr-nav-link vmart-color {{ $segment === 'all' ? 'active' : '' }}">VMART</a>
+                        <a href="{{ route('home', ['segment' => 'all']) }}" class="lr-nav-link vmart-color {{ $segment === 'all' ? 'active' : '' }}">সকল কালেকশন</a>
                     </div>
                 </nav>
             </div>
 
-            <!-- Right 4 Utility Icons: SCRAPBOOK | SEARCH | CART | PROFILE -->
-            <div class="lr-header-right">
+            <!-- Right 4 Utility Icons: SCRAPBOOK | SEARCH | CART | PROFILE + APK Download -->
+            <div class="lr-header-right" style="display:flex;align-items:center;gap:14px;">
+                <a href="{{ asset('download/MDX_Fashion.apk') }}" download="MDX_Fashion.apk" class="apk-pill-btn" title="Android APK সরাসরি ডাউনলোড করুন">
+                    <span>📲</span> <span>অ্যাপ ডাউনলোড (APK)</span>
+                </a>
+
                 <button type="button" class="lr-util-item" onclick="openScrapbookModal()">
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="#212121"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/></svg>
-                    <span class="u-label">SCRAPBOOK</span>
+                    <span class="u-label">লুকস</span>
                 </button>
 
                 <button type="button" class="lr-util-item" onclick="toggleSearchBar()">
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="2.2"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.35" y2="16.35"/></svg>
-                    <span class="u-label">SEARCH</span>
+                    <span class="u-label">অনুসন্ধান</span>
                 </button>
 
                 <button type="button" class="lr-util-item" onclick="openCartSheet()">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="#212121"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
                     <span class="util-badge" id="cartBadge">0</span>
-                    <span class="u-label">CART</span>
+                    <span class="u-label">ব্যাগ</span>
                 </button>
 
                 <!-- PROFILE Popover -->
                 <div class="profile-popover-wrap" id="profileWrap">
                     <button type="button" class="lr-util-item" onclick="document.getElementById('profileWrap').classList.toggle('open')">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="#212121"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-                        <span class="u-label">PROFILE</span>
+                        <span class="u-label">প্রোফাইল</span>
                     </button>
 
                     <div class="profile-popover">
-                        <div class="pp-welcome" id="userWelcomeTitle">WELCOME!</div>
-                        <div class="pp-sub" id="userWelcomeSub">To view account details</div>
-                        <button type="button" class="pp-login-btn" id="userLoginBtn" onclick="openLoginModal()">LOGIN</button>
+                        <div class="pp-welcome" id="userWelcomeTitle">স্বাগতম!</div>
+                        <div class="pp-sub" id="userWelcomeSub">অ্যাকাউন্ট ও অর্ডার দেখতে</div>
+                        <button type="button" class="pp-login-btn" id="userLoginBtn" onclick="openLoginModal()">লগইন করুন</button>
 
                         <div class="pp-divider"></div>
                         <ul class="pp-links">
-                            <li><button type="button" onclick="openProfileOrdersSheet()">ORDERS</button></li>
-                            <li><button type="button" onclick="openProfileOrdersSheet()">RETURN REPLACEMENT</button></li>
-                            <li><button type="button" onclick="openProfileOrdersSheet()">LR CREDITS</button></li>
+                            <li><button type="button" onclick="openProfileOrdersSheet()">আমার অর্ডারসমূহ</button></li>
+                            <li><button type="button" onclick="openProfileOrdersSheet()">রিটার্ন ও পরিবর্তন</button></li>
+                            <li><button type="button" onclick="openProfileOrdersSheet()">এমডিএক্স পয়েন্ট ও অফার</button></li>
                         </ul>
 
                         <div class="pp-divider"></div>
+                        <div style="background:#F9FAFB;padding:10px 12px;border-radius:6px;margin:4px 0 10px;font-size:11.5px;border:1px solid #E5E7EB;">
+                            <div style="font-weight:700;color:#111827;margin-bottom:4px;">গ্রাহক সহায়তা ও হেল্পলাইন:</div>
+                            <div style="color:#374151;margin-bottom:3px;">📞 ফোন: <b>+৯১ ৯৮৮৩৩ ৯৮৮৪২</b></div>
+                            <div style="color:#16A34A;margin-bottom:3px;">💬 হোয়াটসঅ্যাপ: <b>৯৮৮৩৩ ৯৮৮৪২</b></div>
+                            <div style="color:#4B5563;">✉️ ইমেল: <b>ska903138@gmail.com</b></div>
+                        </div>
+
                         <ul class="pp-links">
-                            <li><button type="button" onclick="showToast('📞 Customer Care: {{ $settings['support_phone'] ?? '+91 124-6633000' }}')">CUSTOMER SUPPORT</button></li>
-                            <li><button type="button" onclick="openWishlistSheet()">FAQ & HELP / WISHLIST (<span id="wishlistBadge">0</span>)</button></li>
-                            <li><a href="{{ route('admin.dashboard') }}" style="color:var(--lr-pink);font-weight:700;">⚙️ ADMIN DASHBOARD</a></li>
+                            <li><button type="button" onclick="openWishlistSheet()">❤️ পছন্দের তালিকা (<span id="wishlistBadge">0</span>)</button></li>
+                            <li><a href="{{ route('admin.dashboard') }}" style="color:var(--lr-pink);font-weight:700;">⚙️ অ্যাডমিন ড্যাশবোর্ড</a></li>
                         </ul>
-
-                        <div class="pp-divider"></div>
-                        <button type="button" class="pp-hindi-pill" onclick="showToast('Language preference updated')">हिन्दी</button>
                     </div>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Background Dimmer for Mega Menu (Hovering blank display immediately closes Mega Menu) -->
+    <!-- Background Dimmer for Mega Menu -->
     <div class="mega-page-dimmer" id="megaPageDimmer"></div>
 
     <!-- Search Overlay -->
     <div class="search-modal-bar" id="searchModalBar">
         <form action="{{ route('home') }}" method="GET" style="width:100%;max-width:720px;display:flex;gap:10px;">
             <input type="hidden" name="segment" value="{{ $segment }}">
-            <input type="text" name="q" id="topSearchInput" value="{{ $search }}" placeholder="Search for Kurtas, Sarees, Tops, Dresses, Jeans, Brands or Stories..." class="form-input" style="margin:0;height:42px;font-size:14px;">
-            <button type="submit" class="btn-fill-pink" style="flex:0 0 120px;height:42px;padding:0;">SEARCH</button>
+            <input type="text" name="q" id="topSearchInput" value="{{ $search }}" placeholder="পোশাক, শাড়ি, কুর্তি, জিন্স, জামা বা ব্র্যান্ড খুঁজুন..." class="form-input" style="margin:0;height:42px;font-size:14px;">
+            <button type="submit" class="btn-fill-pink" style="flex:0 0 120px;height:42px;padding:0;">অনুসন্ধান</button>
             <button type="button" onclick="toggleSearchBar()" style="border:none;background:#F3F4F6;width:42px;height:42px;border-radius:5px;cursor:pointer;font-size:16px;">✕</button>
         </form>
     </div>
@@ -2265,19 +2327,19 @@
          ===================================================== -->
     <section class="lr-subnav-section">
         <div class="sub-gender-tabs">
-            <a href="{{ route('home', ['segment' => 'women']) }}" class="sub-gender-tab {{ $segment === 'women' ? 'active' : '' }}">WOMEN</a>
-            <a href="{{ route('home', ['segment' => 'men']) }}" class="sub-gender-tab {{ $segment === 'men' ? 'active' : '' }}">MEN</a>
-            <a href="{{ route('home', ['segment' => 'kids', 'category' => 'kids-girls-dresses']) }}" class="sub-gender-tab {{ ($activeCategory && $activeCategory->slug === 'kids-girls-dresses') ? 'active' : '' }}">GIRLS</a>
-            <a href="{{ route('home', ['segment' => 'kids', 'category' => 'kids-boys-sets']) }}" class="sub-gender-tab {{ ($activeCategory && $activeCategory->slug === 'kids-boys-sets') ? 'active' : '' }}">BOYS</a>
+            <a href="{{ route('home', ['segment' => 'women']) }}" class="sub-gender-tab {{ $segment === 'women' ? 'active' : '' }}">মহিলা</a>
+            <a href="{{ route('home', ['segment' => 'men']) }}" class="sub-gender-tab {{ $segment === 'men' ? 'active' : '' }}">পুরুষ</a>
+            <a href="{{ route('home', ['segment' => 'kids', 'category' => 'kids-girls-dresses']) }}" class="sub-gender-tab {{ ($activeCategory && $activeCategory->slug === 'kids-girls-dresses') ? 'active' : '' }}">মেয়েদের কালেকশন</a>
+            <a href="{{ route('home', ['segment' => 'kids', 'category' => 'kids-boys-sets']) }}" class="sub-gender-tab {{ ($activeCategory && $activeCategory->slug === 'kids-boys-sets') ? 'active' : '' }}">ছেলেদের কালেকশন</a>
         </div>
 
         <div class="bubbles-row-wrap">
             <div class="my-feed-bubble-group">
                 <a href="{{ route('home', ['segment' => $segment]) }}" class="my-feed-item">
                     <div class="my-circle">
-                        <div class="my-circle-inner">MY</div>
+                        <div class="my-circle-inner" style="font-size:11px;font-weight:900;">MDX</div>
                     </div>
-                    <span class="bubble-label" style="margin-top:6px;">MY FEED</span>
+                    <span class="bubble-label" style="margin-top:6px;">আমার ফিড</span>
                 </a>
                 <div class="my-vertical-divider"></div>
             </div>
@@ -2306,12 +2368,12 @@
             <div class="promo-banner-card" onclick="window.location.href='{{ route('home', ['segment' => 'women', 'category' => $bFirst->link_category ?? 'women-bottoms']) }}'">
                 <img src="{{ $bFirst->image }}" alt="{{ $bFirst->title }}" class="banner-bg-img">
                 <div class="banner-left-overlay">
-                    <div class="b-pink-title">Bottomwear</div>
-                    <div class="b-white-title">For Every Mood</div>
-                    <div class="b-sub">{{ $bFirst->subtitle ?: 'Jeans | Trousers | Skirts | Shorts & more' }}</div>
+                    <div class="b-pink-title">বটমওয়্যার কালেকশন</div>
+                    <div class="b-white-title">প্রতিটি দিনের সেরা লুক</div>
+                    <div class="b-sub">{{ $bFirst->subtitle ?: 'জিন্স | ট্রাউজার | স্কার্ট | শর্টস ও আরও অনেক' }}</div>
                     <div class="banner-pink-box">
-                        <b>15% OFF</b>
-                        <span>on prepaid orders</span>
+                        <b>১৫% ছাড়</b>
+                        <span>কুপন কোড: MDX15</span>
                     </div>
                 </div>
                 <div class="banner-dots">
@@ -2327,14 +2389,14 @@
             @php $bSecond = $banners->skip(1)->first() ?? $bFirst; @endphp
             <div class="promo-banner-card" style="background:#ECEFF1;" onclick="window.location.href='{{ route('home', ['segment' => 'women', 'category' => $bSecond->link_category ?? 'women-tops']) }}'">
                 <img src="{{ $bSecond->image }}" alt="{{ $bSecond->title }}" class="banner-bg-img" style="width:68%;">
-                <div style="position:absolute;top:0;right:0;bottom:0;width:36%;background:rgba(245,245,245,0.96);padding:14px 12px;display:flex;flex-direction:column;justify-content:center;text-align:right;">
-                    <div style="font-size:24px;font-weight:900;color:#BC7A6B;line-height:0.95;">MOVE</div>
-                    <div style="font-size:24px;font-weight:900;color:#4E241E;line-height:1;">MORE</div>
-                    <div style="font-size:11.5px;font-weight:700;color:#212121;margin-top:2px;">Sweat Better</div>
+                <div style="position:absolute;top:0;right:0;bottom:0;width:38%;background:rgba(245,245,245,0.96);padding:14px 12px;display:flex;flex-direction:column;justify-content:center;text-align:right;">
+                    <div style="font-size:22px;font-weight:900;color:#BC7A6B;line-height:0.95;">MDX</div>
+                    <div style="font-size:22px;font-weight:900;color:#4E241E;line-height:1;">TRENDS</div>
+                    <div style="font-size:11px;font-weight:700;color:#212121;margin-top:2px;">দৈনন্দিন সেরা স্টাইল</div>
                     <div style="width:34px;height:3px;background:#212121;margin:7px 0 7px auto;"></div>
-                    <div style="font-size:9px;color:#555;line-height:1.3;">Sportswear for Your<br>Everyday Hustle</div>
-                    <div style="font-size:8.5px;color:#777;margin-top:7px;">Starting From</div>
-                    <div style="font-size:20px;font-weight:900;color:#000;line-height:1;">₹249</div>
+                    <div style="font-size:9.5px;color:#555;line-height:1.3;">সহজ ক্যাশ অন ডেলিভারি<br>ও ফ্রি রিটার্ন</div>
+                    <div style="font-size:8.5px;color:#777;margin-top:7px;">শুরু মাত্র</div>
+                    <div style="font-size:20px;font-weight:900;color:#000;line-height:1;">₹২৪৯</div>
                 </div>
             </div>
         </div>
@@ -2343,19 +2405,17 @@
 
     <!-- =====================================================
          4. MAIN 4-COLUMN FEED CONTAINER
-            ALL CARDS IN EXACT 4-PHOTO COLLAGE STYLE FROM SCREENSHOT!
-            (Strictly Contained Inside 1180px Main Container)
          ===================================================== -->
     <main class="lr-feed-container">
 
         @if($activeCategory || $search || $brandFilter || $priceFilter)
             <div style="background:#FFFFFF;padding:11px 16px;border-radius:6px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;border:1px solid #E4E4E4;font-size:12.5px;">
                 <div>
-                    Showing:
-                    <b style="color:var(--lr-pink);">{{ $activeCategory ? $activeCategory->name : ($brandFilter ?: ($search ? "\"$search\"" : 'Filtered Collection')) }}</b>
-                    ({{ $products->count() }} Styles)
+                    প্রদর্শিত হচ্ছে:
+                    <b style="color:var(--lr-pink);">{{ $activeCategory ? $activeCategory->name : ($brandFilter ?: ($search ? "\"$search\"" : 'ফিল্টার করা কালেকশন')) }}</b>
+                    ({{ $products->count() }} টি আইটেম)
                 </div>
-                <a href="{{ route('home', ['segment' => $segment]) }}" style="color:var(--lr-pink);font-weight:700;text-decoration:none;">← Show All Stories</a>
+                <a href="{{ route('home', ['segment' => $segment]) }}" style="color:var(--lr-pink);font-weight:700;text-decoration:none;">← সব কালেকশন দেখুন</a>
             </div>
         @endif
 
@@ -2494,155 +2554,205 @@
         </div>
     </main>
 
+    <!-- Desktop Footer with Contact, WhatsApp & APK Download -->
+    <footer style="background:#111827;color:#F9FAFB;padding:48px 24px 32px;margin-top:60px;border-top:2px solid #D4AF37;">
+        <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:36px;">
+            <div>
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+                    <img src="{{ asset('images/logo.png') }}" alt="MDX Fashion" style="width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37;">
+                    <div>
+                        <div style="font-size:22px;font-weight:900;letter-spacing:0.5px;">MDX <span style="color:#D4AF37;">Fashion</span></div>
+                        <div style="font-size:11px;color:#D4AF37;font-weight:700;">আপনার পছন্দের অনলাইন ফ্যাশন শপ</div>
+                    </div>
+                </div>
+                <p style="font-size:13px;line-height:1.7;color:#D1D5DB;margin-bottom:18px;">
+                    MDX Fashion হল আপনার নিজস্ব ফ্যাশন শপ। শাড়ি, কুর্তি, পোশাক, ছেলেদের ও বাচ্চাদের সেরা কালেকশন এখন হাতের মুঠোয় সহজ ক্যাশ অন ডেলিভারিতে।
+                </p>
+                <a href="{{ asset('download/MDX_Fashion.apk') }}" download="MDX_Fashion.apk" class="apk-pill-btn" style="padding:10px 18px;font-size:13px;">
+                    📲 Android APK ডাউনলোড করুন
+                </a>
+            </div>
+
+            <div>
+                <h4 style="font-size:15px;color:#D4AF37;margin-bottom:14px;font-weight:800;">ক্যাটাগরি সমূহ</h4>
+                <ul style="list-style:none;padding:0;font-size:13px;line-height:2.2;color:#9CA3AF;">
+                    <li><a href="{{ route('home', ['segment' => 'women']) }}" style="color:inherit;text-decoration:none;">মহিলাদের পোশাক</a></li>
+                    <li><a href="{{ route('home', ['segment' => 'men']) }}" style="color:inherit;text-decoration:none;">পুরুষদের পোশাক</a></li>
+                    <li><a href="{{ route('home', ['segment' => 'kids']) }}" style="color:inherit;text-decoration:none;">বাচ্চাদের পোশাক</a></li>
+                    <li><a href="{{ route('home', ['segment' => 'home']) }}" style="color:inherit;text-decoration:none;">হোম ও ঘর সাজানো</a></li>
+                    <li><a href="{{ route('home', ['segment' => 'offers']) }}" style="color:inherit;text-decoration:none;">বিশেষ অফার ও ছাড়</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 style="font-size:15px;color:#D4AF37;margin-bottom:14px;font-weight:800;">আমাদের সেবাসমূহ</h4>
+                <ul style="list-style:none;padding:0;font-size:13px;line-height:2.2;color:#9CA3AF;">
+                    <li>✓ ক্যাশ অন ডেলিভারি (COD)</li>
+                    <li>✓ সম্পূর্ণ ফ্রি হোম ডেলিভারি</li>
+                    <li>✓ ৭ দিনে সহজ রিটার্ন ও পরিবর্তন</li>
+                    <li>✓ ১০০% কোয়ালিটি নিশ্চয়তা</li>
+                    <li>✓ দ্রুততম ডেলিভারি সার্ভিস</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 style="font-size:15px;color:#D4AF37;margin-bottom:14px;font-weight:800;">যোগাযোগ ও হেল্পলাইন</h4>
+                <div style="font-size:13px;line-height:1.9;color:#D1D5DB;">
+                    <div style="margin-bottom:8px;">
+                        <span style="color:#D4AF37;font-weight:700;">📞 ফোন:</span> 
+                        <a href="tel:9883398842" style="color:#fff;text-decoration:none;font-weight:700;">+৯১ ৯৮৮৩৩ ৯৮৮৪২</a>
+                    </div>
+                    <div style="margin-bottom:8px;">
+                        <span style="color:#22C55E;font-weight:700;">💬 হোয়াটসঅ্যাপ:</span> 
+                        <a href="https://wa.me/919883398842?text=নমস্কার,%20MDX%20Fashion%20থেকে%20কেনাকাটার%20জন্য%20যোগাযোগ%20করছি" target="_blank" style="color:#22C55E;text-decoration:none;font-weight:700;">৯৮৮৩৩ ৯৮৮৪২</a>
+                    </div>
+                    <div style="margin-bottom:8px;">
+                        <span style="color:#93C5FD;font-weight:700;">✉️ ইমেল:</span> 
+                        <a href="mailto:ska903138@gmail.com" style="color:#93C5FD;text-decoration:none;">ska903138@gmail.com</a>
+                    </div>
+                    <div style="margin-top:14px;">
+                        <a href="{{ route('admin.dashboard') }}" style="color:#D4AF37;font-size:12px;font-weight:700;text-decoration:none;">⚙️ অ্যাডমিন লগইন</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div style="max-width:1240px;margin:32px auto 0;padding-top:20px;border-top:1px solid #1F2937;text-align:center;font-size:12px;color:#6B7280;">
+            © ২০২৬ MDX Fashion. সর্বস্বত্ব সংরক্ষিত।
+        </div>
+    </footer>
+
     <!-- Floating Bottom-Right Scroll-To-Top Button -->
     <button type="button" class="scroll-top-fab" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"/></svg>
     </button>
 
     <!-- =====================================================================
-         EXACT LIMEROAD MOBILE APP INTERFACE (MATCHING VIDEO 00:00 - 02:30 1:1)
-         Visible automatically on mobile screens & Android/iOS WebView!
+         MDX FASHION MOBILE APP INTERFACE (MATCHING EXACT VIDEO 1:1)
          ===================================================================== -->
-        <div class="mobile-app-root" id="mobileAppRoot">
+    <div class="mobile-app-root" id="mobileAppRoot">
 
-        <!-- Center Circular Lime-Green Loading Spinner (Video 00:48, 00:52, 00:54, 01:24) -->
+        <!-- Center Circular Lime-Green Loading Spinner -->
         <div class="m-center-spinner-overlay" id="mCenterSpinner">
             <div class="m-lime-spinner"></div>
         </div>
 
-        <!-- 1. DARK CHARCOAL LEFT HAMBURGER DRAWER (Video 00:56 - 01:01) -->
+        <!-- 1. DARK CHARCOAL LEFT HAMBURGER DRAWER -->
         <div class="m-dark-drawer-backdrop" id="mDarkDrawer" onclick="toggleMobileDarkDrawer(false)">
             <div class="m-dark-drawer" onclick="event.stopPropagation()">
                 <div class="m-dd-header">
                     <div style="display:flex;align-items:center;gap:12px;">
-                        <div class="m-dd-avatar">LR</div>
+                        <img src="{{ asset('images/logo.png') }}" alt="MDX" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:1.5px solid #D4AF37;">
                         <div>
-                            <div style="font-size:13px;font-weight:800;letter-spacing:0.4px;" id="mDrawerWelcome">WELCOME</div>
-                            <button type="button" onclick="toggleMobileDarkDrawer(false);switchMobileTab('signin')" style="background:none;border:none;color:#84CC16;font-size:13px;font-weight:700;padding:0;cursor:pointer;display:flex;align-items:center;gap:3px;" id="mDrawerSignBtn">
-                                Sign in / Sign up <span style="font-size:12px;">❯</span>
+                            <div style="font-size:14px;font-weight:800;letter-spacing:0.4px;" id="mDrawerWelcome">স্বাগতম, প্রিয় গ্রাহক</div>
+                            <button type="button" onclick="toggleMobileDarkDrawer(false);switchMobileTab('signin')" style="background:none;border:none;color:#D4AF37;font-size:12px;font-weight:700;padding:0;cursor:pointer;display:flex;align-items:center;gap:3px;" id="mDrawerSignBtn">
+                                লগইন বা রেজিস্টার করুন <span style="font-size:12px;">❯</span>
                             </button>
                         </div>
                     </div>
                     <button type="button" onclick="toggleMobileDarkDrawer(false)" style="background:none;border:none;color:#9CA3AF;font-size:22px;cursor:pointer;line-height:1;padding:4px;">✕</button>
                 </div>
 
+                <div style="background:#1F2937;margin:12px;padding:12px;border-radius:8px;border:1px solid #374151;">
+                    <div style="font-size:11.5px;font-weight:800;color:#D4AF37;margin-bottom:6px;">MDX হেল্পলাইন ও সহায়তা:</div>
+                    <a href="tel:9883398842" style="display:flex;align-items:center;gap:8px;color:#F3F4F6;font-size:12px;text-decoration:none;margin-bottom:6px;">
+                        📞 <span>ফোন: <b>+৯১ ৯৮৮৩৩ ৯৮৮৪২</b></span>
+                    </a>
+                    <a href="https://wa.me/919883398842?text=নমস্কার,%20MDX%20Fashion%20থেকে%20কেনাকাটার%20জন্য%20যোগাযোগ%20করছি" target="_blank" style="display:flex;align-items:center;gap:8px;color:#22C55E;font-size:12px;text-decoration:none;margin-bottom:6px;">
+                        💬 <span>হোয়াটসঅ্যাপ: <b>৯৮৮৩৩ ৯৮৮৪২</b></span>
+                    </a>
+                    <a href="mailto:ska903138@gmail.com" style="display:flex;align-items:center;gap:8px;color:#93C5FD;font-size:11.5px;text-decoration:none;">
+                        ✉️ <span>ইমেল: <b>ska903138@gmail.com</b></span>
+                    </a>
+                </div>
+
+                <a href="{{ asset('download/MDX_Fashion.apk') }}" download="MDX_Fashion.apk" class="m-dd-item" style="background:#065F46;color:#34D399;font-weight:800;border-radius:8px;margin:8px 12px;padding:12px 14px;">
+                    <span class="m-dd-item-left"><span class="m-dd-circle-icon">📲</span><span>মোবাইল অ্যাপ ডাউনলোড (APK)</span></span><span>⬇</span>
+                </a>
+
                 <div style="padding-bottom:24px;">
                     <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);openProfileOrdersSheet()">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon" style="color:#65A30D;font-family:Georgia,serif;">LR</span><span>LR Orders/Help</span></span><span>❯</span>
-                    </button>
-                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);openProfileOrdersSheet()">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon" style="color:#65A30D;font-family:Georgia,serif;">LR</span><span>LR Credits</span></span><span>❯</span>
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon" style="color:#D4AF37;font-weight:800;">📦</span><span>আমার অর্ডারসমূহ ও ট্র্যাক</span></span><span>❯</span>
                     </button>
                     <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);switchMobileTab('offers')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🎁</span><span>My Rewards & Coupons</span></span><span>❯</span>
-                    </button>
-                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);switchMobileTab('store')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🏬</span><span>V-Mart Store</span></span><span>❯</span>
-                    </button>
-                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);switchMobileTab('store')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🛍️</span><span>V-Mart Exclusive</span></span><span>❯</span>
-                    </button>
-                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);switchMobileGender('men')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">👔</span><span>Shop Men's Wear</span></span><span>❯</span>
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🎁</span><span>সেরা অফার ও ছাড়</span></span><span>❯</span>
                     </button>
                     <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);switchMobileGender('women')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">👗</span><span>Shop Women's Wear</span></span><span>❯</span>
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">👗</span><span>মহিলাদের ফ্যাশন শপ</span></span><span>❯</span>
                     </button>
-                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);filterSubcategory('men-winter')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🧥</span><span>Shop Winter</span></span><span>❯</span>
+                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);switchMobileGender('men')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">👔</span><span>পুরুষদের ফ্যাশন শপ</span></span><span>❯</span>
+                    </button>
+                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);switchMobileGender('girls')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">👧</span><span>মেয়েদের পোশাক</span></span><span>❯</span>
                     </button>
                     <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);switchMobileGender('boys')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🧒</span><span>Shop Kids' Wear</span></span><span>❯</span>
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🧒</span><span>ছেলেদের পোশাক</span></span><span>❯</span>
                     </button>
-                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);showToast('🏠 Home Decor Section')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🏠</span><span>Shop Home</span></span><span>❯</span>
+                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);showToast('🏠 হোম ও ঘর সাজানোর কালেকশন')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🏠</span><span>হোম ও ঘর সাজানো</span></span><span>❯</span>
                     </button>
-                    <button type="button" class="m-dd-item" onclick="shareOnWhatsApp('Download the LimeRoad Fashion App!')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">⊶</span><span>Share App</span></span><span>❯</span>
+                    <button type="button" class="m-dd-item" onclick="shareOnWhatsApp('MDX Fashion থেকে কেনাকাটা করুন! ক্যাশ অন ডেলিভারি ও ফ্রি রিটার্ন!')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">⊶</span><span>অ্যাপ বন্ধুদের শেয়ার করুন</span></span><span>❯</span>
                     </button>
-                    <button type="button" class="m-dd-item" onclick="showToast('⭐ Thank you for rating LimeRoad 5 Stars!')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">★</span><span>Rate App</span></span><span>❯</span>
+                    <button type="button" class="m-dd-item" onclick="showToast('✓ ৭ দিনে সহজ রিটার্ন ও এক্সচেঞ্জ সুবিধা')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🔄</span><span>রিটার্ন পলিসি (৭ দিন)</span></span><span>❯</span>
                     </button>
-                    <button type="button" class="m-dd-item" onclick="showToast('📞 Support: +91 124-6633000')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">?</span><span>Customer Support</span></span><span>❯</span>
-                    </button>
-                    <button type="button" class="m-dd-item" onclick="showToast('✉️ Email: customercare@limeroad.com')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">?</span><span>Contact Us</span></span><span>❯</span>
-                    </button>
-                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);openProfileOrdersSheet()">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">?</span><span>FAQ</span></span><span>❯</span>
-                    </button>
-                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);showToast('LimeRoad Terms of Use')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">?</span><span>Terms of Use</span></span><span>❯</span>
-                    </button>
-                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);showToast('LimeRoad Privacy Policy')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">?</span><span>Privacy Policy</span></span><span>❯</span>
-                    </button>
-                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);showToast('Easy 7-Day Return Policy')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">?</span><span>Return Policy</span></span><span>❯</span>
-                    </button>
-                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);showToast('LimeRoad Disclaimer')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">?</span><span>Disclaimer</span></span><span>❯</span>
-                    </button>
-                    <a href="{{ route('admin.dashboard') }}" class="m-dd-item" style="color:#84CC16;">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">⚙️</span><span>Admin Control Panel</span></span><span>❯</span>
+                    <a href="{{ route('admin.dashboard') }}" class="m-dd-item" style="color:#D4AF37;">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">⚙️</span><span>অ্যাডমিন ড্যাশবোর্ড</span></span><span>❯</span>
                     </a>
-                    <div style="padding:16px;font-size:12.5px;color:#9CA3AF;">© LimeRoad</div>
+                    <div style="padding:16px;font-size:12px;color:#9CA3AF;text-align:center;">© ২০২৬ MDX Fashion. সর্বস্বত্ব সংরক্ষিত।</div>
                 </div>
             </div>
         </div>
 
         <!-- =====================================================
-             SCREEN A: MOBILE HOME SCREEN (Video 00:00 - 01:32, 01:50 - 02:08)
+             SCREEN A: MOBILE HOME SCREEN
              ===================================================== -->
         <div id="mScreen-home" class="m-screen-view active">
-            <!-- Top App Bar (00:00 - 00:05) -->
+            <!-- Top App Bar -->
             <div class="m-topbar">
                 <div class="m-topbar-left">
                     <button type="button" class="m-MenuBtn" onclick="toggleMobileDarkDrawer(true)" aria-label="Menu">
                         <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
                     </button>
-                    <a href="javascript:void(0)" onclick="switchMobileTab('home');switchMobileGender('men')" class="m-logo-stack">
-                        <span class="m-logo-title"><span style="color:#84CC16;">Lime</span>Road</span>
-                        <span class="m-logo-sub">A V-Mart Retail Enterprise</span>
+                    <a href="javascript:void(0)" onclick="switchMobileTab('home');switchMobileGender('men')" class="m-logo-stack" style="display:flex;align-items:center;gap:8px;text-decoration:none;">
+                        <img src="{{ asset('images/logo.png') }}" alt="MDX Fashion" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:1.5px solid #D4AF37;">
+                        <div style="display:flex;flex-direction:column;line-height:1.1;">
+                            <span class="m-logo-title" style="font-size:16px;font-weight:900;color:#111827;letter-spacing:0.5px;">MDX <span style="color:#D4AF37;">Fashion</span></span>
+                            <span class="m-logo-sub" style="font-size:9.5px;font-weight:700;color:#854D0E;">অনলাইন ফ্যাশন শপ</span>
+                        </div>
                     </a>
                 </div>
                 <div class="m-topbar-right">
-                    <button type="button" class="m-icon-btn" onclick="openWishlistSheet()" title="Wishlist">
-                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    <a href="{{ asset('download/MDX_Fashion.apk') }}" download="MDX_Fashion.apk" style="background:#10B981;color:#fff;font-size:10px;font-weight:800;padding:4px 8px;border-radius:12px;text-decoration:none;display:flex;align-items:center;gap:3px;">
+                        📲 APK
+                    </a>
+                    <button type="button" class="m-icon-btn" onclick="openWishlistSheet()" title="পছন্দের তালিকা">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                         <span class="m-wish-badge" id="mWishBadge">0</span>
                     </button>
-                    <button type="button" class="m-icon-btn" onclick="showToast('🔔 Autumn-Winter ’25 Collection Live!')" title="Notifications">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                        <span class="m-notif-dot"></span>
+                    <button type="button" class="m-icon-btn" onclick="openCartSheet()" title="ব্যাগ">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                        <span class="m-wish-badge" id="mTopCartBadge" style="background:#D4AF37;">0</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Rounded Pill Search Bar with Mic, Camera & QR Scanner (Video 00:00 - 00:04) -->
+            <!-- Rounded Pill Search Bar -->
             <div class="m-search-wrap" style="display:flex;align-items:center;gap:8px;">
                 <div class="m-search-pill" style="flex:1;">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.35" y2="16.35"/></svg>
-                    <input type="text" id="mSearchInput" placeholder="Search for products, bra..." oninput="handleMobileSearch(this.value)">
-                    <button type="button" class="m-icon-btn" onclick="showToast('🎤 Voice Search Listening...')" title="Voice Search">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-                    </button>
-                    <div class="m-s-divider"></div>
-                    <button type="button" class="m-icon-btn" onclick="showToast('📷 Visual Camera Search')" title="Camera Search">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                    </button>
+                    <input type="text" id="mSearchInput" placeholder="পোশাক, শাড়ি, কুর্তি, জিন্স খুঁজুন..." oninput="handleMobileSearch(this.value)">
                 </div>
-                <button type="button" onclick="showToast('🔍 QR & Barcode Scanner Ready')" style="background:none;border:none;padding:4px;cursor:pointer;color:#374151;" title="Barcode / QR Scanner">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="8" x2="7" y2="16"/><line x1="10.5" y1="8" x2="10.5" y2="16"/><line x1="14" y1="8" x2="14" y2="16"/><line x1="17" y1="8" x2="17" y2="16"/></svg>
-                </button>
             </div>
 
-            <!-- Gender Tabs Bar: Women | Men | Girls | Boys (Video 00:00, 00:48, 00:52, 00:54) -->
+            <!-- Gender Tabs Bar: Women | Men | Girls | Boys -->
             <div class="m-gender-bar">
-                <button type="button" class="m-gender-pill" id="mGTab-women" onclick="switchMobileGender('women')">Women</button>
-                <button type="button" class="m-gender-pill active" id="mGTab-men" onclick="switchMobileGender('men')">Men</button>
-                <button type="button" class="m-gender-pill" id="mGTab-girls" onclick="switchMobileGender('girls')">Girls</button>
-                <button type="button" class="m-gender-pill" id="mGTab-boys" onclick="switchMobileGender('boys')">Boys</button>
+                <button type="button" class="m-gender-pill" id="mGTab-women" onclick="switchMobileGender('women')">মহিলা</button>
+                <button type="button" class="m-gender-pill active" id="mGTab-men" onclick="switchMobileGender('men')">পুরুষ</button>
+                <button type="button" class="m-gender-pill" id="mGTab-girls" onclick="switchMobileGender('girls')">মেয়েরা</button>
+                <button type="button" class="m-gender-pill" id="mGTab-boys" onclick="switchMobileGender('boys')">ছেলেরা</button>
             </div>
 
             <!-- Sub-Category Avatar Row (All, Winter, Sweatshirts, Shackets, Jeans) -->
@@ -3045,38 +3155,38 @@
             </div>
         </div>
 
-        <!-- Sticky 5-Tab Mobile App Bottom Navigation Bar: Home | Store | Categories | Offers | Bag -->
+        <!-- Sticky 5-Tab Mobile App Bottom Navigation Bar: হোম | স্টোর | ক্যাটাগরি | অফার | ব্যাগ -->
         <nav class="m-bottom-tabs">
             <button type="button" class="m-btab active" id="mTabBtn-home" onclick="switchMobileTab('home')">
                 <span class="m-btab-icon-pill">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                 </span>
-                <span>Home</span>
+                <span>হোম</span>
             </button>
             <button type="button" class="m-btab" id="mTabBtn-store" onclick="switchMobileTab('store')">
                 <span class="m-btab-icon-pill">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg>
                 </span>
-                <span>Store</span>
+                <span>স্টোর</span>
             </button>
             <button type="button" class="m-btab" id="mTabBtn-categories" onclick="switchMobileTab('categories')">
                 <span class="m-btab-icon-pill">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
                 </span>
-                <span>Categories</span>
+                <span>ক্যাটাগরি</span>
             </button>
             <button type="button" class="m-btab" id="mTabBtn-offers" onclick="switchMobileTab('offers')">
                 <span class="m-btab-icon-pill">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="9" y1="15" x2="15" y2="9"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg>
                 </span>
-                <span>Offers</span>
+                <span>অফার</span>
             </button>
             <button type="button" class="m-btab" id="mTabBtn-bag" onclick="openCartSheet()">
                 <span class="m-btab-icon-pill" style="position:relative;">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                     <span class="util-badge" id="mNavCartBadge" style="position:absolute;top:-4px;right:-4px;display:none;">0</span>
                 </span>
-                <span>Bag</span>
+                <span>ব্যাগ</span>
             </button>
         </nav>
     </div>
@@ -3084,12 +3194,12 @@
     
 
     <!-- =====================================================
-         STORY COLLECTION DRAWER (OPENS WHEN CLICKING +27 STORY CARD)
+         STORY COLLECTION DRAWER
          ===================================================== -->
     <div class="drawer-backdrop" id="storyCollectionModal" onclick="closeModal('storyCollectionModal')">
         <div class="drawer-sheet" onclick="event.stopPropagation()">
             <div class="sheet-header">
-                <h4 id="storyModalTitle">LIMEROAD EXCLUSIVE STORY</h4>
+                <h4 id="storyModalTitle">MDX এক্সক্লুসিভ কালেকশন</h4>
                 <button type="button" class="close-x" onclick="closeModal('storyCollectionModal')">✕</button>
             </div>
             <div id="storyModalBody" style="padding:14px;"></div>
@@ -3100,15 +3210,21 @@
     <div class="drawer-backdrop" id="loginModal" onclick="closeModal('loginModal')">
         <div class="drawer-sheet" onclick="event.stopPropagation()">
             <div class="sheet-header">
-                <h4>LOGIN / SIGN UP TO LIMEROAD</h4>
+                <h4>MDX ফ্যাশনে লগইন / সাইন আপ</h4>
                 <button type="button" class="close-x" onclick="closeModal('loginModal')">✕</button>
             </div>
             <form onsubmit="handleUserLogin(event)" style="padding:24px 20px;">
-                <div style="font-family:'Playfair Display',serif;font-style:italic;font-weight:900;font-size:28px;margin-bottom:6px;">LimeRoad</div>
-                <p style="font-size:13px;color:#666;margin-bottom:18px;">Enter your Mobile Number or Name to view your Orders, LR Credits & Saved Looks.</p>
-                <input type="text" id="loginUserName" class="form-input" placeholder="Your Full Name *" required>
-                <input type="tel" id="loginUserPhone" class="form-input" placeholder="10-Digit Mobile Number *" required>
-                <button type="submit" class="btn-fill-pink" style="width:100%;margin-top:6px;">CONTINUE & LOGIN</button>
+                <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+                    <img src="{{ asset('images/logo.png') }}" alt="MDX" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37;">
+                    <div>
+                        <div style="font-size:22px;font-weight:900;">MDX <span style="color:#D4AF37;">Fashion</span></div>
+                        <div style="font-size:11px;color:#854D0E;">আপনার বিশ্বস্ত অনলাইন শপ</div>
+                    </div>
+                </div>
+                <p style="font-size:13px;color:#666;margin-bottom:18px;">আপনার নাম ও মোবাইল নম্বর দিয়ে অর্ডার এবং সেভ করা কালেকশন দেখুন।</p>
+                <input type="text" id="loginUserName" class="form-input" placeholder="আপনার পুরো নাম *" required>
+                <input type="tel" id="loginUserPhone" class="form-input" placeholder="১০ সংখ্যার মোবাইল নম্বর *" required>
+                <button type="submit" class="btn-fill-pink" style="width:100%;margin-top:6px;">এগিয়ে যান ও লগইন করুন</button>
             </form>
         </div>
     </div>
@@ -3118,7 +3234,7 @@
         <div class="drawer-sheet pdp-wide" onclick="event.stopPropagation()">
             <div class="sheet-header">
                 <button type="button" class="close-x" onclick="closeModal('pdpModal')">←</button>
-                <h4 id="pdpHeaderBrand" style="flex:1;margin-left:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Product Details</h4>
+                <h4 id="pdpHeaderBrand" style="flex:1;margin-left:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">পোশাকের বিবরণ</h4>
                 <button type="button" class="close-x" onclick="openCartSheet()">🛒</button>
             </div>
             <div id="pdpContent"></div>
@@ -3129,23 +3245,23 @@
     <div class="drawer-backdrop" id="scrapbookModal" onclick="closeModal('scrapbookModal')">
         <div class="drawer-sheet" onclick="event.stopPropagation()">
             <div class="sheet-header">
-                <h4>✎ CREATE SCRAPBOOK STORY (+50 LR CREDITS)</h4>
+                <h4>✎ নতুন লুক বা স্টাইল কালেকশন</h4>
                 <button type="button" class="close-x" onclick="closeModal('scrapbookModal')">✕</button>
             </div>
             <form onsubmit="submitScrapbookLook(event)" style="padding:16px;">
-                <input type="text" id="sbTitle" class="form-input" value="LIMEROAD EXCLUSIVE STOR" placeholder="Story Title" required>
+                <input type="text" id="sbTitle" class="form-input" value="MDX এক্সক্লুসিভ ফ্যাশন স্টোর" placeholder="স্টাইলের শিরোনাম" required>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                    <input type="text" id="sbCurator" class="form-input" placeholder="Your Curator Name" value="Ankita Manot" required>
+                    <input type="text" id="sbCurator" class="form-input" placeholder="আপনার নাম" value="MDX ফ্যাশন ডিজাইনার" required>
                     <select id="sbSegment" class="form-input">
-                        <option value="women">Women Story</option>
-                        <option value="men">Men Story</option>
-                        <option value="kids">Kids Story</option>
-                        <option value="home">Home Story</option>
+                        <option value="women">মহিলাদের কালেকশন</option>
+                        <option value="men">পুরুষদের কালেকশন</option>
+                        <option value="kids">বাচ্চাদের কালেকশন</option>
+                        <option value="home">হোম কালেকশন</option>
                     </select>
                 </div>
-                <input type="text" id="sbDesc" class="form-input" placeholder="Styling tip or story description...">
+                <input type="text" id="sbDesc" class="form-input" placeholder="স্টাইল টিপ বা সংক্ষিপ্ত বিবরণ...">
 
-                <label style="font-size:12px;font-weight:700;display:block;margin:8px 0;">Select 2 to 4 Products for Your Story Collage:</label>
+                <label style="font-size:12px;font-weight:700;display:block;margin:8px 0;">কালেকশনের জন্য ২ থেকে ৪টি পোশাক নির্বাচন করুন:</label>
                 <div style="max-height:260px;overflow-y:auto;border:1px solid #E5E7EB;border-radius:6px;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px;">
                     @foreach($allProductsCatalog as $catProd)
                         <label style="display:flex;align-items:center;gap:6px;padding:6px;border:1px solid #F1F2F4;border-radius:5px;font-size:11px;cursor:pointer;">
@@ -3157,7 +3273,7 @@
                         </label>
                     @endforeach
                 </div>
-                <button type="submit" class="btn-fill-pink" style="width:100%;">PUBLISH STORY TO FEED</button>
+                <button type="submit" class="btn-fill-pink" style="width:100%;">ফিডে প্রকাশ করুন</button>
             </form>
         </div>
     </div>
@@ -3166,7 +3282,7 @@
     <div class="drawer-backdrop" id="wishlistModal" onclick="closeModal('wishlistModal')">
         <div class="drawer-sheet" onclick="event.stopPropagation()">
             <div class="sheet-header">
-                <h4>♡ MY SAVED WISHLIST</h4>
+                <h4>♡ আমার পছন্দের তালিকা</h4>
                 <button type="button" class="close-x" onclick="closeModal('wishlistModal')">✕</button>
             </div>
             <div id="wishlistContainer" style="padding:14px;"></div>
@@ -3178,30 +3294,30 @@
         <div class="drawer-sheet" onclick="event.stopPropagation()">
             <div class="sheet-header">
                 <button type="button" class="close-x" onclick="closeModal('cartModal')">←</button>
-                <h4 style="flex:1;margin-left:10px;">🛒 SHOPPING CART</h4>
-                <span style="font-size:11.5px;color:#2E7D32;font-weight:700;">100% Safe</span>
+                <h4 style="flex:1;margin-left:10px;">🛍️ আপনার শপিং ব্যাগ</h4>
+                <span style="font-size:11.5px;color:#2E7D32;font-weight:700;">১০০% নিরাপদ ডেলিভারি</span>
             </div>
             <div id="cartContainer" style="flex:1;overflow-y:auto;background:#F1F2F4;"></div>
         </div>
     </div>
 
-    <!-- ORDERS & LR CREDITS DRAWER -->
+    <!-- ORDERS & CREDITS DRAWER -->
     <div class="drawer-backdrop" id="ordersModal" onclick="closeModal('ordersModal')">
         <div class="drawer-sheet" onclick="event.stopPropagation()">
             <div class="sheet-header">
-                <h4>📦 ORDERS & LR CREDITS</h4>
+                <h4>📦 আমার অর্ডারসমূহ</h4>
                 <button type="button" class="close-x" onclick="closeModal('ordersModal')">✕</button>
             </div>
             <div style="padding:14px;">
-                <div style="background:linear-gradient(90deg,#D81B60 0%,#F4511E 100%);color:#fff;padding:16px;border-radius:8px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+                <div style="background:linear-gradient(90deg,#111827 0%,#374151 100%);color:#fff;padding:16px;border-radius:8px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;border:1px solid #D4AF37;">
                     <div>
-                        <div style="font-size:15px;font-weight:700;" id="ordersUserHeader">LimeRoad Shopper</div>
-                        <div style="font-size:12px;opacity:0.95;margin-top:2px;">LR Credits Balance: <b id="lrCreditsDisplay">250 Credits</b></div>
+                        <div style="font-size:15px;font-weight:700;" id="ordersUserHeader">MDX প্রিয় গ্রাহক</div>
+                        <div style="font-size:12px;opacity:0.95;margin-top:2px;">পয়েন্ট ব্যালেন্স: <b id="lrCreditsDisplay">২৫০ পয়েন্ট</b></div>
                     </div>
-                    <a href="{{ route('admin.dashboard') }}" style="background:#fff;color:#D81B60;text-decoration:none;padding:7px 12px;border-radius:5px;font-size:11.5px;font-weight:700;">⚙️ Admin Panel</a>
+                    <a href="{{ route('admin.dashboard') }}" style="background:#D4AF37;color:#111827;text-decoration:none;padding:7px 12px;border-radius:5px;font-size:11.5px;font-weight:700;">⚙️ অ্যাডমিন</a>
                 </div>
 
-                <h5 style="font-size:12.5px;font-weight:700;margin-bottom:10px;text-transform:uppercase;">Your Orders ({{ $recentOrders->count() }})</h5>
+                <h5 style="font-size:13px;font-weight:800;margin-bottom:10px;">সাম্প্রতিক অর্ডারসমূহ ({{ $recentOrders->count() }})</h5>
                 @foreach($recentOrders as $ord)
                     <div style="border:1px solid #E5E7EB;border-radius:6px;padding:12px;margin-bottom:10px;background:#fff;">
                         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
@@ -3218,14 +3334,14 @@
                                 <img src="{{ $oItem->product_image }}" alt="" style="width:34px;height:42px;object-fit:cover;border-radius:3px;">
                                 <div style="flex:1;">
                                     <b>{{ $oItem->product_brand }}</b> - {{ $oItem->product_title }}
-                                    <div style="color:#757575;">Size: {{ $oItem->size }} | Qty: {{ $oItem->quantity }}</div>
+                                    <div style="color:#757575;">সাইজ: {{ $oItem->size }} | পরিমাণ: {{ $oItem->quantity }}</div>
                                 </div>
                                 <b>₹{{ $oItem->price * $oItem->quantity }}</b>
                             </div>
                         @endforeach
                         <div style="display:flex;justify-content:space-between;border-top:1px solid #E5E7EB;padding-top:6px;margin-top:6px;font-size:12.5px;font-weight:700;">
                             <span>{{ $ord->payment_method }} ({{ $ord->payment_status }})</span>
-                            <span>Total: ₹{{ number_format($ord->total_amount) }}</span>
+                            <span>সর্বমোট: ₹{{ number_format($ord->total_amount) }}</span>
                         </div>
                     </div>
                 @endforeach
@@ -3442,29 +3558,29 @@
                                 <del style="font-size:14px;color:#9E9E9E;">MRP ₹${p.mrp}</del>
                                 <span style="font-size:14px;font-weight:700;color:#388E3C;">${p.discount_percent}% OFF</span>
                             </div>
-                            <div style="font-size:11.5px;color:#2E7D32;font-weight:600;margin-top:4px;">Inclusive of all taxes • 15% OFF on Prepaid Orders</div>
+                            <div style="font-size:11.5px;color:#2E7D32;font-weight:600;margin-top:4px;">সমস্ত ট্যাক্স অন্তর্ভুক্ত • অনলাইন পেমেন্টে আকর্ষণীয় ছাড়</div>
 
                             <div style="margin-top:14px;">
-                                <b style="font-size:12.5px;">SELECT SIZE</b>
+                                <b style="font-size:12.5px;">সাইজ বেছে নিন</b>
                                 <div class="size-pills" id="pdpSizePills">
                                     ${sizes.map((s, idx) => `<button type="button" class="size-pill ${idx === 0 ? 'active' : ''}" onclick="selectPdpSize(this, '${s}')">${s}</button>`).join('')}
                                 </div>
                             </div>
 
                             <div style="margin-top:14px;">
-                                <b style="font-size:12.5px;">SELECT COLOR</b>
+                                <b style="font-size:12.5px;">কালার বেছে নিন</b>
                                 <div class="size-pills" id="pdpColorPills">
                                     ${colors.map((c, idx) => `<button type="button" class="size-pill ${idx === 0 ? 'active' : ''}" onclick="selectPdpColor(this, '${c}')">${c}</button>`).join('')}
                                 </div>
                             </div>
 
                             <div style="display:flex;gap:10px;margin-top:18px;">
-                                <button type="button" class="btn-outline-pink" onclick="addPdpToCart(${p.id}, false)">ADD TO CART</button>
-                                <button type="button" class="btn-fill-pink" onclick="addPdpToCart(${p.id}, true)">BUY NOW</button>
+                                <button type="button" class="btn-outline-pink" onclick="addPdpToCart(${p.id}, false)">ব্যাগে যোগ করুন</button>
+                                <button type="button" class="btn-fill-pink" onclick="addPdpToCart(${p.id}, true)">এখনই কিনুন</button>
                             </div>
 
                             <div style="margin-top:18px;border-top:1px solid #EEE;padding-top:14px;">
-                                <b style="font-size:12.5px;display:block;margin-bottom:6px;">PRODUCT DETAILS</b>
+                                <b style="font-size:12.5px;display:block;margin-bottom:6px;">প্রোডাক্টের বিবরণ</b>
                                 <p style="font-size:12.5px;color:#555;line-height:1.5;margin-bottom:10px;">${p.description || ''}</p>
                                 ${specsHtml}
                             </div>
@@ -3494,7 +3610,7 @@
             const size = Array.isArray(p.sizes) && p.sizes.length ? p.sizes[0] : 'M';
             const color = Array.isArray(p.colors) && p.colors.length ? p.colors[0] : 'Default';
             addItemToCartState(productId, size, color, 1);
-            showToast(`🛒 Added <b>${p.brand}</b> to Cart!`);
+            showToast(`🛒 ব্যাগে যোগ করা হয়েছে: <b>${p.brand}</b>`);
         }
 
         function addPdpToCart(productId, openCheckoutNow) {
@@ -3503,7 +3619,7 @@
             if (openCheckoutNow) {
                 openCartSheet();
             } else {
-                showToast('🛒 Added to Cart!');
+                showToast('🛒 ব্যাগে সফলভাবে যোগ করা হয়েছে!');
             }
         }
 
@@ -3516,7 +3632,7 @@
                     addItemToCartState(pid, size, color, 1);
                 }
             });
-            showToast(`✨ Story items added to Cart!`);
+            showToast(`✨ লুকের সকল পোশাক ব্যাগে যোগ হয়েছে!`);
             openCartSheet();
         }
 
@@ -3551,10 +3667,10 @@
             if (cart.length === 0) {
                 container.innerHTML = `
                     <div style="background:#fff;padding:48px 20px;text-align:center;margin:14px;border-radius:8px;">
-                        <div style="font-size:44px;margin-bottom:10px;">🛒</div>
-                        <h4 style="font-size:16px;margin-bottom:6px;">Your Cart is Empty!</h4>
-                        <p style="font-size:12.5px;color:#757575;margin-bottom:18px;">Explore Exclusive Stories by Ankita Manot & 50,000+ styles.</p>
-                        <button type="button" class="btn-fill-pink" onclick="closeModal('cartModal')">CONTINUE SHOPPING</button>
+                        <div style="font-size:44px;margin-bottom:10px;">🛍️</div>
+                        <h4 style="font-size:16px;margin-bottom:6px;">আপনার ব্যাগ খালি!</h4>
+                        <p style="font-size:12.5px;color:#757575;margin-bottom:18px;">সেরা কালেকশন ও ট্রেন্ডি পোশাক থেকে পছন্দের পোশাক বেছে নিন।</p>
+                        <button type="button" class="btn-fill-pink" onclick="closeModal('cartModal')">কেনাকাটা শুরু করুন</button>
                     </div>
                 `;
                 return;
@@ -3578,7 +3694,7 @@
                                 <button type="button" onclick="updateCartQty(${idx}, -99)" style="border:none;background:none;color:#999;cursor:pointer;font-size:13px;">✕</button>
                             </div>
                             <div style="font-size:12.5px;font-weight:600;margin:2px 0 4px;">${p.title}</div>
-                            <div style="font-size:11px;color:#666;">Size: <b>${item.size}</b> • Color: <b>${item.color}</b></div>
+                            <div style="font-size:11px;color:#666;">সাইজ: <b>${item.size}</b> • কালার: <b>${item.color}</b></div>
                             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
                                 <div>
                                     <b style="font-size:14px;">₹${p.price * item.quantity}</b>
@@ -3616,55 +3732,58 @@
                 <div>${itemsHtml}</div>
 
                 <div style="background:#fff;padding:12px;margin-top:8px;">
-                    <div style="font-size:12px;font-weight:700;margin-bottom:6px;">APPLY COUPON (LRNEW200 / PREPAID15)</div>
+                    <div style="font-size:12px;font-weight:700;margin-bottom:6px;">কুপন কোড প্রয়োগ করুন (LRNEW200 / PREPAID15)</div>
                     <div style="display:flex;gap:8px;">
-                        <input type="text" id="cartCouponInput" value="${appliedCoupon}" placeholder="Enter LRNEW200" class="form-input" style="margin:0;text-transform:uppercase;">
-                        <button type="button" onclick="applyCartCoupon()" style="background:var(--lr-pink);color:#fff;border:none;padding:0 16px;border-radius:5px;font-weight:700;font-size:12px;cursor:pointer;">APPLY</button>
+                        <input type="text" id="cartCouponInput" value="${appliedCoupon}" placeholder="কুপন কোড লিখুন" class="form-input" style="margin:0;text-transform:uppercase;">
+                        <button type="button" onclick="applyCartCoupon()" style="background:var(--lr-pink);color:#fff;border:none;padding:0 16px;border-radius:5px;font-weight:700;font-size:12px;cursor:pointer;">প্রয়োগ</button>
                     </div>
                 </div>
 
                 <div style="background:#fff;padding:14px;margin-top:8px;">
                     <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;color:#555;">
-                        <span>Total MRP</span><span>₹${subtotalMrp}</span>
+                        <span>মোট MRP মূল্য</span><span>₹${subtotalMrp}</span>
                     </div>
                     <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;color:#2E7D32;">
-                        <span>MRP Discount</span><span>- ₹${productDiscount}</span>
+                        <span>MRP ছাড়</span><span>- ₹${productDiscount}</span>
                     </div>
                     <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;color:#D3145A;">
-                        <span>Coupon Discount</span><span>- ₹${couponDiscount}</span>
+                        <span>কুপন ছাড়</span><span>- ₹${couponDiscount}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;color:#2E7D32;">
+                        <span>ডেলিভারি চার্জ</span><span>${delivery === 0 ? 'বিনামূল্যে (ফ্রি)' : '₹' + delivery}</span>
                     </div>
                     <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:900;border-top:1px solid #E5E7EB;padding-top:10px;">
-                        <span>Total Payable</span><span>₹${finalPayable}</span>
+                        <span>সর্বমোট প্রদেয় টাকা</span><span>₹${finalPayable}</span>
                     </div>
                 </div>
 
                 <form onsubmit="submitOrderCheckout(event)" style="background:#fff;padding:14px;margin-top:8px;">
-                    <div style="font-size:12.5px;font-weight:700;margin-bottom:10px;color:var(--lr-pink);">DELIVERY ADDRESS & PAYMENT</div>
-                    <input type="text" id="chkName" class="form-input" placeholder="Full Name *" value="${loggedInUser?.name || ''}" required>
+                    <div style="font-size:12.5px;font-weight:700;margin-bottom:10px;color:var(--lr-pink);">ডেলিভারি ঠিকানা ও পেমেন্ট পদ্ধতি</div>
+                    <input type="text" id="chkName" class="form-input" placeholder="আপনার পুরো নাম *" value="${loggedInUser?.name || ''}" required>
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                        <input type="tel" id="chkPhone" class="form-input" placeholder="Mobile Number *" value="${loggedInUser?.phone || ''}" required>
-                        <input type="text" id="chkPincode" class="form-input" placeholder="Pincode *" required>
+                        <input type="tel" id="chkPhone" class="form-input" placeholder="মোবাইল নম্বর *" value="${loggedInUser?.phone || ''}" required>
+                        <input type="text" id="chkPincode" class="form-input" placeholder="পিন কোড *" required>
                     </div>
-                    <input type="text" id="chkAddress" class="form-input" placeholder="House No, Street, Area *" required>
+                    <input type="text" id="chkAddress" class="form-input" placeholder="বাড়ি নং, গ্রাম / এলাকা / রাস্তা *" required>
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                        <input type="text" id="chkCity" class="form-input" placeholder="City *" required>
-                        <input type="text" id="chkState" class="form-input" placeholder="State *" value="West Bengal" required>
+                        <input type="text" id="chkCity" class="form-input" placeholder="শহর / থানা *" required>
+                        <input type="text" id="chkState" class="form-input" placeholder="রাজ্য *" value="West Bengal" required>
                     </div>
 
                     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px;">
                         <label style="border:1.5px solid var(--lr-pink);background:#FFF5F8;padding:8px;border-radius:5px;font-size:11.5px;font-weight:700;text-align:center;cursor:pointer;">
-                            <input type="radio" name="pay_mode" value="COD" checked> COD
+                            <input type="radio" name="pay_mode" value="COD" checked> ক্যাশ অন ডেলিভারি (COD)
                         </label>
                         <label style="border:1px solid #D1D5DB;padding:8px;border-radius:5px;font-size:11.5px;font-weight:700;text-align:center;cursor:pointer;">
-                            <input type="radio" name="pay_mode" value="UPI"> UPI (15% Off)
+                            <input type="radio" name="pay_mode" value="UPI"> ইউপিআই (১৫% ছাড়)
                         </label>
                         <label style="border:1px solid #D1D5DB;padding:8px;border-radius:5px;font-size:11.5px;font-weight:700;text-align:center;cursor:pointer;">
-                            <input type="radio" name="pay_mode" value="CARD"> Card
+                            <input type="radio" name="pay_mode" value="CARD"> কার্ড পেমেন্ট
                         </label>
                     </div>
 
                     <button type="submit" id="placeOrderBtn" class="btn-fill-pink" style="width:100%;font-size:14px;padding:13px;">
-                        PLACE ORDER • ₹${finalPayable}
+                        অর্ডার নিশ্চিত করুন • ₹${finalPayable}
                     </button>
                 </form>
             `;
@@ -3675,10 +3794,10 @@
             if (COUPONS[code]) {
                 appliedCoupon = code;
                 localStorage.setItem('lr_coupon', code);
-                showToast(`🎉 Coupon ${code} applied!`);
+                showToast(`🎉 কুপন ${code} সফলভাবে প্রয়োগ করা হয়েছে!`);
                 renderCartSheet();
             } else {
-                showToast('⚠️ Try LRNEW200 or PREPAID15');
+                showToast('⚠️ অনুগ্রহ করে LRNEW200 অথবা PREPAID15 দিন');
             }
         }
 
@@ -3686,7 +3805,7 @@
             e.preventDefault();
             const btn = document.getElementById('placeOrderBtn');
             btn.disabled = true;
-            btn.textContent = 'PLACING ORDER...';
+            btn.textContent = 'অর্ডার গ্রহণ করা হচ্ছে...';
 
             const payload = {
                 customer_name: document.getElementById('chkName').value,
@@ -3717,17 +3836,19 @@
                     document.getElementById('cartContainer').innerHTML = `
                         <div style="background:#fff;padding:36px 20px;text-align:center;margin:14px;border-radius:10px;">
                             <div style="width:60px;height:60px;border-radius:50%;background:#E8F5E9;color:#2E7D32;font-size:30px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px;">✓</div>
-                            <h3 style="font-size:18px;margin-bottom:6px;">Order Confirmed!</h3>
-                            <p style="font-size:13px;color:var(--lr-pink);font-weight:700;margin-bottom:8px;">Order ID: ${data.order.order_number}</p>
-                            <p style="font-size:12px;color:#666;margin-bottom:18px;">Saved in SQLite & visible in your Orders and Admin Panel.</p>
-                            <button type="button" class="btn-fill-pink" onclick="window.location.reload()">CONTINUE SHOPPING</button>
+                            <h3 style="font-size:18px;margin-bottom:6px;">অভিনন্দন! অর্ডার সফল হয়েছে!</h3>
+                            <p style="font-size:13px;color:var(--lr-pink);font-weight:700;margin-bottom:8px;">অর্ডার নম্বর: ${data.order.order_number}</p>
+                            <p style="font-size:12px;color:#666;margin-bottom:18px;">আপনার অর্ডারটি গ্রহণ করা হয়েছে এবং খুব শীঘ্রই ডেলিভারির জন্য পাঠানো হবে।</p>
+                            <button type="button" class="btn-fill-pink" onclick="window.location.reload()">আরও কেনাকাটা করুন</button>
                         </div>
                     `;
                 } else {
                     btn.disabled = false;
+                    btn.textContent = 'আবার চেষ্টা করুন';
                 }
             } catch (err) {
                 btn.disabled = false;
+                btn.textContent = 'আবার চেষ্টা করুন';
             }
         }
 
@@ -3771,134 +3892,134 @@
 
         const GENDER_DATA = {
             men: {
-                ticker: "FRESH LAYERS, JUST LANDED &nbsp;•&nbsp; NEW SEASON OFFERS &nbsp;•&nbsp; WARM LOOKS, COOLER PRICES",
-                heroTag: "● AUTUMN WINTER '24",
-                heroTitle: "The season<br>of layers.",
-                heroSub: "Time To Switch Up Your Style",
-                heroBtn: "Shop Now",
+                ticker: "নতুন কালেকশন ও ট্রেন্ডি পোশাক &nbsp;•&nbsp; আকর্ষণীয় অফার &nbsp;•&nbsp; সেরা কোয়ালিটি ও ক্যাশ অন ডেলিভারি",
+                heroTag: "● উইন্টার ও প্রিমিয়াম ফ্যাশন '২৪",
+                heroTitle: "শীতের সেরা<br>স্টাইল কালেকশন।",
+                heroSub: "আপনার ফ্যাশন সাজান নতুন আঙ্গিকে",
+                heroBtn: "এখনই দেখুন →",
                 heroImg: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80",
                 subcats: [
-                    { label: "All", img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=200", slug: "all" },
-                    { label: "Winter", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200", slug: "men-winter" },
-                    { label: "Sweatshirts", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200", slug: "men-sweatshirts" },
-                    { label: "Shackets", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=200", slug: "men-shackets" },
-                    { label: "Jeans", img: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=200", slug: "men-jeans" },
+                    { label: "সবগুলো", img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=200", slug: "all" },
+                    { label: "উইন্টার", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200", slug: "men-winter" },
+                    { label: "সোয়েটশার্ট", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200", slug: "men-sweatshirts" },
+                    { label: "শ্যাকেট", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=200", slug: "men-shackets" },
+                    { label: "জিন্স", img: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=200", slug: "men-jeans" },
                 ],
                 offerTiles: [
-                    { name: "Denim Jackets", offer: "UNDER ₹999", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300" },
-                    { name: "Solid Sweatshirts", offer: "MIN 20% Off", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=300" },
-                    { name: "Casual Jackets", offer: "MIN 30% Off", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=300" },
-                    { name: "Casual Blazers", offer: "UP TO 60% Off", img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=300" },
-                    { name: "Jeans", offer: "UNDER ₹999", img: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=300" },
-                    { name: "Pullover", offer: "MIN 20% Off", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300" },
+                    { name: "ডেনিম জ্যাকেট", offer: "₹৯৯৯ এর মধ্যে", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300" },
+                    { name: "সলিড সোয়েটশার্ট", offer: "কমপক্ষে ২০% ছাড়", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=300" },
+                    { name: "ক্যাজুয়াল জ্যাকেট", offer: "কমপক্ষে ৩০% ছাড়", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=300" },
+                    { name: "ক্যাজুয়াল ব্লেজার", offer: "সর্বোচ্চ ৬০% ছাড়", img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=300" },
+                    { name: "জিন্স প্যান্ট", offer: "₹৯৯৯ এর মধ্যে", img: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=300" },
+                    { name: "পুলওভার", offer: "কমপক্ষে ২০% ছাড়", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300" },
                 ],
                 editorials: [
-                    { title: "URBAN EDGE", img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800" },
-                    { title: "STREET UTILITY", img: "https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=800" },
-                    { title: "GRAPHIC CALLING", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800" },
+                    { title: "আরবান ফ্যাশন", img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800" },
+                    { title: "স্ট্রিট ওয়্যার", img: "https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=800" },
+                    { title: "গ্রাফিক লুকস", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800" },
                 ],
                 stickyStrip: [
-                    { label: "Sweatshirts", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200" },
-                    { label: "Pullovers", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200" },
-                    { label: "Bomber Jackets", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200" },
-                    { label: "Formal Trousers", img: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=200" },
-                    { label: "Casual Jacket", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=200" },
+                    { label: "সোয়েটশার্ট", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200" },
+                    { label: "পুলওভার", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200" },
+                    { label: "বোম্বার জ্যাকেট", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200" },
+                    { label: "ফরমাল ট্রাউজার", img: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=200" },
+                    { label: "ক্যাজুয়াল জ্যাকেট", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=200" },
                 ]
             },
             women: {
-                ticker: "FRESH LAYERS, JUST LANDED &nbsp;•&nbsp; NEW SEASON OFFERS &nbsp;•&nbsp; WARM LOOKS, COOLER PRICES",
-                heroTag: "● AUTUMN WINTER '24",
-                heroTitle: "The season<br>of layers.",
-                heroSub: "Time To Switch Up Your Style",
-                heroBtn: "Shop Now",
+                ticker: "নতুন ডিজাইন ও লেটেস্ট কালেকশন &nbsp;•&nbsp; আকর্ষণীয় অফার &nbsp;•&nbsp; শাড়ি, কুর্তি ও ওয়েস্টার্ন",
+                heroTag: "● মহিলাদের স্পেশাল কালেকশন",
+                heroTitle: "সেরা ট্রেন্ডের<br>মহিলাদের পোশাক।",
+                heroSub: "প্রতিদিনের ফ্যাশন ও বিশেষ অনুষ্ঠানের সাজ",
+                heroBtn: "এখনই দেখুন →",
                 heroImg: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80",
                 subcats: [
-                    { label: "All", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=200", slug: "all" },
-                    { label: "Winter", img: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=200", slug: "women-winter" },
-                    { label: "Sweatshirts", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200", slug: "women-sweatshirts" },
-                    { label: "Sarees", img: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=200", slug: "women-sarees" },
-                    { label: "Ethnic Sets", img: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=200", slug: "women-ethnic-sets" },
+                    { label: "সবগুলো", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=200", slug: "all" },
+                    { label: "উইন্টার", img: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=200", slug: "women-winter" },
+                    { label: "সোয়েটশার্ট", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200", slug: "women-sweatshirts" },
+                    { label: "শাড়ি কালেকশন", img: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=200", slug: "women-sarees" },
+                    { label: "এথনিক সেট", img: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=200", slug: "women-ethnic-sets" },
                 ],
                 offerTiles: [
-                    { name: "Jackets", offer: "UP TO 40% Off", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300" },
-                    { name: "Sweatshirts", offer: "MIN 40% Off", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=300" },
-                    { name: "Blazers", offer: "UP TO 70% Off", img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=300" },
-                    { name: "Long-Sleeve Tops", offer: "UNDER ₹899", img: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=300" },
-                    { name: "Wide Leg Jeans", offer: "UP TO 70% Off", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=300" },
-                    { name: "Cardigans", offer: "MIN 40% Off", img: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=300" },
+                    { name: "লেডিস জ্যাকেট", offer: "সর্বোচ্চ ৪০% ছাড়", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300" },
+                    { name: "সোয়েটশার্ট", offer: "কমপক্ষে ৪০% ছাড়", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=300" },
+                    { name: "ব্লেজার", offer: "সর্বোচ্চ ৭০% ছাড়", img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=300" },
+                    { name: "টপস কালেকশন", offer: "₹৮৯৯ এর মধ্যে", img: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=300" },
+                    { name: "ওয়াইড লেগ জিন্স", offer: "সর্বোচ্চ ৭০% ছাড়", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=300" },
+                    { name: "কার্ডিগান", offer: "কমপক্ষে ৪০% ছাড়", img: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=300" },
                 ],
                 editorials: [
-                    { title: "AMBER HAZE", img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800" },
-                    { title: "MODERN MONOCHROME", img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800" },
+                    { title: "এম্বার হেইজ", img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800" },
+                    { title: "মডার্ন মোনোক্রোম", img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800" },
                 ],
                 stickyStrip: [
-                    { label: "Jeans", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=200" },
-                    { label: "Sweatshirts", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200" },
-                    { label: "Jackets", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200" },
-                    { label: "Cardigans", img: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=200" },
-                    { label: "Pullovers", img: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=200" },
+                    { label: "জিন্স", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=200" },
+                    { label: "সোয়েটশার্ট", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200" },
+                    { label: "জ্যাকেট", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200" },
+                    { label: "কার্ডিগান", img: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=200" },
+                    { label: "পুলওভার", img: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=200" },
                 ]
             },
             girls: {
-                ticker: "LITTLE LAYERS, BIG PERSONALITY &nbsp;•&nbsp; NEW SEASON NEW VIBE &nbsp;•&nbsp; WINTER ESSENTIALS",
-                heroTag: "● FESTIVE & WINTER '24",
-                heroTitle: "Fall into<br>autumn style.",
-                heroSub: "BRIGHT LAYERS, LITTLE ESSENTIALS, HAPPY DAYS",
-                heroBtn: "EXPLORE THE EDIT →",
+                ticker: "ছোটদের সুন্দর পোশাক &nbsp;•&nbsp; প্রিমিয়াম কোয়ালিটি &nbsp;•&nbsp; কমফোর্টেবল ও আরামদায়ক",
+                heroTag: "● মেয়েদের ফ্যাশন কালেকশন",
+                heroTitle: "রঙিন পোশাকের<br>সেরা উৎসব।",
+                heroSub: "ছোট্ট সোনামণিদের জন্য সেরা আয়োজন",
+                heroBtn: "কালেকশন দেখুন →",
                 heroImg: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=800&q=80",
                 subcats: [
-                    { label: "All", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=200", slug: "all" },
-                    { label: "Winterwear", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200", slug: "girls-winterwear" },
-                    { label: "Twin Sets", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=200", slug: "girls-twin-sets" },
-                    { label: "Ethnic Wear", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=200", slug: "girls-ethnic-wear" },
-                    { label: "Frocks", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200", slug: "girls-frocks" },
+                    { label: "সবগুলো", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=200", slug: "all" },
+                    { label: "উইন্টারওয়্যার", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200", slug: "girls-winterwear" },
+                    { label: "টুইন সেট", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=200", slug: "girls-twin-sets" },
+                    { label: "এথনিক ফ্রক", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=200", slug: "girls-ethnic-wear" },
+                    { label: "ফ্রক", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200", slug: "girls-frocks" },
                 ],
                 offerTiles: [
-                    { name: "Frocks", offer: "UP TO 75% Off", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=300" },
-                    { name: "Winter Jackets", offer: "MIN 40% Off", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=300" },
-                    { name: "Twin Sets", offer: "UNDER ₹699", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=300" },
-                    { name: "Ethnic Sets", offer: "UP TO 65% Off", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=300" },
-                    { name: "Sweaters", offer: "UNDER ₹599", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=300" },
-                    { name: "Footwear", offer: "MIN 30% Off", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300" },
+                    { name: "ফ্রকস", offer: "সর্বোচ্চ ৭৫% ছাড়", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=300" },
+                    { name: "উইন্টার জ্যাকেট", offer: "কমপক্ষে ৪০% ছাড়", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=300" },
+                    { name: "টুইন সেট", offer: "₹৬৯৯ এর মধ্যে", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=300" },
+                    { name: "এথনিক সেট", offer: "সর্বোচ্চ ৬৫% ছাড়", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=300" },
+                    { name: "সোয়েটার", offer: "₹৫৯৯ এর মধ্যে", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=300" },
+                    { name: "জুতো ও চটি", offer: "কমপক্ষে ৩০% ছাড়", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300" },
                 ],
                 editorials: [],
                 stickyStrip: [
-                    { label: "Frocks", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=200" },
-                    { label: "Twin Sets", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=200" },
-                    { label: "Winterwear", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200" },
-                    { label: "Sweaters", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200" },
-                    { label: "Ethnic Sets", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=200" },
+                    { label: "ফ্রক", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=200" },
+                    { label: "টুইন সেট", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=200" },
+                    { label: "উইন্টারওয়্যার", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200" },
+                    { label: "সোয়েটার", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200" },
+                    { label: "এথনিক সেট", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=200" },
                 ]
             },
             boys: {
-                ticker: "LITTLE LAYERS, BIG PERSONALITY &nbsp;•&nbsp; NEW SEASON NEW VIBE &nbsp;•&nbsp; WINTER ESSENTIALS",
-                heroTag: "● AUTUMN WINTER '24",
-                heroTitle: "Fall into<br>autumn style.",
-                heroSub: "BRIGHT LAYERS, LITTLE ESSENTIALS, HAPPY DAYS",
-                heroBtn: "EXPLORE THE EDIT →",
+                ticker: "ছেলেদের স্মার্ট পোশাক &nbsp;•&nbsp; প্রিমিয়াম কোয়ালিটি &nbsp;•&nbsp; আকর্ষণীয় ছাড়",
+                heroTag: "● ছেলেদের স্পেশাল কালেকশন",
+                heroTitle: "স্মার্ট পোশাকের<br>নতুন ট্রেন্ড।",
+                heroSub: "প্রতিটি দিনের জন্য সেরা ও আরামদায়ক ফ্যাশন",
+                heroBtn: "কালেকশন দেখুন →",
                 heroImg: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=800&q=80",
                 subcats: [
-                    { label: "All", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200", slug: "all" },
-                    { label: "Winterwear", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200", slug: "boys-winterwear" },
-                    { label: "Shirts", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=200", slug: "boys-shirts" },
-                    { label: "T Shirts", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200", slug: "boys-t-shirts" },
-                    { label: "Twin Sets", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200", slug: "boys-twin-sets" },
+                    { label: "সবগুলো", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200", slug: "all" },
+                    { label: "উইন্টারওয়্যার", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200", slug: "boys-winterwear" },
+                    { label: "শার্ট কালেকশন", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=200", slug: "boys-shirts" },
+                    { label: "টি-শার্ট", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200", slug: "boys-t-shirts" },
+                    { label: "টুইন সেট", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200", slug: "boys-twin-sets" },
                 ],
                 offerTiles: [
-                    { name: "Sweatshirts", offer: "UNDER ₹499", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=300" },
-                    { name: "Regular Jackets", offer: "UNDER ₹699", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=300" },
-                    { name: "Twin sets & Dungarees", offer: "UP TO 75% Off", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=300" },
-                    { name: "Shackets", offer: "UP TO 80% Off", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=300" },
-                    { name: "Jogger Sets", offer: "UP TO 80% Off", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=300" },
-                    { name: "Sweaters", offer: "UP TO 75% Off", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=300" },
+                    { name: "সোয়েটশার্ট", offer: "₹৪৯৯ এর মধ্যে", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=300" },
+                    { name: "রেগুলার জ্যাকেট", offer: "₹৬৯৯ এর মধ্যে", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=300" },
+                    { name: "টুইন সেট ও ডাংগারি", offer: "সর্বোচ্চ ৭৫% ছাড়", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=300" },
+                    { name: "শ্যাকেট", offer: "সর্বোচ্চ ৮০% ছাড়", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=300" },
+                    { name: "জগার সেট", offer: "সর্বোচ্চ ৮০% ছাড়", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=300" },
+                    { name: "সোয়েটার", offer: "সর্বোচ্চ ৭৫% ছাড়", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=300" },
                 ],
                 editorials: [],
                 stickyStrip: [
-                    { label: "Sweatshirts", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200" },
-                    { label: "Jackets", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200" },
-                    { label: "Joggers", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200" },
-                    { label: "Shackets", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200" },
-                    { label: "Twin Sets", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=200" },
+                    { label: "সোয়েটশার্ট", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200" },
+                    { label: "জ্যাকেট", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200" },
+                    { label: "জগার", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200" },
+                    { label: "শ্যাকেট", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200" },
+                    { label: "টুইন সেট", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=200" },
                 ]
             }
         };
@@ -4036,7 +4157,7 @@
                     <img src="${ed.img}" alt="${ed.title}" loading="lazy">
                     <div class="m-editorial-overlay">
                         <h4>${ed.title}</h4>
-                        <span class="m-editorial-btn">SHOP NOW ❯</span>
+                        <span class="m-editorial-btn">কালেকশন দেখুন ❯</span>
                     </div>
                 </div>
             `).join('');
@@ -4103,11 +4224,11 @@
                             <div class="m-prod-price-row">
                                 <b>₹${p.price}</b>
                                 <del>₹${p.mrp}</del>
-                                <span class="m-disc">${p.discount_percent}% off</span>
+                                <span class="m-disc">${p.discount_percent}% ছাড়</span>
                             </div>
                             <div class="m-best-price-row">
                                 <span class="m-bp-icon">%</span>
-                                <span>Best Price ₹ ${bestPrice}</span>
+                                <span>সেরা দাম ₹ ${bestPrice}</span>
                             </div>
                             <div class="m-color-dots">
                                 <span class="m-cdot active" style="background:#1F2937;"></span>
@@ -4160,7 +4281,7 @@
             );
 
             if (matched.length === 0) {
-                grid.innerHTML = `<div style="grid-column:span 2;text-align:center;padding:32px 14px;color:#6B7280;">No products found for "${term}". Showing popular items:</div>`;
+                grid.innerHTML = `<div style="grid-column:span 2;text-align:center;padding:32px 14px;color:#6B7280;">"${term}" এর জন্য কোনো প্রোডাক্ট পাওয়া যায়নি। জনপ্রিয় কালেকশন দেখানো হচ্ছে:</div>`;
                 setTimeout(() => renderMobileProducts(currentMobileGender), 400);
             } else {
                 grid.innerHTML = matched.map(p => {
@@ -4176,11 +4297,11 @@
                                 <button type="button" onclick="event.stopPropagation();toggleWishlist(${p.id})" style="background:none;border:none;font-size:18px;">♡</button>
                             </div>
                             <div class="m-prod-price-row">
-                                <b>₹${p.price}</b> <del>₹${p.mrp}</del> <span class="m-disc">${p.discount_percent}% off</span>
+                                <b>₹${p.price}</b> <del>₹${p.mrp}</del> <span class="m-disc">${p.discount_percent}% ছাড়</span>
                             </div>
                             <div class="m-best-price-row">
                                 <span class="m-bp-icon">%</span>
-                                <span>Best Price ₹ ${bestPrice}</span>
+                                <span>সেরা দাম ₹ ${bestPrice}</span>
                             </div>
                         </div>
                     `;
@@ -4204,14 +4325,14 @@
             document.getElementById('mNextSignBtn').style.background = '#84CC16';
             document.getElementById('mNextSignBtn').style.color = '#111827';
 
-            loggedInUser = { name: 'Simran VIP', phone: cleanPhone };
+            loggedInUser = { name: 'সিমরান ভিআইপি', phone: cleanPhone };
             localStorage.setItem('lr_user', JSON.stringify(loggedInUser));
             syncUserHeader();
 
-            document.getElementById('mDrawerWelcome').textContent = 'HI, SIMRAN VIP';
+            document.getElementById('mDrawerWelcome').textContent = 'স্বাগতম, সিমরান ভিআইপি';
             document.getElementById('mDrawerSignBtn').textContent = `${phone} ✓`;
 
-            showToast(`✅ Verified with Google SIM: ${phone}`);
+            showToast(`✅ গুগল সিমে লগইন সম্পন্ন: ${phone}`);
             setTimeout(() => switchMobileTab('home'), 300);
         }
 
@@ -4219,23 +4340,23 @@
             e.preventDefault();
             const phone = document.getElementById('mSignInPhone').value.trim();
             if (phone.length < 10) {
-                showToast('⚠️ Please enter a 10-digit mobile number');
+                showToast('⚠️ অনুগ্রহ করে সঠিক ১০ সংখ্যার মোবাইল নম্বর দিন');
                 return;
             }
 
-            loggedInUser = { name: 'LimeRoad Shopper', phone };
+            loggedInUser = { name: 'সম্মানিত ক্রেতা', phone };
             localStorage.setItem('lr_user', JSON.stringify(loggedInUser));
             syncUserHeader();
 
-            document.getElementById('mDrawerWelcome').textContent = `HI, +91 ${phone}`;
-            document.getElementById('mDrawerSignBtn').textContent = 'Verified Account ✓';
-            showToast(`✅ Welcome to LimeRoad! Signed in with +91 ${phone}`);
+            document.getElementById('mDrawerWelcome').textContent = `স্বাগতম, +৯১ ${phone}`;
+            document.getElementById('mDrawerSignBtn').textContent = 'যাচাইকৃত অ্যাকাউন্ট ✓';
+            showToast(`✅ MDX Fashion-এ স্বাগতম! লগইন সফল: +91 ${phone}`);
             switchMobileTab('home');
         }
 
         function quickTruecallerLogin() {
-            selectGooglePhone('+919382559266');
-            showToast('✅ Signed in via Truecaller One Tap!');
+            selectGooglePhone('+919883398842');
+            showToast('✅ ট্রু-কলার ওয়ান ট্যাপ দিয়ে লগইন সম্পন্ন!');
         }
 
         // Exact Mobile Product Detail Screen (Video 02:09 - 02:26)
@@ -4263,7 +4384,7 @@
                         <span class="m-rating-badge">★ ${Number(item.rating || 4.2).toFixed(1)}</span>
                     </div>
                     <div class="m-prod-price-row" style="margin-top:6px;">
-                        <b>₹${item.price}</b> <del>₹${item.mrp}</del> <span class="m-disc">${item.discount_percent}% off</span>
+                        <b>₹${item.price}</b> <del>₹${item.mrp}</del> <span class="m-disc">${item.discount_percent}% ছাড়</span>
                     </div>
                 </div>
             `).join('');
@@ -4293,7 +4414,7 @@
                         </div>
                     </div>
 
-                    <!-- Hero Product Photo with Carousel Dots & [View Similar] Button (Video 02:09 - 02:11) -->
+                    <!-- Hero Product Photo with Carousel Dots & [অনুরূপ কালেকশন] Button (Video 02:09 - 02:11) -->
                     <div style="position:relative;width:100%;height:430px;background:#F3F4F6;">
                         <img src="${p.image}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover;">
                         <div style="position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;">
@@ -4303,13 +4424,13 @@
                         </div>
                         <button type="button" onclick="document.getElementById('mSimilarSec')?.scrollIntoView({behavior:'smooth'})"
                                 style="position:absolute;bottom:12px;right:12px;background:rgba(255,255,255,0.95);border:1px solid #D1D5DB;border-radius:18px;padding:5px 12px;font-size:11.5px;font-weight:700;display:flex;align-items:center;gap:5px;box-shadow:0 2px 6px rgba(0,0,0,0.12);cursor:pointer;">
-                            ❐ View Similar
+                            ❐ অনুরূপ কালেকশন
                         </button>
                     </div>
 
-                    <!-- Floating Blue Call For Help / কল করুন Button (Video 02:11 - 02:25) -->
-                    <div class="m-call-help-btn" onclick="showToast('📞 Connecting to LimeRoad Fashion Concierge: +91 124-6633000')">
-                        <span style="background:#fff;border:1px solid #E5E7EB;padding:5px 10px;border-radius:14px;font-size:11px;font-weight:700;color:#1D4ED8;box-shadow:0 2px 8px rgba(0,0,0,0.1);">Call for help</span>
+                    <!-- Floating Helpline Button (Video 02:11 - 02:25) -->
+                    <div class="m-call-help-btn" onclick="window.location.href='tel:9883398842'">
+                        <span style="background:#fff;border:1px solid #E5E7EB;padding:5px 10px;border-radius:14px;font-size:11px;font-weight:700;color:#1D4ED8;box-shadow:0 2px 8px rgba(0,0,0,0.1);">সহায়তা নিন</span>
                         <span style="width:42px;height:42px;border-radius:50%;background:#2563EB;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 12px rgba(37,99,235,0.4);">📞</span>
                     </div>
 
@@ -4321,13 +4442,13 @@
                             </div>
                             <div style="display:flex;gap:14px;flex-shrink:0;">
                                 <button type="button" onclick="toggleWishlist(${p.id})" style="background:none;border:none;font-size:20px;cursor:pointer;">♡</button>
-                                <button type="button" onclick="shareOnWhatsApp('Shop ${p.title} on LimeRoad!')" style="background:none;border:none;font-size:19px;cursor:pointer;">⊶</button>
+                                <button type="button" onclick="shareOnWhatsApp('MDX Fashion থেকে পছন্দের পোশাক: ${p.title}')" style="background:none;border:none;font-size:19px;cursor:pointer;">⊶</button>
                             </div>
                         </div>
 
                         <!-- Pair With Row (Video 02:11 - 02:12) -->
                         <div style="margin-top:12px;">
-                            <b style="font-size:13px;color:#111;display:block;margin-bottom:8px;">Pair With</b>
+                            <b style="font-size:13px;color:#111;display:block;margin-bottom:8px;">একসাথে দারুণ মানাবে</b>
                             <div style="display:flex;gap:8px;overflow-x:auto;">${pairHtml}</div>
                         </div>
 
@@ -4335,10 +4456,10 @@
                         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #F3F4F6;">
                             <div>
                                 <div style="font-size:18px;font-weight:900;color:#111;">₹ ${p.price} <span style="font-size:13px;color:#9CA3AF;font-weight:400;">ⓘ</span></div>
-                                <div style="font-size:11px;color:#6B7280;">MRP inclusive of all taxes</div>
+                                <div style="font-size:11px;color:#6B7280;">সব কর ও ট্যাক্স অন্তর্ভুক্ত</div>
                             </div>
                             <div style="background:#FEF9C3;color:#A16207;padding:6px 12px;border-radius:6px;font-size:12.5px;font-weight:800;">
-                                Get Gold Price ₹${goldPrice}
+                                গোল্ড স্পেশাল দাম ₹${goldPrice}
                             </div>
                         </div>
                     </div>
@@ -4346,26 +4467,26 @@
                     <!-- Applicable Offers Horizontal Cards (Video 02:12 - 02:13) -->
                     <div style="padding:14px;border-bottom:6px solid #F3F4F6;">
                         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                            <b style="font-size:14px;color:#111;">Applicable Offers</b>
-                            <span style="font-size:12px;color:#6B7280;text-decoration:underline;cursor:pointer;" onclick="showToast('Extra 15% off on Prepaid Orders')">View Details</span>
+                            <b style="font-size:14px;color:#111;">প্রযোজ্য অফারসমূহ</b>
+                            <span style="font-size:12px;color:#6B7280;text-decoration:underline;cursor:pointer;" onclick="showToast('অনলাইন পেমেন্টে অতিরিক্ত ১৫% ছাড়')">বিস্তারিত দেখুন</span>
                         </div>
                         <div style="display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;">
                             <div style="min-width:210px;border:1px solid #E5E7EB;border-radius:8px;padding:10px 12px;background:linear-gradient(90deg,#EFF6FF 24%,#FFFFFF 24%);display:flex;align-items:center;gap:12px;">
-                                <b style="font-family:Georgia,serif;font-size:20px;color:#93C5FD;">LR</b>
+                                <b style="font-family:Georgia,serif;font-size:20px;color:#93C5FD;">MDX</b>
                                 <div style="flex:1;">
-                                    <b style="font-size:13px;display:block;">₹ 200 OFF</b>
+                                    <b style="font-size:13px;display:block;">₹ ২০০ ছাড়</b>
                                     <span style="font-size:11px;font-weight:700;color:#374151;">PREPAID15</span>
-                                    <p style="font-size:10px;color:#6B7280;margin:2px 0 6px;">Extra 15% off on orders above ₹999.</p>
-                                    <button type="button" onclick="appliedCoupon='PREPAID15';showToast('🎉 Copied PREPAID15')" style="width:100%;padding:4px;border:1px solid #D1D5DB;background:#fff;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;">Copy</button>
+                                    <p style="font-size:10px;color:#6B7280;margin:2px 0 6px;">₹৯৯৯ এর উপরে কেনাকাটায় অতিরিক্ত ১৫% ছাড়।</p>
+                                    <button type="button" onclick="appliedCoupon='PREPAID15';showToast('🎉 কুপন PREPAID15 কপি হয়েছে')" style="width:100%;padding:4px;border:1px solid #D1D5DB;background:#fff;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;">কপি করুন</button>
                                 </div>
                             </div>
                             <div style="min-width:210px;border:1px solid #E5E7EB;border-radius:8px;padding:10px 12px;background:linear-gradient(90deg,#EFF6FF 24%,#FFFFFF 24%);display:flex;align-items:center;gap:12px;">
-                                <b style="font-family:Georgia,serif;font-size:20px;color:#93C5FD;">LR</b>
+                                <b style="font-family:Georgia,serif;font-size:20px;color:#93C5FD;">MDX</b>
                                 <div style="flex:1;">
-                                    <b style="font-size:13px;display:block;">₹ 135 OFF</b>
+                                    <b style="font-size:13px;display:block;">₹ ১৩৫ ছাড়</b>
                                     <span style="font-size:11px;font-weight:700;color:#374151;">LRNEW200</span>
-                                    <p style="font-size:10px;color:#6B7280;margin:2px 0 6px;">Extra discount on orders above ₹599.</p>
-                                    <button type="button" onclick="appliedCoupon='LRNEW200';showToast('🎉 Copied LRNEW200')" style="width:100%;padding:4px;border:1px solid #D1D5DB;background:#fff;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;">Copy</button>
+                                    <p style="font-size:10px;color:#6B7280;margin:2px 0 6px;">₹৫৯৯ এর উপরে কেনাকাটায় বিশেষ ছাড়।</p>
+                                    <button type="button" onclick="appliedCoupon='LRNEW200';showToast('🎉 কুপন LRNEW200 কপি হয়েছে')" style="width:100%;padding:4px;border:1px solid #D1D5DB;background:#fff;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;">কপি করুন</button>
                                 </div>
                             </div>
                         </div>
@@ -4374,8 +4495,8 @@
                     <!-- Select Size (Video 02:13) -->
                     <div style="padding:14px;border-bottom:6px solid #F3F4F6;">
                         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                            <b style="font-size:14px;color:#111;">Select Size</b>
-                            <span style="font-size:12px;color:#6B7280;text-decoration:underline;cursor:pointer;" onclick="showToast('Size Guide: Standard Indian Sizing')">Size Guide</span>
+                            <b style="font-size:14px;color:#111;">সাইজ বেছে নিন</b>
+                            <span style="font-size:12px;color:#6B7280;text-decoration:underline;cursor:pointer;" onclick="showToast('স্ট্যান্ডার্ড ইন্ডিয়ান সাইজ মাপজোখ অনুযায়ী')">সাইজ গাইড</span>
                         </div>
                         <div style="display:flex;gap:8px;flex-wrap:wrap;" id="mPdpSizeList">
                             ${sizes.map((s, i) => `
@@ -4389,23 +4510,23 @@
 
                     <!-- Check Delivery Date & 3 Trust Badges (Video 02:13 - 02:14) -->
                     <div style="padding:14px;border-bottom:6px solid #F3F4F6;">
-                        <b style="font-size:14px;color:#111;display:block;margin-bottom:10px;">Check Delivery Date</b>
+                        <b style="font-size:14px;color:#111;display:block;margin-bottom:10px;">ডেলিভারির তারিখ দেখুন</b>
                         <div style="display:flex;border:1px solid #E5E7EB;border-radius:6px;overflow:hidden;margin-bottom:14px;">
-                            <input type="text" id="mPinInput" placeholder="eg: 400053" maxlength="6" style="flex:1;padding:10px 12px;border:none;outline:none;font-size:13px;">
-                            <button type="button" onclick="showToast('✅ Express Delivery available in 2-4 days!')" style="padding:0 16px;border:none;background:#F9FAFB;color:#374151;font-weight:700;font-size:13px;cursor:pointer;">Check</button>
+                            <input type="text" id="mPinInput" placeholder="যেমন: ৭০০০০১" maxlength="6" style="flex:1;padding:10px 12px;border:none;outline:none;font-size:13px;">
+                            <button type="button" onclick="showToast('✅ আপনার এলাকায় ২-৪ দিনের মধ্যে ডেলিভারি সুবিধা আছে!')" style="padding:0 16px;border:none;background:#F9FAFB;color:#374151;font-weight:700;font-size:13px;cursor:pointer;">যাচাই করুন</button>
                         </div>
                         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
                             <div style="padding:8px 4px;border-right:1px solid #F3F4F6;">
                                 <div style="font-size:20px;">🚚</div>
-                                <span style="font-size:11px;color:#4B5563;display:block;margin-top:4px;">Free Delivery<br>available</span>
+                                <span style="font-size:11px;color:#4B5563;display:block;margin-top:4px;">বিনামূল্যে<br>ডেলিভারি সুবিধা</span>
                             </div>
                             <div style="padding:8px 4px;border-right:1px solid #F3F4F6;">
                                 <div style="font-size:20px;">🪙</div>
-                                <span style="font-size:11px;color:#4B5563;display:block;margin-top:4px;">Cash on Delivery<br>available</span>
+                                <span style="font-size:11px;color:#4B5563;display:block;margin-top:4px;">ক্যাশ অন<br>ডেলিভারি সুবিধা</span>
                             </div>
                             <div style="padding:8px 4px;">
                                 <div style="font-size:20px;">🔄</div>
-                                <span style="font-size:11px;color:#4B5563;display:block;margin-top:4px;">Easy Exchange/<br>Return within 7 Days</span>
+                                <span style="font-size:11px;color:#4B5563;display:block;margin-top:4px;">৭ দিনের সহজ<br>রিটার্ন ও এক্সচেঞ্জ</span>
                             </div>
                         </div>
                     </div>
@@ -4413,22 +4534,22 @@
                     <!-- Product Highlights Accordion (Video 02:14 - 02:15) -->
                     <div style="padding:14px;border-bottom:6px solid #F3F4F6;">
                         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-                            <b style="font-size:14px;color:#111;">📦 Product Highlights</b>
+                            <b style="font-size:14px;color:#111;">📦 প্রোডাক্টের বৈশিষ্ট্য</b>
                             <span>⌃</span>
                         </div>
                         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px;">
-                            <div><span style="color:#9CA3AF;font-size:11.5px;display:block;">material</span><b>${p.specs?.material || 'Denim Cotton Stretch'}</b></div>
-                            <div><span style="color:#9CA3AF;font-size:11.5px;display:block;">length</span><b>${p.specs?.length || 'Ankle length'}</b></div>
-                            <div><span style="color:#9CA3AF;font-size:11.5px;display:block;">waist rise</span><b>${p.specs?.['waist rise'] || 'High Rise'}</b></div>
-                            <div><span style="color:#9CA3AF;font-size:11.5px;display:block;">fit</span><b>${p.specs?.fit || 'Skinny fit'}</b></div>
-                            <div><span style="color:#9CA3AF;font-size:11.5px;display:block;">color</span><b>${activePdpColor}</b></div>
-                            <div><span style="color:#9CA3AF;font-size:11.5px;display:block;">brand name</span><b>${p.brand}</b></div>
+                            <div><span style="color:#9CA3AF;font-size:11.5px;display:block;">কাপড়ের উপাদান</span><b>${p.specs?.material || 'Denim Cotton Stretch'}</b></div>
+                            <div><span style="color:#9CA3AF;font-size:11.5px;display:block;">দৈর্ঘ্য</span><b>${p.specs?.length || 'Ankle length'}</b></div>
+                            <div><span style="color:#9CA3AF;font-size:11.5px;display:block;">ওয়েস্ট রাইজ</span><b>${p.specs?.['waist rise'] || 'High Rise'}</b></div>
+                            <div><span style="color:#9CA3AF;font-size:11.5px;display:block;">ফিটনেস</span><b>${p.specs?.fit || 'Skinny fit'}</b></div>
+                            <div><span style="color:#9CA3AF;font-size:11.5px;display:block;">কালার</span><b>${activePdpColor}</b></div>
+                            <div><span style="color:#9CA3AF;font-size:11.5px;display:block;">ব্র্যান্ড নাম</span><b>${p.brand}</b></div>
                         </div>
                     </div>
 
                     <!-- Trending Similar Styles (Video 02:15 - 02:17) -->
                     <div style="padding:14px;" id="mSimilarSec">
-                        <b style="font-size:14px;color:#111;display:block;margin-bottom:10px;">Trending Similar Styles</b>
+                        <b style="font-size:14px;color:#111;display:block;margin-bottom:10px;">অনুরূপ ট্রেন্ডি কালেকশন</b>
                         <div class="m-prod-grid-2" style="padding:0;">${similarHtml}</div>
                     </div>
 
@@ -4436,11 +4557,11 @@
                     <div class="m-pdp-sticky-bar" style="position:fixed;bottom:60px;left:0;right:0;background:#FFFFFF;padding:10px 14px;border-top:1px solid #E5E7EB;display:grid;grid-template-columns:1fr 1fr;gap:10px;z-index:440;">
                         <button type="button" onclick="quickAddToCart(${p.id})"
                                 style="padding:12px;border-radius:6px;border:1px solid #9CA3AF;background:#FFFFFF;color:#111827;font-size:14px;font-weight:700;cursor:pointer;">
-                            Add to Cart
+                            ব্যাগে যোগ করুন
                         </button>
                         <button type="button" onclick="openMobileSizeSheet(${p.id})"
                                 style="padding:12px;border-radius:6px;border:none;background:#84CC16;color:#FFFFFF;font-size:14px;font-weight:700;cursor:pointer;">
-                            Buy Now
+                            এখনই কিনুন
                         </button>
                     </div>
 
@@ -4448,8 +4569,8 @@
                     <div id="mSizeBottomSheet" onclick="this.style.display='none'" style="position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:900;display:none;align-items:flex-end;">
                         <div onclick="event.stopPropagation()" style="width:100%;background:#fff;border-radius:18px 18px 0 0;padding:20px 16px;animation:mSlideUpSheet 0.25s ease;">
                             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-                                <b style="font-size:15px;color:#111;">Select Size</b>
-                                <span style="font-size:12px;color:#6B7280;text-decoration:underline;">Size Guide</span>
+                                <b style="font-size:15px;color:#111;">সাইজ বেছে নিন</b>
+                                <span style="font-size:12px;color:#6B7280;text-decoration:underline;">সাইজ গাইড</span>
                             </div>
                             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
                                 ${sizes.map((s, i) => `
@@ -4460,12 +4581,12 @@
                                 `).join('')}
                             </div>
                             <div style="margin-bottom:16px;">
-                                <span style="font-size:11.5px;color:#6B7280;display:block;">Price</span>
-                                <b style="font-size:16px;color:#111;">₹${p.price}</b> <del style="font-size:13px;color:#9CA3AF;">₹${p.mrp}</del> <span style="font-size:13px;color:#65A30D;font-weight:700;">(${p.discount_percent}% Off)</span>
+                                <span style="font-size:11.5px;color:#6B7280;display:block;">মূল্য</span>
+                                <b style="font-size:16px;color:#111;">₹${p.price}</b> <del style="font-size:13px;color:#9CA3AF;">₹${p.mrp}</del> <span style="font-size:13px;color:#65A30D;font-weight:700;">(${p.discount_percent}% ছাড়)</span>
                             </div>
                             <button type="button" onclick="document.getElementById('mSizeBottomSheet').style.display='none';addPdpToCart(${p.id}, true);"
                                     style="width:100%;padding:13px;border:none;border-radius:6px;background:#84CC16;color:#FFFFFF;font-size:15px;font-weight:700;cursor:pointer;">
-                                Buy Now
+                                এখনই কিনুন
                             </button>
                         </div>
                     </div>
@@ -4557,11 +4678,11 @@
                                         <button type="button" onclick="event.stopPropagation();toggleWishlist(${p.id})" style="background:none;border:none;font-size:18px;">♡</button>
                                     </div>
                                     <div class="m-prod-price-row">
-                                        <b>₹${p.price}</b> <del>₹${p.mrp}</del> <span class="m-disc">${p.discount_percent}% off</span>
+                                        <b>₹${p.price}</b> <del>₹${p.mrp}</del> <span class="m-disc">${p.discount_percent}% ছাড়</span>
                                     </div>
                                     <div class="m-best-price-row">
                                         <span class="m-bp-icon">%</span>
-                                        <span>Best Price ₹ ${bestPrice}</span>
+                                        <span>সেরা দাম ₹ ${bestPrice}</span>
                                     </div>
                                 </div>
                             `;
@@ -4627,5 +4748,12 @@
             noMegaItems.forEach(el => el.addEventListener('mouseenter', closeAllMegaMenus));
         })();
     </script>
+
+    <!-- Floating WhatsApp Helpline Button -->
+    <a href="https://wa.me/919883398842?text=নমস্কার,%20MDX%20Fashion%20থেকে%20কেনাকাটার%20জন্য%20যোগাযোগ%20করছি।" target="_blank" rel="noopener noreferrer" class="floating-whatsapp-btn" title="হোয়াটসঅ্যাপ হেল্পলাইন (+91 98833 98842)">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="#FFFFFF">
+            <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.22-.19-.47-.32z"/>
+        </svg>
+    </a>
 </body>
 </html>

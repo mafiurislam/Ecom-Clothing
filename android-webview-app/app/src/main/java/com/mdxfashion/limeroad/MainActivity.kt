@@ -43,9 +43,9 @@ class MainActivity : AppCompatActivity() {
         settings.useWideViewPort = true
         settings.loadWithOverviewMode = true
         settings.cacheMode = WebSettings.LOAD_DEFAULT
-        settings.userAgentString = settings.userAgentString + " LimeRoadAndroidWebView/1.0"
+        settings.userAgentString = settings.userAgentString + " MDXFashionApp/1.0"
 
-        swipeRefresh.setColorSchemeColors(0xFFD3145A.toInt())
+        swipeRefresh.setColorSchemeColors(0xFFD4AF37.toInt(), 0xFF111827.toInt())
         swipeRefresh.setOnRefreshListener {
             webView.reload()
         }
