@@ -910,5 +910,6 @@ class DatabaseSeeder extends Seeder
     }
         // Call Video Products & Categories Seeder matching exact APK Video
         $this->call(VideoProductsSeeder::class);
+        $this->call(LimeRoadExpandedCatalogSeeder::class);
     }
 }

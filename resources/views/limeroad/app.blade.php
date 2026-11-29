@@ -4915,6 +4915,7 @@ ${fullImgUrl}
 
         // Infinite Scroll with Shimmer Skeleton Loaders (Video 00:14, 00:20, 00:27)
         let isFetchingMore = false;
+        let infiniteScrollOffset = 8;
         window.addEventListener('scroll', () => {
             const homeView = document.getElementById('mScreen-home');
             if (!homeView || !homeView.classList.contains('active')) return;
@@ -4941,7 +4942,13 @@ ${fullImgUrl}
                     setTimeout(() => {
                         skel.remove();
                         const allProds = Object.values(CATALOG);
-                        const moreCards = allProds.slice(0, 4).map(p => {
+                        let nextBatch = allProds.slice(infiniteScrollOffset, infiniteScrollOffset + 6);
+                        if (nextBatch.length < 6) {
+                            nextBatch = nextBatch.concat(allProds.slice(0, 6 - nextBatch.length));
+                        }
+                        infiniteScrollOffset = (infiniteScrollOffset + 6) % allProds.length;
+
+                        const moreCards = nextBatch.map(p => {
                             const bestPrice = Math.max(199, Math.round(p.price * 0.89));
                             return `
                                 <div class="m-prod-card" onclick="handleProductClick(${p.id})">
