@@ -83,3 +83,12 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       continue-on-error: true
+
+    - name: Upload Failure Log
+      if: failure()
+      uses: actions/upload-artifact@v4
+      with:
+        name: build-failure-diagnostic
+        path: |
+          android-webview-app/app/build/reports/
+          android-webview-app/build/
