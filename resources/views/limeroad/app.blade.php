@@ -1563,6 +1563,58 @@
             }
         }
 
+        /* WhatsApp Order Button for Cards and PDP */
+        .m-wa-order-btn {
+            width: 100%;
+            margin-top: 6px;
+            background: #25D366;
+            color: #FFFFFF !important;
+            border: none;
+            border-radius: 6px;
+            padding: 7px 10px;
+            font-size: 11.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(37, 211, 102, 0.28);
+            transition: background 0.15s, transform 0.1s;
+            text-decoration: none;
+            box-sizing: border-box;
+        }
+        .m-wa-order-btn:hover {
+            background: #1EBE5D;
+            transform: translateY(-1px);
+        }
+        .m-wa-order-btn:active {
+            transform: scale(0.98);
+        }
+        .btn-wa-order-full {
+            width: 100%;
+            background: #25D366;
+            color: #FFFFFF !important;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 13.5px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(37, 211, 102, 0.35);
+            margin-top: 10px;
+            transition: background 0.15s, transform 0.1s;
+            box-sizing: border-box;
+        }
+        .btn-wa-order-full:hover {
+            background: #1EBE5D;
+            transform: translateY(-1px);
+        }
+
         /* APK Download Pill Button */
         .apk-pill-btn {
             display: inline-flex;
@@ -2443,7 +2495,7 @@
                             </div>
                             <div class="story-right-thumbs">
                                 @foreach($sideProds as $idx => $sp)
-                                    <div class="story-thumb-item" onclick="event.stopPropagation(); openProductDetail({{ $sp->id }})">
+                                    <div class="story-thumb-item" onclick="event.stopPropagation(); handleDesktopProductClick({{ $sp->id }})">
                                         <img src="{{ $sp->image }}" alt="{{ $sp->title }}" loading="lazy">
                                         @if($idx === 2)
                                             <div class="story-plus-overlay" onclick="event.stopPropagation(); openStoryCollectionModal({{ $look->id }}, '{{ addslashes($look->title) }}', {{ json_encode($lookProds->pluck('id')) }})">
@@ -2461,11 +2513,16 @@
                                 <button type="button" class="story-icon-btn" id="lookLikeBtn-{{ $look->id }}" onclick="toggleLikeItem('look', {{ $look->id }})" title="Like Story">
                                     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#D3145A" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                                 </button>
-                                <button type="button" class="story-icon-btn" onclick="shareOnWhatsApp('Check out this LimeRoad Exclusive Story by {{ addslashes($look->curator_name) }}!')" title="Share Story">
+                                <button type="button" class="story-icon-btn" onclick="shareOnWhatsApp('MDX Fashion কালেকশন: {{ addslashes($look->curator_name) }}')" title="Share Story">
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="1.9"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
                                 </button>
                             </div>
                         </div>
+
+                        <button type="button" class="m-wa-order-btn" onclick="event.stopPropagation(); orderProductOnWhatsApp({{ $mainProd->id ?? 1 }})" style="margin: 6px 12px 12px; width: calc(100% - 24px); border-radius: 6px; padding: 7px 10px; font-size: 12px;">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.22-.19-.47-.32z"/></svg>
+                            <span>হোয়াটসঅ্যাপে অর্ডার করুন</span>
+                        </button>
                     </article>
                 @endforeach
             @endif
@@ -2489,7 +2546,7 @@
                         <span class="story-author-text">By <b>Ankita Manot</b></span>
                     </div>
 
-                    <div class="story-collage-box" onclick="openProductDetail({{ $product->id }})">
+                    <div class="story-collage-box" onclick="handleDesktopProductClick({{ $product->id }})">
                         <div class="story-main-photo">
                             <img src="{{ $galleryImgs[0] }}" alt="{{ $product->title }}" loading="lazy">
                         </div>
@@ -2508,16 +2565,21 @@
                     </div>
 
                     <div class="story-card-footer">
-                        <span class="story-footer-title">LIMEROAD EXCLUSIVE STOR</span>
+                        <span class="story-footer-title">MDX EXCLUSIVE STORE</span>
                         <div class="story-footer-icons">
                             <button type="button" class="story-icon-btn" id="wishBtn-{{ $product->id }}" onclick="toggleWishlist({{ $product->id }})" title="Like">
                                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#D3145A" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                             </button>
-                            <button type="button" class="story-icon-btn" onclick="shareOnWhatsApp('Shop {{ addslashes($product->brand . ' ' . $product->title) }} at ₹{{ $product->price }} on LimeRoad!')" title="Share">
+                            <button type="button" class="story-icon-btn" onclick="shareOnWhatsApp('MDX Fashion: {{ addslashes($product->brand . ' ' . $product->title) }} at ₹{{ $product->price }}')" title="Share">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="1.9"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
                             </button>
                         </div>
                     </div>
+
+                    <button type="button" class="m-wa-order-btn" onclick="event.stopPropagation(); orderProductOnWhatsApp({{ $product->id }})" style="margin: 6px 12px 12px; width: calc(100% - 24px); border-radius: 6px; padding: 7px 10px; font-size: 12px;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.22-.19-.47-.32z"/></svg>
+                        <span>হোয়াটসঅ্যাপে ছবিসহ অর্ডার করুন</span>
+                    </button>
                 </article>
 
                 @if($loop->iteration % 8 === 0 && $banners->count() > 0)
@@ -3206,25 +3268,44 @@
         </div>
     </div>
 
-    <!-- LOGIN MODAL -->
+    <!-- LOGIN / CUSTOMER REGISTRATION MODAL -->
     <div class="drawer-backdrop" id="loginModal" onclick="closeModal('loginModal')">
-        <div class="drawer-sheet" onclick="event.stopPropagation()">
-            <div class="sheet-header">
-                <h4>MDX ফ্যাশনে লগইন / সাইন আপ</h4>
-                <button type="button" class="close-x" onclick="closeModal('loginModal')">✕</button>
-            </div>
-            <form onsubmit="handleUserLogin(event)" style="padding:24px 20px;">
-                <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-                    <img src="{{ asset('images/logo.png') }}" alt="MDX" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37;">
+        <div class="drawer-sheet" onclick="event.stopPropagation()" style="max-width:440px;border-radius:14px;overflow:hidden;">
+            <div class="sheet-header" style="background:#111827;color:#fff;padding:16px 20px;">
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <img src="{{ asset('images/logo.png') }}" alt="MDX" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:1.5px solid #D4AF37;">
                     <div>
-                        <div style="font-size:22px;font-weight:900;">MDX <span style="color:#D4AF37;">Fashion</span></div>
-                        <div style="font-size:11px;color:#854D0E;">আপনার বিশ্বস্ত অনলাইন শপ</div>
+                        <h4 style="margin:0;font-size:16px;color:#fff;">MDX Fashion - কাস্টমার লগইন</h4>
+                        <div style="font-size:11px;color:#D4AF37;">একবার লগইন করলেই যেকোনো প্রোডাক্ট অর্ডার করতে পারবেন</div>
                     </div>
                 </div>
-                <p style="font-size:13px;color:#666;margin-bottom:18px;">আপনার নাম ও মোবাইল নম্বর দিয়ে অর্ডার এবং সেভ করা কালেকশন দেখুন।</p>
-                <input type="text" id="loginUserName" class="form-input" placeholder="আপনার পুরো নাম *" required>
-                <input type="tel" id="loginUserPhone" class="form-input" placeholder="১০ সংখ্যার মোবাইল নম্বর *" required>
-                <button type="submit" class="btn-fill-pink" style="width:100%;margin-top:6px;">এগিয়ে যান ও লগইন করুন</button>
+                <button type="button" class="close-x" onclick="closeModal('loginModal')" style="color:#fff;">✕</button>
+            </div>
+            <form onsubmit="handleUserLogin(event)" style="padding:22px 20px;background:#fff;">
+                <div style="background:#FEFCE8;border:1px solid #FEF08A;padding:10px 12px;border-radius:8px;margin-bottom:16px;">
+                    <p id="loginModalSubtitle" style="font-size:12.5px;color:#854D0E;margin:0;line-height:1.4;">
+                        🛒 প্রোডাক্ট অর্ডার বা পারচেস করতে আপনার <b>নাম</b> এবং <b>ফোন নম্বর</b> দিন। একবার সাবমিট করলেই লগইন হয়ে যাবে এবং লগআউট না করা পর্যন্ত আর লগইন করতে হবে না।
+                    </p>
+                </div>
+
+                <div style="margin-bottom:12px;">
+                    <label style="font-size:12px;font-weight:700;color:#374151;display:block;margin-bottom:5px;">আপনার পুরো নাম *</label>
+                    <input type="text" id="loginUserName" class="form-input" placeholder="যেমন: রাহুল সরকার" required style="margin:0;">
+                </div>
+
+                <div style="margin-bottom:12px;">
+                    <label style="font-size:12px;font-weight:700;color:#374151;display:block;margin-bottom:5px;">১০ সংখ্যার মোবাইল নম্বর *</label>
+                    <input type="tel" id="loginUserPhone" class="form-input" placeholder="যেমন: 9883398842" maxlength="10" required style="margin:0;">
+                </div>
+
+                <div style="margin-bottom:16px;">
+                    <label style="font-size:12px;font-weight:700;color:#374151;display:block;margin-bottom:5px;">ডেলিভারি ঠিকানা / গ্রাম / শহর (ঐচ্ছিক)</label>
+                    <input type="text" id="loginUserAddress" class="form-input" placeholder="গ্রাম / থানা / জেলা" style="margin:0;">
+                </div>
+
+                <button type="submit" class="btn-fill-pink" style="width:100%;padding:13px;font-size:15px;font-weight:800;border-radius:8px;background:var(--lr-pink);display:flex;align-items:center;justify-content:center;gap:6px;">
+                    <span>লগইন করুন ও অর্ডার করুন</span> ❯
+                </button>
             </form>
         </div>
     </div>
@@ -3390,28 +3471,181 @@
             document.getElementById('ordersModal').classList.add('open');
         }
 
+        function isUserLoggedIn() {
+            return !!(loggedInUser && loggedInUser.name && loggedInUser.phone);
+        }
+
+        let pendingAuthAction = null;
+
+        function requireLogin(callback, actionName = 'অর্ডার করতে') {
+            if (isUserLoggedIn()) {
+                if (typeof callback === 'function') callback();
+                return true;
+            }
+
+            pendingAuthAction = callback;
+            const subTitle = document.getElementById('loginModalSubtitle');
+            if (subTitle) {
+                subTitle.innerHTML = `🛒 <b>${actionName}</b> আপনার নাম ও ফোন নম্বর দিয়ে একবার লগইন করে নিন। একবার সাবমিট করলেই লগইন হয়ে যাবে এবং লগআউট না করা পর্যন্ত আর লগইন করতে হবে না।`;
+            }
+            openLoginModal();
+            return false;
+        }
+
         function openLoginModal() {
             document.getElementById('loginModal').classList.add('open');
+            setTimeout(() => document.getElementById('loginUserName')?.focus(), 150);
         }
 
         function handleUserLogin(e) {
             e.preventDefault();
             const name = document.getElementById('loginUserName').value.trim();
             const phone = document.getElementById('loginUserPhone').value.trim();
-            loggedInUser = { name, phone };
+            const address = document.getElementById('loginUserAddress')?.value.trim() || '';
+
+            if (!name) {
+                showToast('⚠️ অনুগ্রহ করে আপনার পুরো নাম লিখুন');
+                return;
+            }
+            const cleanPhone = phone.replace(/\D/g, '');
+            if (cleanPhone.length < 10) {
+                showToast('⚠️ অনুগ্রহ করে ১০ সংখ্যার সঠিক মোবাইল নম্বর লিখুন');
+                return;
+            }
+
+            loggedInUser = { name, phone: cleanPhone, address };
             localStorage.setItem('lr_user', JSON.stringify(loggedInUser));
             closeModal('loginModal');
             syncUserHeader();
-            showToast(`Welcome to LimeRoad, <b>${name}</b>!`);
+            showToast(`✅ স্বাগতম, <b>${name}</b>! আপনি সফলভাবে লগইন হয়েছেন। এখন আপনি যেকোনো প্রোডাক্ট অর্ডার করতে পারবেন।`);
+
+            // If an action was waiting for login (e.g. view product, add to cart, whatsapp order), resume it!
+            if (typeof pendingAuthAction === 'function') {
+                const action = pendingAuthAction;
+                pendingAuthAction = null;
+                setTimeout(() => action(), 200);
+            }
+        }
+
+        function handleUserLogout() {
+            localStorage.removeItem('lr_user');
+            loggedInUser = null;
+            syncUserHeader();
+            showToast('👋 আপনি সফলভাবে লগআউট হয়েছেন। পরবর্তীতে অর্ডার করতে পুনরায় নাম ও ফোন নম্বর দিয়ে লগইন করতে পারবেন।');
         }
 
         function syncUserHeader() {
-            if (loggedInUser && loggedInUser.name) {
-                document.getElementById('userWelcomeTitle').textContent = `HI, ${loggedInUser.name.toUpperCase()}!`;
-                document.getElementById('userWelcomeSub').textContent = `+91 ${loggedInUser.phone}`;
-                document.getElementById('userLoginBtn').textContent = 'SWITCH ACCOUNT';
-                document.getElementById('ordersUserHeader').textContent = `${loggedInUser.name} (${loggedInUser.phone})`;
+            const welcomeTitle = document.getElementById('userWelcomeTitle');
+            const welcomeSub = document.getElementById('userWelcomeSub');
+            const loginBtn = document.getElementById('userLoginBtn');
+            const ordersHeader = document.getElementById('ordersUserHeader');
+            const mWelcome = document.getElementById('mDrawerWelcome');
+            const mSignBtn = document.getElementById('mDrawerSignBtn');
+            const chkName = document.getElementById('chkName');
+            const chkPhone = document.getElementById('chkPhone');
+            const chkAddress = document.getElementById('chkAddress');
+
+            if (isUserLoggedIn()) {
+                if (welcomeTitle) welcomeTitle.textContent = `স্বাগতম, ${loggedInUser.name}!`;
+                if (welcomeSub) welcomeSub.textContent = `মোবাইল: +৯১ ${loggedInUser.phone}`;
+                if (loginBtn) {
+                    loginBtn.textContent = 'লগআউট করুন';
+                    loginBtn.style.background = '#DC2626';
+                    loginBtn.onclick = handleUserLogout;
+                }
+                if (ordersHeader) ordersHeader.textContent = `${loggedInUser.name} (${loggedInUser.phone})`;
+                if (mWelcome) mWelcome.textContent = `স্বাগতম, ${loggedInUser.name}`;
+                if (mSignBtn) {
+                    mSignBtn.innerHTML = `লগআউট করুন <span style="font-size:12px;">✕</span>`;
+                    mSignBtn.style.color = '#F87171';
+                    mSignBtn.onclick = handleUserLogout;
+                }
+                if (chkName && !chkName.value) chkName.value = loggedInUser.name;
+                if (chkPhone && !chkPhone.value) chkPhone.value = loggedInUser.phone;
+                if (chkAddress && !chkAddress.value && loggedInUser.address) chkAddress.value = loggedInUser.address;
+            } else {
+                if (welcomeTitle) welcomeTitle.textContent = 'স্বাগতম!';
+                if (welcomeSub) welcomeSub.textContent = 'অ্যাকাউন্ট ও অর্ডার দেখতে';
+                if (loginBtn) {
+                    loginBtn.textContent = 'লগইন করুন';
+                    loginBtn.style.background = 'var(--lr-pink)';
+                    loginBtn.onclick = openLoginModal;
+                }
+                if (ordersHeader) ordersHeader.textContent = 'আমার অর্ডারসমূহ';
+                if (mWelcome) mWelcome.textContent = 'স্বাগতম, প্রিয় গ্রাহক';
+                if (mSignBtn) {
+                    mSignBtn.innerHTML = `লগইন বা রেজিস্টার করুন <span style="font-size:12px;">❯</span>`;
+                    mSignBtn.style.color = '#D4AF37';
+                    mSignBtn.onclick = function() { toggleMobileDarkDrawer(false); openLoginModal(); };
+                }
             }
+        }
+
+        // Product Click Handlers for Desktop & Mobile that require login
+        function handleProductClick(productId) {
+            if (!isUserLoggedIn()) {
+                requireLogin(() => openMobilePdp(productId), 'প্রোডাক্টটি কিনতে ও দেখতে');
+                return;
+            }
+            openMobilePdp(productId);
+        }
+
+        function handleDesktopProductClick(productId) {
+            if (!isUserLoggedIn()) {
+                requireLogin(() => openProductDetail(productId), 'প্রোডাক্টটি কিনতে ও দেখতে');
+                return;
+            }
+            openProductDetail(productId);
+        }
+
+        // Direct WhatsApp Product Order with full details, image, price & customer info!
+        function orderProductOnWhatsApp(productId) {
+            const p = CATALOG[productId];
+            if (!p) {
+                showToast('⚠️ প্রোডাক্টের তথ্য পাওয়া যায়নি!');
+                return;
+            }
+
+            // Require login so customer's name and phone are captured!
+            if (!isUserLoggedIn()) {
+                requireLogin(() => orderProductOnWhatsApp(productId), 'হোয়াটসঅ্যাপে ছবিসহ অর্ডার পাঠাতে');
+                return;
+            }
+
+            const customerName = loggedInUser?.name || 'সম্মানিত ক্রেতা';
+            const customerPhone = loggedInUser?.phone || '';
+            const customerAddress = loggedInUser?.address ? `\n📍 *ঠিকানা:* ${loggedInUser.address}` : '';
+            const size = activePdpSize || (Array.isArray(p.sizes) && p.sizes.length ? p.sizes[0] : 'Free Size');
+            const color = activePdpColor || (Array.isArray(p.colors) && p.colors.length ? p.colors[0] : 'Standard');
+            const currentOrigin = window.location.origin;
+
+            let fullImgUrl = p.image || '';
+            if (fullImgUrl && fullImgUrl.startsWith('/')) {
+                fullImgUrl = currentOrigin + fullImgUrl;
+            }
+
+            const msg = 
+`*🛍️ MDX FASHION নতুন অর্ডার রিকোয়েস্ট*
+------------------------------------
+👗 *প্রোডাক্টের নাম:* ${p.title}
+🏷️ *ব্র্যান্ড:* ${p.brand || 'MDX Fashion'}
+💰 *অর্ডার মূল্য:* ₹${p.price}
+💵 *আসল MRP:* ₹${p.mrp} (ছাড়: ${p.discount_percent}%)
+📏 *সাইজ:* ${size}
+🎨 *কালার:* ${color}
+
+🖼️ *প্রোডাক্টের ছবি লিঙ্ক:*
+${fullImgUrl}
+
+------------------------------------
+👤 *ক্রেতার নাম:* ${customerName}
+📱 *মোবাইল নম্বর:* ${customerPhone}${customerAddress}
+
+নমস্কার, আমি MDX Fashion থেকে এই প্রোডাক্টটি অর্ডার করতে চাই। দয়া করে অর্ডারটি কনফার্ম করুন।`;
+
+            const waUrl = `https://wa.me/919883398842?text=${encodeURIComponent(msg)}`;
+            window.open(waUrl, '_blank');
+            showToast(`✅ "${p.title}"-এর তথ্য ও ছবি সহ হোয়াটসঅ্যাপে অর্ডার পাঠানো হচ্ছে...`);
         }
 
         function openStoryCollectionModal(lookId, title, productIds) {
@@ -3421,14 +3655,19 @@
                 if (!p) return '';
                 return `
                     <div class="cart-item" style="border:1px solid #E5E7EB;border-radius:6px;margin-bottom:10px;">
-                        <img src="${p.image}" alt="${p.title}" onclick="closeModal('storyCollectionModal');openProductDetail(${p.id})" style="cursor:pointer;">
+                        <img src="${p.image}" alt="${p.title}" onclick="closeModal('storyCollectionModal');handleDesktopProductClick(${p.id})" style="cursor:pointer;">
                         <div style="flex:1;">
-                            <div style="font-size:11px;font-weight:700;color:#757575;">${p.brand}</div>
-                            <div style="font-size:13px;font-weight:600;margin:2px 0 6px;">${p.title}</div>
-                            <div style="font-size:14px;font-weight:800;">₹${p.price} <del style="color:#999;font-size:11px;font-weight:400;">₹${p.mrp}</del> <span style="color:#388E3C;font-size:11px;">(${p.discount_percent}% off)</span></div>
-                            <div style="margin-top:8px;display:flex;gap:8px;">
-                                <button type="button" onclick="quickAddToCart(${p.id})" style="background:var(--lr-pink);color:#fff;border:none;padding:6px 12px;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;">+ ADD TO CART</button>
-                                <button type="button" onclick="closeModal('storyCollectionModal');openProductDetail(${p.id})" style="background:#F3F4F6;border:none;padding:6px 10px;border-radius:4px;font-size:11px;cursor:pointer;">View Details</button>
+                            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                                <div>
+                                    <div style="font-size:11px;font-weight:700;color:#757575;">${p.brand}</div>
+                                    <div style="font-size:13px;font-weight:600;margin:2px 0 6px;">${p.title}</div>
+                                </div>
+                                <div style="font-size:14px;font-weight:800;text-align:right;">₹${p.price} <del style="color:#999;font-size:11px;font-weight:400;">₹${p.mrp}</del> <span style="color:#388E3C;font-size:11px;">(${p.discount_percent}% ছাড়)</span></div>
+                            </div>
+                            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+                                <button type="button" onclick="quickAddToCart(${p.id})" style="background:var(--lr-pink);color:#fff;border:none;padding:6px 12px;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;">+ ব্যাগে যোগ করুন</button>
+                                <button type="button" onclick="orderProductOnWhatsApp(${p.id})" style="background:#25D366;color:#fff;border:none;padding:6px 12px;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;">💬 হোয়াটসঅ্যাপে অর্ডার</button>
+                                <button type="button" onclick="closeModal('storyCollectionModal');handleDesktopProductClick(${p.id})" style="background:#F3F4F6;border:none;padding:6px 10px;border-radius:4px;font-size:11px;cursor:pointer;">বিস্তারিত দেখুন</button>
                             </div>
                         </div>
                     </div>
@@ -3500,7 +3739,7 @@
                     if (!p) return '';
                     return `
                         <div class="cart-item" style="border-radius:6px;margin-bottom:8px;border:1px solid #E5E7EB;">
-                            <img src="${p.image}" alt="${p.title}" onclick="closeModal('wishlistModal');openProductDetail(${p.id})" style="cursor:pointer;">
+                            <img src="${p.image}" alt="${p.title}" onclick="closeModal('wishlistModal');handleDesktopProductClick(${p.id})" style="cursor:pointer;">
                             <div style="flex:1;">
                                 <div style="font-size:11px;font-weight:700;color:#757575;">${p.brand}</div>
                                 <div style="font-size:13px;font-weight:600;margin:2px 0 6px;">${p.title}</div>
@@ -3578,6 +3817,10 @@
                                 <button type="button" class="btn-outline-pink" onclick="addPdpToCart(${p.id}, false)">ব্যাগে যোগ করুন</button>
                                 <button type="button" class="btn-fill-pink" onclick="addPdpToCart(${p.id}, true)">এখনই কিনুন</button>
                             </div>
+                            <button type="button" class="btn-wa-order-full" onclick="orderProductOnWhatsApp(${p.id})">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.22-.19-.47-.32z"/></svg>
+                                <span>💬 হোয়াটসঅ্যাপে ছবি ও ডিটেইলস সহ অর্ডার করুন</span>
+                            </button>
 
                             <div style="margin-top:18px;border-top:1px solid #EEE;padding-top:14px;">
                                 <b style="font-size:12.5px;display:block;margin-bottom:6px;">প্রোডাক্টের বিবরণ</b>
@@ -3605,6 +3848,7 @@
         }
 
         function quickAddToCart(productId) {
+            if (!requireLogin(() => quickAddToCart(productId), 'ব্যাগে যোগ করতে')) return;
             const p = CATALOG[productId];
             if (!p) return;
             const size = Array.isArray(p.sizes) && p.sizes.length ? p.sizes[0] : 'M';
@@ -3614,6 +3858,7 @@
         }
 
         function addPdpToCart(productId, openCheckoutNow) {
+            if (!requireLogin(() => addPdpToCart(productId, openCheckoutNow), openCheckoutNow ? 'এখনই কিনতে' : 'ব্যাগে যোগ করতে')) return;
             addItemToCartState(productId, activePdpSize || 'M', activePdpColor || 'Default', 1);
             closeModal('pdpModal');
             if (openCheckoutNow) {
@@ -3624,6 +3869,7 @@
         }
 
         function shopFullLook(productIds) {
+            if (!requireLogin(() => shopFullLook(productIds), 'কালেকশনের পণ্য ব্যাগে নিতে')) return;
             productIds.forEach(pid => {
                 const p = CATALOG[pid];
                 if (p) {
@@ -3803,6 +4049,11 @@
 
         async function submitOrderCheckout(e) {
             e.preventDefault();
+            if (!requireLogin(() => {
+                const form = document.querySelector('#cartContainer form');
+                if (form) form.requestSubmit();
+            }, 'অর্ডার সম্পন্ন করতে')) return;
+
             const btn = document.getElementById('placeOrderBtn');
             btn.disabled = true;
             btn.textContent = 'অর্ডার গ্রহণ করা হচ্ছে...';
@@ -4210,7 +4461,7 @@
                     const isAmber = (p.rating || 4.2) < 4.0;
 
                     return `
-                        <div class="m-prod-card" onclick="openMobilePdp(${p.id})">
+                        <div class="m-prod-card" onclick="handleProductClick(${p.id})">
                             <div class="m-prod-imgbox">
                                 <img src="${p.image}" alt="${p.title}" loading="lazy">
                                 <span class="m-rating-badge ${isAmber ? 'amber' : ''}">★ ${Number(p.rating || 4.2).toFixed(1)}</span>
@@ -4236,6 +4487,10 @@
                                 <span class="m-cdot" style="background:#1E3A8A;"></span>
                                 <span class="m-cdot" style="background:#78350F;"></span>
                             </div>
+                            <button type="button" class="m-wa-order-btn" onclick="event.stopPropagation(); orderProductOnWhatsApp(${p.id})">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.22-.19-.47-.32z"/></svg>
+                                <span>হোয়াটসঅ্যাপে অর্ডার</span>
+                            </button>
                         </div>
                     `;
                 }).join('');
@@ -4247,7 +4502,7 @@
             if (!container) return;
             const prods = Object.values(CATALOG).slice(0, 3);
             container.innerHTML = prods.map(p => `
-                <div onclick="openMobilePdp(${p.id})" style="border-radius:8px;overflow:hidden;height:130px;cursor:pointer;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.08);">
+                <div onclick="handleProductClick(${p.id})" style="border-radius:8px;overflow:hidden;height:130px;cursor:pointer;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.08);">
                     <img src="${p.image}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover;">
                 </div>
             `).join('');
@@ -4287,7 +4542,7 @@
                 grid.innerHTML = matched.map(p => {
                     const bestPrice = Math.max(199, Math.round(p.price * 0.89));
                     return `
-                        <div class="m-prod-card" onclick="openMobilePdp(${p.id})">
+                        <div class="m-prod-card" onclick="handleProductClick(${p.id})">
                             <div class="m-prod-imgbox">
                                 <img src="${p.image}" alt="${p.title}" loading="lazy">
                                 <span class="m-rating-badge">★ ${Number(p.rating || 4.2).toFixed(1)}</span>
@@ -4303,6 +4558,10 @@
                                 <span class="m-bp-icon">%</span>
                                 <span>সেরা দাম ₹ ${bestPrice}</span>
                             </div>
+                            <button type="button" class="m-wa-order-btn" onclick="event.stopPropagation(); orderProductOnWhatsApp(${p.id})">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.22-.19-.47-.32z"/></svg>
+                                <span>হোয়াটসঅ্যাপে অর্ডার</span>
+                            </button>
                         </div>
                     `;
                 }).join('');
@@ -4372,13 +4631,13 @@
             const allProds = Object.values(CATALOG);
 
             const pairHtml = allProds.slice(0, 4).map(item => `
-                <div onclick="openMobilePdp(${item.id})" style="width:68px;height:84px;border-radius:6px;overflow:hidden;border:1px solid #E5E7EB;flex-shrink:0;cursor:pointer;">
+                <div onclick="handleProductClick(${item.id})" style="width:68px;height:84px;border-radius:6px;overflow:hidden;border:1px solid #E5E7EB;flex-shrink:0;cursor:pointer;">
                     <img src="${item.image}" alt="" style="width:100%;height:100%;object-fit:cover;">
                 </div>
             `).join('');
 
             const similarHtml = allProds.slice(0, 4).map(item => `
-                <div class="m-prod-card" onclick="openMobilePdp(${item.id})">
+                <div class="m-prod-card" onclick="handleProductClick(${item.id})">
                     <div class="m-prod-imgbox" style="height:210px;">
                         <img src="${item.image}" alt="">
                         <span class="m-rating-badge">★ ${Number(item.rating || 4.2).toFixed(1)}</span>
@@ -4386,6 +4645,10 @@
                     <div class="m-prod-price-row" style="margin-top:6px;">
                         <b>₹${item.price}</b> <del>₹${item.mrp}</del> <span class="m-disc">${item.discount_percent}% ছাড়</span>
                     </div>
+                    <button type="button" class="m-wa-order-btn" onclick="event.stopPropagation(); orderProductOnWhatsApp(${item.id})">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.22-.19-.47-.32z"/></svg>
+                        <span>হোয়াটসঅ্যাপে অর্ডার</span>
+                    </button>
                 </div>
             `).join('');
 
@@ -4461,6 +4724,14 @@
                             <div style="background:#FEF9C3;color:#A16207;padding:6px 12px;border-radius:6px;font-size:12.5px;font-weight:800;">
                                 গোল্ড স্পেশাল দাম ₹${goldPrice}
                             </div>
+                        </div>
+
+                        <!-- Direct WhatsApp Order button right below price in Mobile PDP -->
+                        <div style="margin-top:12px;">
+                            <button type="button" class="btn-wa-order-full" onclick="orderProductOnWhatsApp(${p.id})">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.22-.19-.47-.32z"/></svg>
+                                <span>💬 হোয়াটসঅ্যাপে ছবি ও ডিটেইলস সহ অর্ডার করুন</span>
+                            </button>
                         </div>
                     </div>
 
@@ -4585,8 +4856,12 @@
                                 <b style="font-size:16px;color:#111;">₹${p.price}</b> <del style="font-size:13px;color:#9CA3AF;">₹${p.mrp}</del> <span style="font-size:13px;color:#65A30D;font-weight:700;">(${p.discount_percent}% ছাড়)</span>
                             </div>
                             <button type="button" onclick="document.getElementById('mSizeBottomSheet').style.display='none';addPdpToCart(${p.id}, true);"
-                                    style="width:100%;padding:13px;border:none;border-radius:6px;background:#84CC16;color:#FFFFFF;font-size:15px;font-weight:700;cursor:pointer;">
+                                    style="width:100%;padding:13px;border:none;border-radius:6px;background:#84CC16;color:#FFFFFF;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:8px;">
                                 এখনই কিনুন
+                            </button>
+                            <button type="button" onclick="document.getElementById('mSizeBottomSheet').style.display='none';orderProductOnWhatsApp(${p.id});" class="btn-wa-order-full">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.22-.19-.47-.32z"/></svg>
+                                <span>হোয়াটসঅ্যাপে ছবিসহ সরাসরি অর্ডার পাঠান</span>
                             </button>
                         </div>
                     </div>
@@ -4600,6 +4875,7 @@
         }
 
         function openMobileSizeSheet(productId) {
+            if (!requireLogin(() => openMobileSizeSheet(productId), 'এখনই প্রোডাক্ট কিনতে')) return;
             const sheet = document.getElementById('mSizeBottomSheet');
             if (sheet) sheet.style.display = 'flex';
         }
@@ -4668,7 +4944,7 @@
                         const moreCards = allProds.slice(0, 4).map(p => {
                             const bestPrice = Math.max(199, Math.round(p.price * 0.89));
                             return `
-                                <div class="m-prod-card" onclick="openMobilePdp(${p.id})">
+                                <div class="m-prod-card" onclick="handleProductClick(${p.id})">
                                     <div class="m-prod-imgbox">
                                         <img src="${p.image}" alt="${p.title}" loading="lazy">
                                         <span class="m-rating-badge">★ ${Number(p.rating || 4.2).toFixed(1)}</span>
@@ -4684,6 +4960,10 @@
                                         <span class="m-bp-icon">%</span>
                                         <span>সেরা দাম ₹ ${bestPrice}</span>
                                     </div>
+                                    <button type="button" class="m-wa-order-btn" onclick="event.stopPropagation(); orderProductOnWhatsApp(${p.id})" title="হোয়াটসঅ্যাপে অর্ডার করুন">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.22-.19-.47-.32z"/></svg>
+                                        <span>হোয়াটসঅ্যাপে অর্ডার</span>
+                                    </button>
                                 </div>
                             `;
                         }).join('');
