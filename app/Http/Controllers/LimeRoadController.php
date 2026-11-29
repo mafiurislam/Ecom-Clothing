@@ -13,6 +13,7 @@ use App\Models\Review;
 use App\Models\SiteSetting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
@@ -364,6 +365,49 @@ class LimeRoadController extends Controller
             'new_rating' => $product->rating,
             'reviews_count' => $product->reviews_count,
         ]);
+    }
+
+    /**
+     * Proxy external image for CORS-safe client sharing and blob creation
+     */
+    public function imageProxy(Request $request)
+    {
+        $url = $request->query('url');
+        if (!$url) {
+            return response('Missing image URL', 400);
+        }
+
+        if (str_starts_with($url, '/')) {
+            $path = public_path(ltrim($url, '/'));
+            if (file_exists($path)) {
+                return response()->file($path, [
+                    'Access-Control-Allow-Origin' => '*',
+                    'Cache-Control' => 'public, max-age=86400',
+                ]);
+            }
+        }
+
+        try {
+            $res = Http::timeout(10)->withoutVerifying()->get($url);
+            if ($res->successful()) {
+                $contentType = $res->header('Content-Type') ?: 'image/jpeg';
+                return response($res->body(), 200, [
+                    'Content-Type' => $contentType,
+                    'Access-Control-Allow-Origin' => '*',
+                    'Cache-Control' => 'public, max-age=86400',
+                ]);
+            }
+        } catch (\Throwable $e) {}
+
+        return redirect($url);
+    }
+
+    /**
+     * Dedicated Product Card View with rich Open Graph tags for WhatsApp sharing
+     */
+    public function productCard(Product $product)
+    {
+        return view('limeroad.product_card', compact('product'));
     }
 
     // =========================================================================

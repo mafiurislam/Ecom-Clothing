@@ -10,6 +10,8 @@ Route::post('/api/orders', [LimeRoadController::class, 'placeOrder'])->name('api
 Route::post('/api/looks', [LimeRoadController::class, 'createLook'])->name('api.looks.create');
 Route::post('/api/like', [LimeRoadController::class, 'toggleLike'])->name('api.like.toggle');
 Route::post('/api/products/{product}/reviews', [LimeRoadController::class, 'addReview'])->name('api.products.review');
+Route::get('/api/image-proxy', [LimeRoadController::class, 'imageProxy'])->name('api.image.proxy');
+Route::get('/p/{product}', [LimeRoadController::class, 'productCard'])->name('product.card');
 
 // Premium Full-CRUD E-Commerce Admin Dashboard
 Route::get('/admin', [LimeRoadController::class, 'admin'])->name('admin.dashboard');

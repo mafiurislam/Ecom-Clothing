@@ -3592,8 +3592,8 @@
             openProductDetail(productId);
         }
 
-        // Direct WhatsApp Product Order with full details, image, price & customer info!
-        function orderProductOnWhatsApp(productId) {
+        // Direct WhatsApp Product Order with full details, real photo attachment & customer info!
+        async function orderProductOnWhatsApp(productId) {
             const p = CATALOG[productId];
             if (!p) {
                 showToast('⚠️ প্রোডাক্টের তথ্য পাওয়া যায়নি!');
@@ -3611,13 +3611,8 @@
             const customerAddress = loggedInUser?.address ? `\n📍 *ঠিকানা:* ${loggedInUser.address}` : '';
             const size = activePdpSize || (Array.isArray(p.sizes) && p.sizes.length ? p.sizes[0] : 'Free Size');
             const color = activePdpColor || (Array.isArray(p.colors) && p.colors.length ? p.colors[0] : 'Standard');
-            const currentOrigin = window.location.origin;
 
-            let fullImgUrl = p.image || '';
-            if (fullImgUrl && fullImgUrl.startsWith('/')) {
-                fullImgUrl = currentOrigin + fullImgUrl;
-            }
-
+            // Pure clean order message with NO ugly raw image link text
             const msg = 
 `*🛍️ MDX FASHION নতুন অর্ডার রিকোয়েস্ট*
 ------------------------------------
@@ -3628,18 +3623,49 @@
 📏 *সাইজ:* ${size}
 🎨 *কালার:* ${color}
 
-🖼️ *প্রোডাক্টের ছবি লিঙ্ক:*
-${fullImgUrl}
-
 ------------------------------------
 👤 *ক্রেতার নাম:* ${customerName}
 📱 *মোবাইল নম্বর:* ${customerPhone}${customerAddress}
 
 নমস্কার, আমি MDX Fashion থেকে এই প্রোডাক্টটি অর্ডার করতে চাই। দয়া করে অর্ডারটি কনফার্ম করুন।`;
 
+            // 1. Mobile Web Share API: Attaches the ACTUAL PHOTO directly into WhatsApp Chat Box with the order details as caption!
+            if (navigator.share && navigator.canShare) {
+                try {
+                    showToast('⏳ প্রোডাক্টের ছবি তৈরি হচ্ছে...');
+                    const proxyUrl = `/api/image-proxy?url=${encodeURIComponent(p.image)}`;
+                    const imgRes = await fetch(proxyUrl);
+                    if (imgRes.ok) {
+                        const blob = await imgRes.blob();
+                        const file = new File([blob], `${(p.slug || 'product').substring(0, 30)}.jpg`, { type: blob.type || 'image/jpeg' });
+                        if (navigator.canShare({ files: [file] })) {
+                            await navigator.share({
+                                files: [file],
+                                title: `MDX Fashion - ${p.title}`,
+                                text: msg
+                            });
+                            showToast(`✅ "${p.title}"-এর ছবি সরাসরি হোয়াটসঅ্যাপে পাঠানো হয়েছে!`);
+                            return;
+                        }
+                    }
+                } catch (err) {
+                    console.log('Direct image share fallback:', err);
+                }
+            }
+
+            // 2. Fallback for Desktop/Direct WhatsApp helpline link
+            try {
+                const proxyUrl = `/api/image-proxy?url=${encodeURIComponent(p.image)}`;
+                fetch(proxyUrl).then(r => r.blob()).then(blob => {
+                    if (navigator.clipboard && window.ClipboardItem) {
+                        navigator.clipboard.write([new ClipboardItem({ [blob.type || 'image/png']: blob })]).catch(() => {});
+                    }
+                }).catch(() => {});
+            } catch (e) {}
+
             const waUrl = `https://wa.me/919883398842?text=${encodeURIComponent(msg)}`;
             window.open(waUrl, '_blank');
-            showToast(`✅ "${p.title}"-এর তথ্য ও ছবি সহ হোয়াটসঅ্যাপে অর্ডার পাঠানো হচ্ছে...`);
+            showToast(`✅ "${p.title}"-এর বিবরণ সহ হোয়াটসঅ্যাপে পাঠানো হচ্ছে...`);
         }
 
         function openStoryCollectionModal(lookId, title, productIds) {
