@@ -698,7 +698,7 @@
                         <div class="card-header">
                             <h3>+ Add New Hero Banner</h3>
                         </div>
-                        <form action="{{ route('admin.banners.store') }}" method="POST">
+                        <form action="{{ route('admin.banners.store') }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             <div class="form-group">
                                 <label class="form-label">Banner Headline *</label>
@@ -725,8 +725,17 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Banner Image URL *</label>
-                                <input type="text" name="image" class="form-control" value="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80" required>
+                                <label class="form-label">Banner Image: Upload File OR enter URL</label>
+                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                                    <div>
+                                        <label style="font-size:11px;color:#64748B;font-weight:600;display:block;margin-bottom:4px;">📁 Upload from PC</label>
+                                        <input type="file" name="image_file" accept="image/*" class="form-control" style="padding:7px;">
+                                    </div>
+                                    <div>
+                                        <label style="font-size:11px;color:#64748B;font-weight:600;display:block;margin-bottom:4px;">🌐 Or Image URL</label>
+                                        <input type="text" name="image" class="form-control" value="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80">
+                                    </div>
+                                </div>
                             </div>
                             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                                 <div class="form-group">
@@ -784,7 +793,7 @@
                         <div class="card-header">
                             <h3>+ Create New Story Category</h3>
                         </div>
-                        <form action="{{ route('admin.categories.store') }}" method="POST">
+                        <form action="{{ route('admin.categories.store') }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             <div class="form-group">
                                 <label class="form-label">Category Name *</label>
@@ -806,8 +815,17 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Story Bubble Image URL *</label>
-                                <input type="text" name="image" class="form-control" value="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=300&q=80" required>
+                                <label class="form-label">Category Bubble Image: Upload File OR enter URL</label>
+                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                                    <div>
+                                        <label style="font-size:11px;color:#64748B;font-weight:600;display:block;margin-bottom:4px;">📁 Upload from PC</label>
+                                        <input type="file" name="image_file" accept="image/*" class="form-control" style="padding:7px;">
+                                    </div>
+                                    <div>
+                                        <label style="font-size:11px;color:#64748B;font-weight:600;display:block;margin-bottom:4px;">🌐 Or Image URL</label>
+                                        <input type="text" name="image" class="form-control" value="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=300&q=80">
+                                    </div>
+                                </div>
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Display Sort Order</label>
@@ -868,7 +886,7 @@
                         <div class="card-header">
                             <h3>+ Add New Product to Catalog</h3>
                         </div>
-                        <form action="{{ route('admin.products.store') }}" method="POST">
+                        <form action="{{ route('admin.products.store') }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             <div class="form-group">
                                 <label class="form-label">Product Title *</label>
@@ -903,8 +921,21 @@
                                 </div>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Product Image URL *</label>
-                                <input type="text" name="image" class="form-control" value="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=700&q=80" required>
+                                <label class="form-label">Main Product Image: Upload File OR enter URL</label>
+                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                                    <div>
+                                        <label style="font-size:11px;color:#64748B;font-weight:600;display:block;margin-bottom:4px;">📁 Upload File (PC)</label>
+                                        <input type="file" name="image_file" accept="image/*" class="form-control" style="padding:7px;">
+                                    </div>
+                                    <div>
+                                        <label style="font-size:11px;color:#64748B;font-weight:600;display:block;margin-bottom:4px;">🌐 Or Image URL</label>
+                                        <input type="text" name="image" class="form-control" value="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=700&q=80">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Additional Gallery Images (Upload multiple files)</label>
+                                <input type="file" name="gallery_files[]" multiple accept="image/*" class="form-control" style="padding:7px;">
                             </div>
                             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                                 <div class="form-group">
@@ -992,7 +1023,7 @@
                         <div class="card-header">
                             <h3>+ Create Curated Scrapbook Look</h3>
                         </div>
-                        <form action="{{ route('admin.looks.store') }}" method="POST">
+                        <form action="{{ route('admin.looks.store') }}" method="POST" enctype="multipart/form-data">
                             @csrf
                             <div class="form-group">
                                 <label class="form-label">Scrapbook Look Title *</label>
@@ -1001,7 +1032,7 @@
                             <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                                 <div class="form-group">
                                     <label class="form-label">Curator / Stylist Name *</label>
-                                    <input type="text" name="curator_name" class="form-control" value="Priya Stylist" required>
+                                    <input type="text" name="curator_name" class="form-control" value="Ankita Manot" required>
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">Segment *</label>
@@ -1015,7 +1046,20 @@
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Style Tag</label>
-                                <input type="text" name="style_tag" class="form-control" value="Editor's Scrapbook">
+                                <input type="text" name="style_tag" class="form-control" value="+27">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Cover Image: Upload File OR enter URL</label>
+                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                                    <div>
+                                        <label style="font-size:11px;color:#64748B;font-weight:600;display:block;margin-bottom:4px;">📁 Upload File</label>
+                                        <input type="file" name="cover_image_file" accept="image/*" class="form-control" style="padding:7px;">
+                                    </div>
+                                    <div>
+                                        <label style="font-size:11px;color:#64748B;font-weight:600;display:block;margin-bottom:4px;">🌐 Or Image URL</label>
+                                        <input type="text" name="cover_image" class="form-control" placeholder="https://...">
+                                    </div>
+                                </div>
                             </div>
                             <div class="form-group">
                                 <label class="form-label">Description</label>
@@ -1119,10 +1163,13 @@
                                                 </form>
                                             </td>
                                             <td>
-                                                <form action="{{ route('admin.orders.delete', $order->id) }}" method="POST">
-                                                    @csrf
-                                                    <button type="submit" class="btn btn-danger">🗑️</button>
-                                                </form>
+                                                <div style="display:flex;gap:6px;">
+                                                    <button type="button" class="btn btn-edit" onclick='openOrderDetails(@json($order))' title="View Full Order & Invoice">👁️ View</button>
+                                                    <form action="{{ route('admin.orders.delete', $order->id) }}" method="POST">
+                                                        @csrf
+                                                        <button type="submit" class="btn btn-danger" title="Delete Order">🗑️</button>
+                                                    </form>
+                                                </div>
                                             </td>
                                         </tr>
                                     @endforeach
@@ -1299,7 +1346,7 @@
                     <h3>✏️ Edit Product #${prod.id}</h3>
                     <button type="button" onclick="closeEditModal()" style="border:none;background:#F1F5F9;width:32px;height:32px;border-radius:50%;cursor:pointer;">✕</button>
                 </div>
-                <form action="/admin/products/${prod.id}/update" method="POST">
+                <form action="/admin/products/${prod.id}/update" method="POST" enctype="multipart/form-data">
                     <input type="hidden" name="_token" value="{{ csrf_token() }}">
                     <div class="form-group">
                         <label class="form-label">Product Title</label>
@@ -1330,8 +1377,17 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label class="form-label">Image URL</label>
-                        <input type="text" name="image" class="form-control" value="${prod.image}" required>
+                        <label class="form-label">Product Image: Upload File OR Update URL</label>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                            <div>
+                                <label style="font-size:11px;color:#64748B;font-weight:600;display:block;margin-bottom:4px;">📁 Upload New File</label>
+                                <input type="file" name="image_file" accept="image/*" class="form-control" style="padding:7px;">
+                            </div>
+                            <div>
+                                <label style="font-size:11px;color:#64748B;font-weight:600;display:block;margin-bottom:4px;">🌐 Current / New URL</label>
+                                <input type="text" name="image" class="form-control" value="${prod.image}">
+                            </div>
+                        </div>
                     </div>
                     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;">
                         <div class="form-group">
@@ -1353,6 +1409,59 @@
                     </div>
                     <button type="submit" class="btn btn-pink" style="width:100%;">💾 Update Product</button>
                 </form>
+            `;
+            document.getElementById('editModal').classList.add('open');
+        }
+
+        function openOrderDetails(order) {
+            const itemsHtml = (order.items || []).map(item => `
+                <div style="display:flex;gap:12px;padding:10px;border-bottom:1px solid #E2E8F0;align-items:center;">
+                    <img src="${item.product_image || 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=120&q=80'}" style="width:48px;height:60px;object-fit:cover;border-radius:4px;">
+                    <div style="flex:1;">
+                        <div style="font-weight:700;font-size:13px;color:#0F172A;">${item.product_title || 'Item'}</div>
+                        <div style="font-size:11.5px;color:#64748B;">Brand: <b>${item.product_brand || ''}</b> | Size: <b>${item.size || 'Free'}</b> | Color: <b>${item.color || 'Default'}</b></div>
+                        <div style="font-size:12.5px;font-weight:700;color:#D3145A;margin-top:2px;">₹${item.price} × ${item.quantity} = ₹${item.price * item.quantity}</div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('editModalContent').innerHTML = `
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid #E2E8F0;padding-bottom:10px;">
+                    <div>
+                        <h3 style="color:#D3145A;">📦 Order #${order.order_number}</h3>
+                        <span style="font-size:12px;color:#64748B;">Placed on ${new Date(order.created_at).toLocaleString()}</span>
+                    </div>
+                    <button type="button" onclick="closeEditModal()" style="border:none;background:#F1F5F9;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;">✕</button>
+                </div>
+                
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#F8FAFC;padding:12px;border-radius:8px;margin-bottom:14px;font-size:12.5px;">
+                    <div>
+                        <div style="font-weight:700;color:#0F172A;margin-bottom:4px;">👤 Customer Details:</div>
+                        <div><b>Name:</b> ${order.customer_name || 'N/A'}</div>
+                        <div><b>Phone:</b> ${order.customer_phone || 'N/A'}</div>
+                        <div><b>Email:</b> ${order.customer_email || 'N/A'}</div>
+                    </div>
+                    <div>
+                        <div style="font-weight:700;color:#0F172A;margin-bottom:4px;">📍 Delivery Address:</div>
+                        <div>${order.address || ''}, ${order.city || ''}, ${order.state || ''} - ${order.pincode || ''}</div>
+                        <div style="margin-top:4px;"><b>Payment:</b> ${order.payment_method || 'COD'} (${order.payment_status || 'Pending'})</div>
+                    </div>
+                </div>
+
+                <div style="font-weight:700;font-size:13px;margin-bottom:8px;">Ordered Items (${(order.items || []).length}):</div>
+                <div style="max-height:220px;overflow-y:auto;border:1px solid #E2E8F0;border-radius:6px;margin-bottom:14px;">
+                    ${itemsHtml || '<p style="padding:10px;color:#64748B;">No item details available.</p>'}
+                </div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;background:#FFF;padding:12px;border-top:2px solid #E2E8F0;">
+                    <div><b>Status:</b> <span class="status-pill blue">${order.order_status}</span></div>
+                    <div style="font-size:16px;font-weight:900;color:#D3145A;">Total Amount: ₹${Number(order.total_amount).toLocaleString()}</div>
+                </div>
+
+                <div style="margin-top:14px;display:flex;gap:8px;">
+                    <button type="button" onclick="window.print()" class="btn btn-outline" style="flex:1;">🖨️ Print Invoice</button>
+                    <button type="button" onclick="closeEditModal()" class="btn btn-pink" style="flex:1;">Close</button>
+                </div>
             `;
             document.getElementById('editModal').classList.add('open');
         }

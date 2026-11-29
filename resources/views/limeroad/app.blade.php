@@ -1697,17 +1697,17 @@
            EXACT VIDEO PARITY MOBILE ENHANCEMENTS (Video 00:00 - 02:30 1:1)
            ===================================================================== */
 
-        /* Desktop Mobile Simulator Toggle Bar */
+        /* Desktop Mobile Simulator Toggle Bar (Positioned at bottom-left to avoid obstructing header profile & cart) */
         .m-desktop-preview-bar {
             position: fixed;
-            top: 12px;
-            right: 12px;
+            bottom: 24px;
+            left: 24px;
             z-index: 9999;
             background: #111827;
             color: #FFFFFF;
-            padding: 8px 14px;
+            padding: 9px 18px;
             border-radius: 30px;
-            font-size: 12px;
+            font-size: 12.5px;
             font-weight: 700;
             display: flex;
             align-items: center;
@@ -1715,6 +1715,11 @@
             box-shadow: 0 4px 20px rgba(0,0,0,0.35);
             border: 1px solid #374151;
             cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .m-desktop-preview-bar:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 26px rgba(0,0,0,0.45);
         }
         @media (max-width: 768px) {
             .m-desktop-preview-bar { display: none !important; }
@@ -2010,7 +2015,7 @@
                                         <li><a href="{{ route('home', ['segment' => 'women', 'q' => $item]) }}">{{ $item }}</a></li>
                                     @endforeach
                                 </ul>
-                                <a href="{{ route('home', ['segment' => 'women', 'q' => 'Plus Size']) }}" class="mega-pill-heading">Western Wear Pluss Size</a>
+                                <a href="{{ route('home', ['segment' => 'women', 'q' => 'Plus Size']) }}" class="mega-pill-heading">Western Wear Plus Size</a>
                                 <ul class="mega-links-list">
                                     @foreach(['Dresses', 'Tops', 'Co Ords', 'T-Shirts'] as $item)
                                         <li><a href="{{ route('home', ['segment' => 'women', 'q' => $item]) }}">{{ $item }}</a></li>
@@ -2032,7 +2037,7 @@
                                 </ul>
                                 <a href="{{ route('home', ['segment' => 'women', 'q' => 'Watch']) }}" class="mega-pill-heading">Electronics</a>
                                 <ul class="mega-links-list">
-                                    @foreach(['Smart Watches', 'Bluetooth Speaker', 'Earbuds', 'Bluethooth Neckband'] as $item)
+                                    @foreach(['Smart Watches', 'Bluetooth Speaker', 'Earbuds', 'Bluetooth Neckband'] as $item)
                                         <li><a href="{{ route('home', ['segment' => 'women', 'q' => $item]) }}">{{ $item }}</a></li>
                                     @endforeach
                                 </ul>
@@ -2115,7 +2120,7 @@
                                 </ul>
                                 <span class="mega-pill-heading">Electronics</span>
                                 <ul class="mega-links-list">
-                                    @foreach(['Smart Watches', 'Bluetooth Speaker', 'Earbuds', 'Bluethooth Neckband'] as $item)
+                                    @foreach(['Smart Watches', 'Bluetooth Speaker', 'Earbuds', 'Bluetooth Neckband'] as $item)
                                         <li><a href="{{ route('home', ['segment' => 'men', 'q' => $item]) }}">{{ $item }}</a></li>
                                     @endforeach
                                 </ul>
@@ -2544,6 +2549,37 @@
                         </div>
                     </div>
                 </article>
+
+                @if($loop->iteration % 8 === 0 && $banners->count() > 0)
+                    @php 
+                        $infeedBanner1 = $banners->first(); 
+                        $infeedBanner2 = $banners->skip(1)->first() ?? $infeedBanner1;
+                    @endphp
+                    <div class="infeed-promo-banner-strip" style="grid-column: 1 / -1; margin: 18px 0; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06);">
+                        <div class="banners-two-up" style="margin: 0;">
+                            <div class="promo-banner-card" style="background:#0F2926;" onclick="window.location.href='{{ route('home', ['segment' => 'women', 'category' => $infeedBanner1->link_category ?? 'women-dresses']) }}'">
+                                <img src="{{ $infeedBanner1->image }}" alt="{{ $infeedBanner1->title }}" class="banner-bg-img" style="width:72%;">
+                                <div style="position:absolute;top:0;left:0;bottom:0;width:40%;background:linear-gradient(90deg, rgba(15,41,38,0.95) 0%, rgba(15,41,38,0.75) 85%, transparent 100%);padding:18px 16px;display:flex;flex-direction:column;justify-content:center;">
+                                    <div style="font-size:16px;font-weight:900;color:#80CBC4;letter-spacing:0.8px;">The Dress Club</div>
+                                    <div style="font-size:10px;color:#B2DFDB;margin:4px 0 8px;">Feminine. Fierce. Free.</div>
+                                    <div style="display:inline-block;background:#C6FF00;color:#000;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:3px;align-self:flex-start;">Starting from ₹299</div>
+                                </div>
+                            </div>
+                            <div class="promo-banner-card" style="background:#ECEFF1;" onclick="window.location.href='{{ route('home', ['segment' => 'women', 'category' => $infeedBanner2->link_category ?? 'women-tops']) }}'">
+                                <img src="{{ $infeedBanner2->image }}" alt="{{ $infeedBanner2->title }}" class="banner-bg-img" style="width:68%;">
+                                <div style="position:absolute;top:0;right:0;bottom:0;width:36%;background:rgba(245,245,245,0.96);padding:14px 12px;display:flex;flex-direction:column;justify-content:center;text-align:right;">
+                                    <div style="font-size:24px;font-weight:900;color:#BC7A6B;line-height:0.95;">MOVE</div>
+                                    <div style="font-size:24px;font-weight:900;color:#4E241E;line-height:1;">MORE</div>
+                                    <div style="font-size:11.5px;font-weight:700;color:#212121;margin-top:2px;">Sweat Better</div>
+                                    <div style="width:34px;height:3px;background:#212121;margin:7px 0 7px auto;"></div>
+                                    <div style="font-size:9px;color:#555;line-height:1.3;">Sportswear for Your<br>Everyday Hustle</div>
+                                    <div style="font-size:8.5px;color:#777;margin-top:7px;">Starting From</div>
+                                    <div style="font-size:20px;font-weight:900;color:#000;line-height:1;">₹249</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @endif
             @endforeach
         </div>
     </main>

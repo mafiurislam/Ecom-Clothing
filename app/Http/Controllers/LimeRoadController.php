@@ -427,6 +427,48 @@ class LimeRoadController extends Controller
             ->with('status', 'Website Appearance & Global CMS Settings updated successfully!');
     }
 
+    /**
+     * Helper to process file upload or fallback to input URL
+     */
+    private function handleUploadedImage(Request $request, string $fileKey, string $urlKey, string $subfolder, string $default = ''): string
+    {
+        if ($request->hasFile($fileKey) && $request->file($fileKey)->isValid()) {
+            $file = $request->file($fileKey);
+            $filename = time() . '_' . Str::random(8) . '.' . $file->getClientOriginalExtension();
+            $destDir = public_path("uploads/{$subfolder}");
+            if (!file_exists($destDir)) {
+                @mkdir($destDir, 0777, true);
+            }
+            $file->move($destDir, $filename);
+            return "/uploads/{$subfolder}/{$filename}";
+        }
+
+        $url = trim((string) $request->input($urlKey, ''));
+        return !empty($url) ? $url : $default;
+    }
+
+    /**
+     * Helper to process multiple gallery file uploads
+     */
+    private function handleUploadedGallery(Request $request, string $mainImage, ?array $existingGallery = null): array
+    {
+        $gallery = $existingGallery && count($existingGallery) > 0 ? $existingGallery : [$mainImage];
+        if ($request->hasFile('gallery_files')) {
+            $destDir = public_path('uploads/products');
+            if (!file_exists($destDir)) {
+                @mkdir($destDir, 0777, true);
+            }
+            foreach ($request->file('gallery_files') as $file) {
+                if ($file && $file->isValid()) {
+                    $filename = time() . '_' . Str::random(8) . '.' . $file->getClientOriginalExtension();
+                    $file->move($destDir, $filename);
+                    $gallery[] = "/uploads/products/{$filename}";
+                }
+            }
+        }
+        return array_values(array_unique(array_filter($gallery)));
+    }
+
     // --- BANNERS CRUD ---
     public function adminStoreBanner(Request $request)
     {
@@ -434,18 +476,20 @@ class LimeRoadController extends Controller
             'title' => 'required|string|max:140',
             'subtitle' => 'nullable|string|max:255',
             'segment' => 'required|in:all,women,men,kids,home',
-            'image' => 'required|string|max:500',
+            'image' => 'nullable|string|max:500',
             'cta_text' => 'nullable|string|max:50',
             'link_category' => 'nullable|string|max:100',
             'offer_tag' => 'nullable|string|max:80',
             'sort_order' => 'nullable|integer',
         ]);
 
+        $image = $this->handleUploadedImage($request, 'image_file', 'image', 'banners', 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80');
+
         Banner::create([
             'title' => $validated['title'],
             'subtitle' => $validated['subtitle'] ?? '',
             'segment' => $validated['segment'],
-            'image' => $validated['image'],
+            'image' => $image,
             'cta_text' => ($validated['cta_text'] ?? null) ?: 'SHOP NOW',
             'link_category' => ($validated['link_category'] ?? null) ?: null,
             'offer_tag' => ($validated['offer_tag'] ?? null) ?: 'SPECIAL OFFER',
@@ -463,18 +507,20 @@ class LimeRoadController extends Controller
             'title' => 'required|string|max:140',
             'subtitle' => 'nullable|string|max:255',
             'segment' => 'required|in:all,women,men,kids,home',
-            'image' => 'required|string|max:500',
+            'image' => 'nullable|string|max:500',
             'cta_text' => 'nullable|string|max:50',
             'link_category' => 'nullable|string|max:100',
             'offer_tag' => 'nullable|string|max:80',
             'sort_order' => 'nullable|integer',
         ]);
 
+        $image = $this->handleUploadedImage($request, 'image_file', 'image', 'banners', $banner->image);
+
         $banner->update([
             'title' => $validated['title'],
             'subtitle' => $validated['subtitle'] ?? '',
             'segment' => $validated['segment'],
-            'image' => $validated['image'],
+            'image' => $image,
             'cta_text' => ($validated['cta_text'] ?? null) ?: 'SHOP NOW',
             'link_category' => ($validated['link_category'] ?? null) ?: null,
             'offer_tag' => $validated['offer_tag'] ?? null,
@@ -499,18 +545,19 @@ class LimeRoadController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:80',
             'segment' => 'required|in:women,men,kids,home',
-            'image' => 'required|string|max:500',
+            'image' => 'nullable|string|max:500',
             'badge' => 'nullable|string|max:30',
             'sort_order' => 'nullable|integer',
         ]);
 
+        $image = $this->handleUploadedImage($request, 'image_file', 'image', 'categories', 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=300&q=80');
         $slug = Str::slug($validated['segment'] . '-' . $validated['name']) . '-' . strtolower(Str::random(3));
 
         Category::create([
             'name' => $validated['name'],
             'slug' => $slug,
             'segment' => $validated['segment'],
-            'image' => $validated['image'],
+            'image' => $image,
             'badge' => ($validated['badge'] ?? null) ?: null,
             'sort_order' => $validated['sort_order'] ?? 10,
             'is_featured' => true,
@@ -525,15 +572,17 @@ class LimeRoadController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:80',
             'segment' => 'required|in:women,men,kids,home',
-            'image' => 'required|string|max:500',
+            'image' => 'nullable|string|max:500',
             'badge' => 'nullable|string|max:30',
             'sort_order' => 'nullable|integer',
         ]);
 
+        $image = $this->handleUploadedImage($request, 'image_file', 'image', 'categories', $category->image);
+
         $category->update([
             'name' => $validated['name'],
             'segment' => $validated['segment'],
-            'image' => $validated['image'],
+            'image' => $image,
             'badge' => ($validated['badge'] ?? null) ?: null,
             'sort_order' => $validated['sort_order'] ?? $category->sort_order,
         ]);
@@ -558,7 +607,7 @@ class LimeRoadController extends Controller
             'category_id' => 'required|exists:categories,id',
             'price' => 'required|integer|min:49',
             'mrp' => 'required|integer|min:99',
-            'image' => 'required|string|max:500',
+            'image' => 'nullable|string|max:500',
             'sizes_csv' => 'nullable|string|max:200',
             'colors_csv' => 'nullable|string|max:200',
             'fabric' => 'nullable|string|max:120',
@@ -579,6 +628,9 @@ class LimeRoadController extends Controller
             ? array_values(array_filter(array_map('trim', explode(',', $validated['colors_csv']))))
             : ['Default'];
 
+        $image = $this->handleUploadedImage($request, 'image_file', 'image', 'products', 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=700&q=80');
+        $gallery = $this->handleUploadedGallery($request, $image);
+
         Product::create([
             'category_id' => $category->id,
             'title' => $validated['title'],
@@ -588,8 +640,8 @@ class LimeRoadController extends Controller
             'price' => $validated['price'],
             'mrp' => $mrp,
             'discount_percent' => $discount,
-            'image' => $validated['image'],
-            'gallery' => [$validated['image']],
+            'image' => $image,
+            'gallery' => $gallery,
             'sizes' => $sizes,
             'colors' => $colors,
             'specs' => ['Fabric' => ($validated['fabric'] ?? null) ?: 'Premium Quality', 'Origin' => 'India'],
@@ -613,7 +665,7 @@ class LimeRoadController extends Controller
             'category_id' => 'required|exists:categories,id',
             'price' => 'required|integer|min:49',
             'mrp' => 'required|integer|min:99',
-            'image' => 'required|string|max:500',
+            'image' => 'nullable|string|max:500',
             'sizes_csv' => 'nullable|string|max:200',
             'colors_csv' => 'nullable|string|max:200',
             'stock' => 'nullable|integer|min:0',
@@ -633,6 +685,9 @@ class LimeRoadController extends Controller
             ? array_values(array_filter(array_map('trim', explode(',', $validated['colors_csv']))))
             : ($product->colors ?? ['Default']);
 
+        $image = $this->handleUploadedImage($request, 'image_file', 'image', 'products', $product->image);
+        $gallery = $this->handleUploadedGallery($request, $image, $product->gallery);
+
         $product->update([
             'category_id' => $category->id,
             'title' => $validated['title'],
@@ -641,8 +696,8 @@ class LimeRoadController extends Controller
             'price' => $validated['price'],
             'mrp' => $mrp,
             'discount_percent' => $discount,
-            'image' => $validated['image'],
-            'gallery' => [$validated['image']],
+            'image' => $image,
+            'gallery' => $gallery,
             'sizes' => $sizes,
             'colors' => $colors,
             'stock' => $validated['stock'] ?? $product->stock,
@@ -677,6 +732,7 @@ class LimeRoadController extends Controller
         ]);
 
         $firstProd = Product::find($validated['product_ids'][0]);
+        $coverImage = $this->handleUploadedImage($request, 'cover_image_file', 'cover_image', 'looks', ($firstProd?->image ?? ''));
 
         Look::create([
             'title' => $validated['title'],
@@ -685,7 +741,7 @@ class LimeRoadController extends Controller
             'curator_name' => $validated['curator_name'],
             'curator_handle' => '@' . Str::slug($validated['curator_name'], '_'),
             'curator_avatar' => 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80',
-            'cover_image' => ($validated['cover_image'] ?? null) ?: ($firstProd?->image ?? ''),
+            'cover_image' => $coverImage,
             'style_tag' => ($validated['style_tag'] ?? null) ?: 'Featured Scrapbook',
             'description' => ($validated['description'] ?? null) ?: 'Curated LimeRoad Scrapbook Look.',
             'product_ids' => array_map('intval', $validated['product_ids']),
@@ -704,17 +760,19 @@ class LimeRoadController extends Controller
             'curator_name' => 'required|string|max:80',
             'segment' => 'required|in:women,men,kids,home',
             'style_tag' => 'nullable|string|max:60',
-            'cover_image' => 'required|string|max:500',
+            'cover_image' => 'nullable|string|max:500',
             'description' => 'nullable|string|max:400',
             'product_ids' => 'nullable|array',
         ]);
+
+        $coverImage = $this->handleUploadedImage($request, 'cover_image_file', 'cover_image', 'looks', $look->cover_image);
 
         $look->update([
             'title' => $validated['title'],
             'curator_name' => $validated['curator_name'],
             'segment' => $validated['segment'],
             'style_tag' => $validated['style_tag'] ?: 'Featured Scrapbook',
-            'cover_image' => $validated['cover_image'],
+            'cover_image' => $coverImage,
             'description' => $validated['description'],
             'product_ids' => !empty($validated['product_ids']) ? array_map('intval', $validated['product_ids']) : $look->product_ids,
         ]);
