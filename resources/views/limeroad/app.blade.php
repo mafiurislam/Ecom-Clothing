@@ -1620,24 +1620,7 @@
             transform: translateY(-1px);
         }
 
-        /* APK Download Pill Button */
-        .apk-pill-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
-            color: #FFFFFF !important;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 11.5px;
-            font-weight: 800;
-            text-decoration: none !important;
-            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
-            transition: transform 0.15s;
-        }
-        .apk-pill-btn:hover {
-            transform: translateY(-1px);
-        }
+
 
         /* Mobile Screen Views (Home / Store / Categories / Offers / SignIn / MobilePDP) */
         .m-screen-view {
@@ -2302,11 +2285,8 @@
                 </nav>
             </div>
 
-            <!-- Right 4 Utility Icons: SCRAPBOOK | SEARCH | CART | PROFILE + APK Download -->
+            <!-- Right 4 Utility Icons: SCRAPBOOK | SEARCH | CART | PROFILE -->
             <div class="lr-header-right" style="display:flex;align-items:center;gap:14px;">
-                <a href="{{ asset('download/MDX_Fashion.apk') }}" download="MDX_Fashion.apk" class="apk-pill-btn" title="Android APK সরাসরি ডাউনলোড করুন">
-                    <span>📲</span> <span>অ্যাপ ডাউনলোড (APK)</span>
-                </a>
 
                 <button type="button" class="lr-util-item" onclick="openScrapbookModal()">
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="#212121"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/></svg>
@@ -2628,12 +2608,9 @@
                         <div style="font-size:11px;color:#D4AF37;font-weight:700;">আপনার পছন্দের অনলাইন ফ্যাশন শপ</div>
                     </div>
                 </div>
-                <p style="font-size:13px;line-height:1.7;color:#D1D5DB;margin-bottom:18px;">
+                <p style="font-size:13px;line-height:1.7;color:#D1D5DB;margin-bottom:0;">
                     MDX Fashion হল আপনার নিজস্ব ফ্যাশন শপ। শাড়ি, কুর্তি, পোশাক, ছেলেদের ও বাচ্চাদের সেরা কালেকশন এখন হাতের মুঠোয় সহজ ক্যাশ অন ডেলিভারিতে।
                 </p>
-                <a href="{{ asset('download/MDX_Fashion.apk') }}" download="MDX_Fashion.apk" class="apk-pill-btn" style="padding:10px 18px;font-size:13px;">
-                    📲 Android APK ডাউনলোড করুন
-                </a>
             </div>
 
             <div>
@@ -2729,9 +2706,7 @@
                     </a>
                 </div>
 
-                <a href="{{ asset('download/MDX_Fashion.apk') }}" download="MDX_Fashion.apk" class="m-dd-item" style="background:#065F46;color:#34D399;font-weight:800;border-radius:8px;margin:8px 12px;padding:12px 14px;">
-                    <span class="m-dd-item-left"><span class="m-dd-circle-icon">📲</span><span>মোবাইল অ্যাপ ডাউনলোড (APK)</span></span><span>⬇</span>
-                </a>
+
 
                 <div style="padding-bottom:24px;">
                     <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);openProfileOrdersSheet()">
