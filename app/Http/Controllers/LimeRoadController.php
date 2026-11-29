@@ -95,11 +95,14 @@ class LimeRoadController extends Controller
         }
 
         if ($search !== '') {
-            $productsQuery->where(function ($q) use ($search) {
-                $q->where('title', 'like', "%{$search}%")
-                  ->orWhere('brand', 'like', "%{$search}%")
-                  ->orWhere('description', 'like', "%{$search}%")
-                  ->orWhere('segment', 'like', "%{$search}%");
+            $searchTerms = $this->expandSearchTerms($search);
+            $productsQuery->where(function ($q) use ($searchTerms) {
+                foreach ($searchTerms as $term) {
+                    $q->orWhere('title', 'like', "%{$term}%")
+                      ->orWhere('brand', 'like', "%{$term}%")
+                      ->orWhere('description', 'like', "%{$term}%")
+                      ->orWhere('segment', 'like', "%{$term}%");
+                }
             });
         }
 
@@ -131,7 +134,13 @@ class LimeRoadController extends Controller
             $looksQuery->where('segment', $effectiveSegment);
         }
         if ($search !== '') {
-            $looksQuery->where('title', 'like', "%{$search}%");
+            $searchTerms = $this->expandSearchTerms($search);
+            $looksQuery->where(function ($lq) use ($searchTerms) {
+                foreach ($searchTerms as $term) {
+                    $lq->orWhere('title', 'like', "%{$term}%")
+                       ->orWhere('curator_name', 'like', "%{$term}%");
+                }
+            });
         }
         $looks = $looksQuery->orderByDesc('likes_count')->get();
 
@@ -159,6 +168,107 @@ class LimeRoadController extends Controller
             'brandFilter',
             'feedTab'
         ));
+    }
+
+    /**
+     * Expand Bengali voice/text keywords into synonyms & English database terms
+     */
+    protected function expandSearchTerms(string $search): array
+    {
+        $search = trim($search);
+        if ($search === '') {
+            return [];
+        }
+
+        $terms = [$search];
+        $lower = mb_strtolower($search, 'UTF-8');
+
+        // Bengali and common phonetic mappings to English database terms
+        $map = [
+            'জিন্স' => ['jeans', 'denim', 'skinny', 'palazzo', 'bottoms', 'pants'],
+            'জিনস' => ['jeans', 'denim', 'pants'],
+            'ডেনিম' => ['denim', 'jeans'],
+            'প্যান্ট' => ['pants', 'pant', 'trouser', 'trousers', 'palazzo', 'bottoms', 'jeans'],
+            'প্যান্টস' => ['pants', 'trousers', 'bottoms', 'jeans'],
+            'ট্রাউজার' => ['trouser', 'trousers', 'formal trousers', 'pants'],
+            'পালাজো' => ['palazzo', 'pants', 'bottoms'],
+            'শাড়ি' => ['saree', 'sarees', 'silk', 'kanjivaram', 'banarasi', 'georgette'],
+            'শাড়ি' => ['saree', 'sarees', 'silk', 'kanjivaram', 'banarasi', 'georgette'],
+            'সাড়ি' => ['saree', 'sarees'],
+            'কুর্তি' => ['kurti', 'kurtas', 'kurta', 'anarkali', 'tunic', 'ethnic'],
+            'কুর্তা' => ['kurta', 'kurtas', 'kurti', 'ethnic'],
+            'কামিজ' => ['kurti', 'kurta', 'ethnic sets'],
+            'শার্ট' => ['shirt', 'shirts', 'casual shirt', 'shackets'],
+            'সার্ট' => ['shirt', 'shirts'],
+            'টি শার্ট' => ['t-shirt', 't-shirts', 'tshirt', 'polo', 'tee'],
+            'টিশার্ট' => ['t-shirt', 't-shirts', 'tshirt'],
+            'টি-শার্ট' => ['t-shirt', 't-shirts', 'tshirt'],
+            'পোশাক' => ['dress', 'dresses', 'frocks', 'gown', 'ethnic', 'twin sets'],
+            'জামা' => ['dress', 'frock', 'shirt', 'kurti'],
+            'কাপড়' => ['dress', 'saree', 'kurti', 'shirt'],
+            'ড্রেস' => ['dress', 'dresses', 'frocks', 'gown'],
+            'ফ্রক' => ['frock', 'frocks', 'dress'],
+            'টপ' => ['top', 'tops', 'blouse', 'peplum', 'tunic'],
+            'টপস' => ['top', 'tops', 'blouse', 'peplum'],
+            'ব্লাউজ' => ['blouse', 'top', 'peplum'],
+            'জ্যাকেট' => ['jacket', 'jackets', 'bomber'],
+            'সোয়েটার' => ['sweater', 'pullovers', 'sweatshirts', 'cardigans'],
+            'সোয়েটার' => ['sweater', 'pullovers', 'sweatshirts', 'cardigans'],
+            'হুডি' => ['sweatshirt', 'sweatshirts', 'hoodie'],
+            'উইন্টার' => ['winter', 'winterwear', 'sweatshirts', 'jackets'],
+            'শীত' => ['winter', 'winterwear', 'sweatshirts', 'jackets'],
+            'শীতের পোশাক' => ['winter', 'winterwear', 'sweatshirts', 'jackets'],
+            'ছেলেদের' => ['men', 'mens', 'boys'],
+            'পুরুষদের' => ['men', 'mens'],
+            'পুরুষ' => ['men', 'mens'],
+            'ছেলে' => ['men', 'boys'],
+            'মেনস' => ['men', 'mens'],
+            'মেয়েদের' => ['women', 'womens', 'girls'],
+            'মহিলাদের' => ['women', 'womens'],
+            'মহিলা' => ['women', 'womens'],
+            'লেডিস' => ['women', 'womens', 'ladies'],
+            'ওম্যান' => ['women', 'womens'],
+            'বাচ্চাদের' => ['kids', 'boys', 'girls', 'child', 'infant', 'baby'],
+            'বাচ্চা' => ['kids', 'boys', 'girls'],
+            'শিশু' => ['kids', 'infant'],
+            'কিডস' => ['kids', 'boys', 'girls'],
+            'জুতো' => ['footwear', 'shoes', 'sandals', 'sneakers'],
+            'জুতা' => ['footwear', 'shoes', 'sandals'],
+            'বেডশিট' => ['bedsheets', 'home'],
+            'চাদর' => ['bedsheets', 'home'],
+            'কুশন' => ['cushions', 'home'],
+            'হোম' => ['home', 'decor', 'kitchen', 'bedsheets'],
+            'কালো' => ['black'],
+            'সাদা' => ['white', 'ivory'],
+            'নীল' => ['blue', 'ice blue', 'navy'],
+            'লাল' => ['red', 'maroon'],
+            'হলুদ' => ['yellow', 'sunshine'],
+            'গোলাপি' => ['pink', 'blush'],
+            'সবুজ' => ['green', 'olive'],
+        ];
+
+        foreach ($map as $key => $synonyms) {
+            if (mb_strpos($lower, $key) !== false || $lower === $key) {
+                foreach ($synonyms as $syn) {
+                    $terms[] = $syn;
+                }
+            }
+        }
+
+        // Also add individual words if multi-word query
+        $words = preg_split('/[\s,\-\+]+/u', $lower, -1, PREG_SPLIT_NO_EMPTY);
+        foreach ($words as $w) {
+            if (mb_strlen($w) >= 2) {
+                $terms[] = $w;
+                if (isset($map[$w])) {
+                    foreach ($map[$w] as $syn) {
+                        $terms[] = $syn;
+                    }
+                }
+            }
+        }
+
+        return array_values(array_unique($terms));
     }
 
     /**

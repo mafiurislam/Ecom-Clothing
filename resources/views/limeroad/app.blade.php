@@ -978,6 +978,81 @@
             border-radius: 50%;
         }
 
+        /* Voice Search Modal & Wave Animations */
+        .voice-mic-outer {
+            position: relative;
+            width: 104px;
+            height: 104px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .voice-mic-btn {
+            position: relative;
+            z-index: 3;
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+            border: 3.5px solid #FFFFFF;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(5, 150, 105, 0.45);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .voice-mic-btn.listening {
+            background: linear-gradient(135deg, #DC2626 0%, #EF4444 100%);
+            box-shadow: 0 10px 30px rgba(220, 38, 38, 0.6);
+            transform: scale(1.06);
+        }
+        .voice-wave {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.28);
+            pointer-events: none;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            transform: scale(0.9);
+            opacity: 0;
+        }
+        .voice-mic-outer.active .voice-wave-1 {
+            animation: voiceWavePulse 1.8s infinite cubic-bezier(0, 0.2, 0.8, 1);
+        }
+        .voice-mic-outer.active .voice-wave-2 {
+            animation: voiceWavePulse 1.8s infinite cubic-bezier(0, 0.2, 0.8, 1) 0.6s;
+        }
+        @keyframes voiceWavePulse {
+            0% { transform: scale(0.85); opacity: 0.85; background: rgba(16, 185, 129, 0.4); }
+            100% { transform: scale(2.4); opacity: 0; background: rgba(16, 185, 129, 0); }
+        }
+        .voice-chips-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+        .voice-chip {
+            background: #F3F4F6;
+            border: 1px solid #E5E7EB;
+            border-radius: 16px;
+            padding: 6px 12px;
+            font-size: 11.5px;
+            color: #374151;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.15s ease;
+        }
+        .voice-chip:hover, .voice-chip:active {
+            background: #ECFDF5;
+            border-color: #A7F3D0;
+            color: #065F46;
+            transform: translateY(-1px);
+        }
+
         /* Sub-Category Cutout Thumbnails Row (All, Winter, Sweatshirts, Shackets, Jeans) */
         .m-subcats-row {
             display: flex;
@@ -2360,10 +2435,13 @@
 
     <!-- Search Overlay -->
     <div class="search-modal-bar" id="searchModalBar">
-        <form action="{{ route('home') }}" method="GET" style="width:100%;max-width:720px;display:flex;gap:10px;">
+        <form action="{{ route('home') }}" method="GET" style="width:100%;max-width:760px;display:flex;gap:10px;align-items:center;">
             <input type="hidden" name="segment" value="{{ $segment }}">
-            <input type="text" name="q" id="topSearchInput" value="{{ $search }}" placeholder="পোশাক, শাড়ি, কুর্তি, জিন্স, জামা বা ব্র্যান্ড খুঁজুন..." class="form-input" style="margin:0;height:42px;font-size:14px;">
-            <button type="submit" class="btn-fill-pink" style="flex:0 0 120px;height:42px;padding:0;">অনুসন্ধান</button>
+            <input type="text" name="q" id="topSearchInput" value="{{ $search }}" placeholder="পোশাক, শাড়ি, কুর্তি, জিন্স, জামা বা ব্র্যান্ড খুঁজুন..." class="form-input" style="margin:0;height:42px;font-size:14px;flex:1;">
+            <button type="button" onclick="startVoiceSearch('desktop')" title="ভয়েস দিয়ে অনুসন্ধান করুন" style="background:#F0FDF4;border:1.5px solid #BBF7D0;border-radius:6px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;color:#059669;cursor:pointer;flex-shrink:0;transition:all 0.2s;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </button>
+            <button type="submit" class="btn-fill-pink" style="flex:0 0 110px;height:42px;padding:0;">অনুসন্ধান</button>
             <button type="button" onclick="toggleSearchBar()" style="border:none;background:#F3F4F6;width:42px;height:42px;border-radius:5px;cursor:pointer;font-size:16px;">✕</button>
         </form>
     </div>
@@ -2788,7 +2866,7 @@
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.35" y2="16.35"/></svg>
                     <input type="text" id="mSearchInput" placeholder="পোশাক, শাড়ি, কুর্তি, জিন্স খুঁজুন..." oninput="handleMobileSearch(this.value)" autocomplete="off">
                     <div style="display:flex;align-items:center;gap:6px;">
-                        <button type="button" id="mVoiceBtn" onclick="startVoiceSearch()" title="ভয়েস সার্চ" style="background:none;border:none;cursor:pointer;padding:4px;display:flex;align-items:center;color:#059669;transition:all 0.2s;">
+                        <button type="button" id="mVoiceBtn" onclick="startVoiceSearch('mobile')" title="ভয়েস দিয়ে খুঁজুন" style="background:none;border:none;cursor:pointer;padding:4px;display:flex;align-items:center;color:#059669;transition:all 0.2s;">
                             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
                         </button>
                         <button type="button" onclick="triggerCameraSearch()" title="ক্যামেরা ও স্ক্যানার সার্চ" style="background:none;border:none;cursor:pointer;padding:4px;display:flex;align-items:center;color:#2563EB;">
@@ -2972,10 +3050,12 @@
             <div class="m-search-wrap" style="padding-top:12px;">
                 <div class="m-search-pill">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.35" y2="16.35"/></svg>
-                    <input type="text" placeholder="Search in All store" onkeydown="if(event.key==='Enter')handleMobileSearch(this.value)">
-                    <span>📷</span>
+                    <input type="text" id="mCatSearchInput" placeholder="পোশাক, শাড়ি, কুর্তি, জিন্স খুঁজুন..." oninput="handleMobileSearch(this.value)" onkeydown="if(event.key==='Enter')handleMobileSearch(this.value)">
+                    <button type="button" onclick="triggerCameraSearch()" title="ক্যামেরা স্ক্যান" style="background:none;border:none;cursor:pointer;padding:2px;display:flex;align-items:center;">📷</button>
                     <div class="m-s-divider"></div>
-                    <span>🎤</span>
+                    <button type="button" onclick="startVoiceSearch('categories')" title="ভয়েস দিয়ে খুঁজুন" style="background:none;border:none;cursor:pointer;padding:2px;display:flex;align-items:center;color:#059669;">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                    </button>
                 </div>
             </div>
             <div style="display:flex;border-bottom:1px solid #E5E7EB;padding:0 12px;">
@@ -3415,6 +3495,91 @@
                         </div>
                     </div>
                 @endforeach
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         SMART VOICE SEARCH MODAL (VOICE OVER & LIVE RECOGNITION)
+         ===================================================== -->
+    <div class="drawer-backdrop" id="voiceSearchModal" onclick="closeVoiceSearchModal()">
+        <div class="drawer-sheet" onclick="event.stopPropagation()" style="max-width:500px;border-radius:22px 22px 0 0;overflow:hidden;background:#FFFFFF;text-align:center;box-shadow:0 -10px 40px rgba(0,0,0,0.35);">
+            <!-- Modal Header -->
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #F3F4F6;background:#F9FAFB;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <span style="font-size:22px;">🎙️</span>
+                    <div>
+                        <b style="font-size:15px;color:#111827;display:block;text-align:left;">স্মার্ট ভয়েস সার্চ (Voice Search)</b>
+                        <span style="font-size:11px;color:#6B7280;display:block;text-align:left;">কথা বলেই যেকোনো প্রোডাক্ট বা ক্যাটাগরি খুঁজুন</span>
+                    </div>
+                </div>
+                <button type="button" onclick="closeVoiceSearchModal()" style="background:#E5E7EB;border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:15px;color:#4B5563;display:flex;align-items:center;justify-content:center;">✕</button>
+            </div>
+
+            <div style="padding:24px 20px 22px;">
+                <!-- Animated Soundwaves & Pulsing Mic Button -->
+                <div class="voice-mic-outer active" id="voiceMicOuter">
+                    <div class="voice-wave voice-wave-1"></div>
+                    <div class="voice-wave voice-wave-2"></div>
+                    <button type="button" id="voiceMicModalBtn" onclick="toggleVoiceListening()" class="voice-mic-btn listening" title="কথা বলুন">
+                        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                            <line x1="12" y1="19" x2="12" y2="23"/>
+                            <line x1="8" y1="23" x2="16" y2="23"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Status Headline -->
+                <h3 id="voiceStatusText" style="font-size:16px;font-weight:700;color:#111827;margin:16px 0 4px;">
+                    🎙️ শুনছি... বলুন যা খুঁজতে চান
+                </h3>
+                <p id="voiceSubStatus" style="font-size:12px;color:#6B7280;margin:0 0 14px;">
+                    যেমন: "জিন্স", "শাড়ি", "কুর্তি", "ছেলেদের শার্ট", "বাচ্চাদের পোশাক", "টি-শার্ট"
+                </p>
+
+                <!-- Live Speech Recognized Text Preview Box -->
+                <div id="voiceTranscriptBox" style="min-height:46px;background:#F9FAFB;border:1.5px dashed #D1D5DB;border-radius:12px;padding:10px 14px;font-size:14px;color:#1F2937;margin-bottom:14px;display:flex;align-items:center;justify-content:center;word-break:break-word;">
+                    <span id="voiceTranscriptText" style="color:#9CA3AF;font-style:italic;">আপনি যা বলবেন তা এখানে স্বয়ংক্রিয়ভাবে ভেসে উঠবে...</span>
+                </div>
+
+                <!-- Language Switcher Bar -->
+                <div style="display:inline-flex;align-items:center;background:#F3F4F6;border-radius:20px;padding:3px;margin-bottom:18px;">
+                    <button type="button" id="voiceLangBn" onclick="switchVoiceLanguage('bn-IN')" style="border:none;border-radius:18px;padding:5px 14px;font-size:12px;font-weight:700;cursor:pointer;background:#059669;color:#fff;transition:all 0.2s;">বাংলা (Bengali)</button>
+                    <button type="button" id="voiceLangEn" onclick="switchVoiceLanguage('en-IN')" style="border:none;border-radius:18px;padding:5px 14px;font-size:12px;font-weight:600;cursor:pointer;background:transparent;color:#4B5563;transition:all 0.2s;">English</button>
+                </div>
+
+                <!-- Quick One-Tap Suggestions / Related Category Badges -->
+                <div style="text-align:left;border-top:1px solid #F3F4F6;padding-top:14px;">
+                    <div style="font-size:12px;font-weight:700;color:#374151;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;">
+                        <span>✨ জনপ্রিয় ভয়েস সার্চ (ট্যাপ করলেও তৎক্ষণাৎ শো করবে):</span>
+                    </div>
+                    <div class="voice-chips-grid">
+                        <button type="button" class="voice-chip" onclick="executeVoiceSearch('জিন্স', 'jeans')">👖 জিন্স (Jeans)</button>
+                        <button type="button" class="voice-chip" onclick="executeVoiceSearch('শাড়ি', 'saree')">🥻 শাড়ি (Saree)</button>
+                        <button type="button" class="voice-chip" onclick="executeVoiceSearch('কুর্তি', 'kurti')">👗 কুর্তি (Kurti)</button>
+                        <button type="button" class="voice-chip" onclick="executeVoiceSearch('শার্ট', 'shirt')">👔 ছেলেদের শার্ট (Shirts)</button>
+                        <button type="button" class="voice-chip" onclick="executeVoiceSearch('টি-শার্ট', 't-shirt')">👕 টি-শার্ট (T-Shirt)</button>
+                        <button type="button" class="voice-chip" onclick="executeVoiceSearch('বাচ্চাদের পোশাক', 'kids')">🧒 বাচ্চাদের পোশাক (Kids)</button>
+                        <button type="button" class="voice-chip" onclick="executeVoiceSearch('উইন্টার ওয়্যার', 'winter')">🧥 শীতের পোশাক (Winter)</button>
+                        <button type="button" class="voice-chip" onclick="executeVoiceSearch('প্যান্ট ও ট্রাউজার', 'pants')">🩳 প্যান্ট ও ট্রাউজার</button>
+                        <button type="button" class="voice-chip" onclick="executeVoiceSearch('মহিলাদের টপ', 'top')">👚 মেয়েদের টপ (Tops)</button>
+                        <button type="button" class="voice-chip" onclick="executeVoiceSearch('জুতো ও স্যান্ডেল', 'footwear')">👠 জুতো (Footwear)</button>
+                    </div>
+                </div>
+
+                <!-- Manual input fallback if microphone is blocked / unavailable -->
+                <div id="voiceFallbackWrap" style="display:none;margin-top:14px;background:#FEF2F2;border:1px solid #FCA5A5;border-radius:10px;padding:12px;text-align:left;">
+                    <b style="font-size:12px;color:#991B1B;display:block;margin-bottom:3px;">⚠️ মাইক্রোফোন অনুমতি দিন:</b>
+                    <p style="font-size:11.5px;color:#7F1D1D;margin:0 0 8px;line-height:1.4;">
+                        ব্রাউজারের অ্যাড্রেস বারে মাইক্রোফোনের অনুমতি (Allow) দিন অথবা নিচে নাম লিখে বা উপরের অপশনে ট্যাপ করে সার্চ করুন।
+                    </p>
+                    <div style="display:flex;gap:6px;">
+                        <input type="text" id="voiceFallbackInput" placeholder="এখানে নাম লিখুন..." style="flex:1;border:1px solid #D1D5DB;border-radius:6px;padding:6px 10px;font-size:13px;">
+                        <button type="button" onclick="executeVoiceSearch(document.getElementById('voiceFallbackInput').value)" style="background:#059669;color:#fff;border:none;border-radius:6px;padding:0 14px;font-size:12px;font-weight:700;cursor:pointer;">খুঁজুন</button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -4535,45 +4700,579 @@
             showMobileSpinner(220);
         }
 
-        // Voice Search Integration (Web Speech API)
-        function startVoiceSearch() {
+        // =========================================================================
+        // SMART BENGALI & ENGLISH VOICE SEARCH WITH FUZZY MATCHING (LimeRoad 1:1)
+        // =========================================================================
+
+        const VOICE_SYNONYMS = {
+            'জিন্স': ['jeans', 'denim', 'skinny', 'flared', 'palazzo', 'bottoms', 'pants', 'trousers'],
+            'জিনস': ['jeans', 'denim', 'pants', 'bottoms', 'trousers'],
+            'ডেনিম': ['denim', 'jeans'],
+            'প্যান্ট': ['pants', 'pant', 'trouser', 'trousers', 'palazzo', 'bottoms', 'jeans'],
+            'প্যান্টস': ['pants', 'pant', 'trousers', 'palazzo', 'bottoms', 'jeans'],
+            'ট্রাউজার': ['trouser', 'trousers', 'formal trousers', 'pants', 'bottoms'],
+            'পালাজো': ['palazzo', 'pants', 'bottoms', 'wide-leg'],
+            'শাড়ি': ['saree', 'sarees', 'silk', 'kanjivaram', 'banarasi', 'georgette', 'ethnic'],
+            'শাড়ি': ['saree', 'sarees', 'silk', 'kanjivaram', 'banarasi', 'georgette', 'ethnic'],
+            'সাড়ি': ['saree', 'sarees', 'silk'],
+            'সারি': ['saree', 'sarees'],
+            'কুর্তি': ['kurti', 'kurtas', 'kurta', 'anarkali', 'tunic', 'ethnic', 'sets'],
+            'কুর্তা': ['kurta', 'kurtas', 'kurti', 'ethnic'],
+            'কামিজ': ['kurti', 'kurta', 'ethnic sets'],
+            'শার্ট': ['shirt', 'shirts', 'casual shirt', 'shackets'],
+            'সার্ট': ['shirt', 'shirts', 'casual shirt'],
+            'টি শার্ট': ['t-shirt', 't-shirts', 'tshirts', 'polo', 'tee'],
+            'টিশার্ট': ['t-shirt', 't-shirts', 'tshirts', 'polo', 'tee'],
+            'টি-শার্ট': ['t-shirt', 't-shirts', 'tshirts', 'polo', 'tee'],
+            'পোশাক': ['dress', 'dresses', 'frocks', 'gown', 'ethnic', 'twin sets', 'outfit'],
+            'জামা': ['dress', 'frock', 'shirt', 'kurti', 'outfit'],
+            'কাপড়': ['dress', 'saree', 'kurti', 'shirt', 'jeans'],
+            'ড্রেস': ['dress', 'dresses', 'frocks', 'gown', 'maxi', 'midi'],
+            'ফ্রক': ['frock', 'frocks', 'dress', 'girls frocks'],
+            'টপ': ['top', 'tops', 'blouse', 'peplum', 'tunic', 'crop top'],
+            'টপস': ['top', 'tops', 'blouse', 'peplum', 'tunic'],
+            'ব্লাউজ': ['blouse', 'top', 'peplum'],
+            'জ্যাকেট': ['jacket', 'jackets', 'bomber jackets', 'casual jacket'],
+            'সোয়েটার': ['sweater', 'pullovers', 'sweatshirts', 'cardigans'],
+            'সোয়েটার': ['sweater', 'pullovers', 'sweatshirts', 'cardigans'],
+            'হুডি': ['sweatshirt', 'sweatshirts', 'hoodie'],
+            'উইন্টার': ['winter', 'winterwear', 'sweatshirts', 'jackets', 'cardigans', 'pullovers'],
+            'শীত': ['winter', 'winterwear', 'sweatshirts', 'jackets'],
+            'শীতের পোশাক': ['winter', 'winterwear', 'sweatshirts', 'jackets', 'cardigans', 'pullovers'],
+            'ছেলেদের': ['men', 'mens', 'boys'],
+            'পুরুষদের': ['men', 'mens', 'male'],
+            'পুরুষ': ['men', 'mens'],
+            'ছেলে': ['men', 'boys'],
+            'মেনস': ['men', 'mens'],
+            'মেয়েদের': ['women', 'womens', 'girls', 'ladies'],
+            'মহিলাদের': ['women', 'womens', 'ladies'],
+            'মহিলা': ['women', 'womens'],
+            'লেডিস': ['women', 'womens', 'ladies'],
+            'ওম্যান': ['women', 'womens'],
+            'বাচ্চাদের': ['kids', 'boys', 'girls', 'baby', 'infant', 'toddler'],
+            'বাচ্চা': ['kids', 'boys', 'girls'],
+            'শিশু': ['kids', 'infant', 'baby'],
+            'কিডস': ['kids', 'boys', 'girls'],
+            'ছোটদের': ['kids', 'boys', 'girls'],
+            'জুতো': ['footwear', 'shoes', 'sandals', 'sneakers'],
+            'জুতা': ['footwear', 'shoes', 'sandals'],
+            'স্যান্ডেল': ['sandals', 'footwear', 'shoes'],
+            'স্নিকার্স': ['sneakers', 'shoes', 'footwear'],
+            'বেডশিট': ['bedsheets', 'home', 'bedsheet'],
+            'চাদর': ['bedsheets', 'home'],
+            'কুশন': ['cushions', 'home', 'cushion'],
+            'হোম': ['home', 'decor', 'kitchen', 'bedsheets', 'cushions'],
+            'কালো': ['black', 'dark'],
+            'সাদা': ['white', 'ivory'],
+            'নীল': ['blue', 'navy', 'ice blue'],
+            'লাল': ['red', 'maroon'],
+            'হলুদ': ['yellow', 'mustard', 'sunshine'],
+            'গোলাপি': ['pink', 'blush', 'rose'],
+            'সবুজ': ['green', 'olive', 'emerald'],
+            'ব্রাউন': ['brown', 'espresso', 'tan'],
+            'লুকস': ['look', 'looks', 'scrapbook'],
+            'স্ক্র্যাপবুক': ['look', 'looks', 'scrapbook']
+        };
+
+        // Levenshtein distance for fuzzy character matching
+        function calculateLevenshtein(a, b) {
+            if (!a || !b) return (a || b || '').length;
+            const m = a.length, n = b.length;
+            const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+            for (let i = 0; i <= m; i++) dp[i][0] = i;
+            for (let j = 0; j <= n; j++) dp[0][j] = j;
+            for (let i = 1; i <= m; i++) {
+                for (let j = 1; j <= n; j++) {
+                    const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+                    dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+                }
+            }
+            return dp[m][n];
+        }
+
+        // Bigram similarity (Dice coefficient) for partial / misspelled word matching
+        function calculateBigramSimilarity(str1, str2) {
+            if (!str1 || !str2) return 0;
+            const s1 = str1.toLowerCase().trim();
+            const s2 = str2.toLowerCase().trim();
+            if (s1 === s2) return 1;
+            if (s1.length < 2 || s2.length < 2) return s1 === s2 ? 1 : 0;
+
+            const getBigrams = str => {
+                const bigrams = new Map();
+                for (let i = 0; i < str.length - 1; i++) {
+                    const bi = str.substr(i, 2);
+                    bigrams.set(bi, (bigrams.get(bi) || 0) + 1);
+                }
+                return bigrams;
+            };
+
+            const b1 = getBigrams(s1);
+            const b2 = getBigrams(s2);
+            let intersection = 0;
+
+            for (const [bi, count] of b1.entries()) {
+                if (b2.has(bi)) {
+                    intersection += Math.min(count, b2.get(bi));
+                }
+            }
+
+            const totalBigrams = (s1.length - 1) + (s2.length - 1);
+            return (2.0 * intersection) / totalBigrams;
+        }
+
+        // Smart Fuzzy Catalog Search Engine
+        function smartSearchCatalog(rawQuery) {
+            if (!rawQuery) return { matched: [], query: '' };
+            const q = rawQuery.toLowerCase().trim();
+            const allItems = Object.values(CATALOG);
+
+            // 1. Gather all search terms including Bengali synonyms and tokens
+            const searchTerms = new Set();
+            searchTerms.add(q);
+
+            const tokens = q.split(/[\s,\-\+]+/).filter(t => t.length > 0);
+            tokens.forEach(t => searchTerms.add(t));
+
+            // Check dictionary for synonyms
+            for (const [bengaliKey, englishSyns] of Object.entries(VOICE_SYNONYMS)) {
+                if (q.includes(bengaliKey) || bengaliKey.includes(q)) {
+                    englishSyns.forEach(syn => searchTerms.add(syn.toLowerCase()));
+                }
+                tokens.forEach(tok => {
+                    if (tok.includes(bengaliKey) || bengaliKey.includes(tok)) {
+                        englishSyns.forEach(syn => searchTerms.add(syn.toLowerCase()));
+                    }
+                });
+            }
+
+            // Common English root normalizations & typos
+            if (q.includes('jean') || q.includes('jeen') || q.includes('jen') || q.includes('jin')) {
+                searchTerms.add('jeans');
+                searchTerms.add('denim');
+            }
+            if (q.includes('sari') || q.includes('sary') || q.includes('shari')) {
+                searchTerms.add('saree');
+            }
+            if (q.includes('kurt') || q.includes('krti') || q.includes('kurta')) {
+                searchTerms.add('kurti');
+                searchTerms.add('kurtas');
+            }
+            if (q.includes('shrt') || q.includes('sart')) {
+                searchTerms.add('shirt');
+            }
+            if (q.includes('pant') || q.includes('pnt') || q.includes('trouser')) {
+                searchTerms.add('pants');
+                searchTerms.add('trousers');
+                searchTerms.add('palazzo');
+            }
+            if (q.includes('wint') || q.includes('swet') || q.includes('hood')) {
+                searchTerms.add('winter');
+                searchTerms.add('sweatshirt');
+            }
+
+            const termList = Array.from(searchTerms);
+
+            // 2. Score each product
+            const scoredProducts = [];
+
+            for (const p of allItems) {
+                let score = 0;
+                const title = (p.title || '').toLowerCase();
+                const brand = (p.brand || '').toLowerCase();
+                const desc = (p.description || '').toLowerCase();
+                const catName = (p.category && p.category.name ? p.category.name : '').toLowerCase();
+                const catSlug = (p.category && p.category.slug ? p.category.slug : '').toLowerCase();
+                const segment = (p.segment || '').toLowerCase();
+                const tags = (p.tags || '').toLowerCase();
+                const colors = (p.colors || '').toLowerCase();
+
+                // Direct full query match
+                if (title.includes(q)) score += 140;
+                if (catName.includes(q) || catSlug.includes(q)) score += 120;
+                if (brand.includes(q)) score += 90;
+                if (desc.includes(q)) score += 60;
+                if (segment.includes(q)) score += 40;
+
+                // Match against all expanded terms & partial characters
+                for (const term of termList) {
+                    if (!term || term.length < 2) continue;
+
+                    // Exact word/substring match
+                    if (title.includes(term)) score += 80;
+                    if (catName.includes(term) || catSlug.includes(term)) score += 75;
+                    if (brand.includes(term)) score += 55;
+                    if (desc.includes(term)) score += 35;
+                    if (tags.includes(term)) score += 40;
+                    if (colors.includes(term)) score += 30;
+                    if (segment.includes(term)) score += 25;
+
+                    // Partial character / Substring / Levenshtein match (2-4 letters match as user requested)
+                    if (term.length >= 3) {
+                        const titleWords = title.split(/\s+/);
+                        for (const tw of titleWords) {
+                            if (tw.startsWith(term)) score += 50;
+                            else if (tw.includes(term)) score += 35;
+
+                            // Levenshtein fuzzy distance test
+                            const dist = calculateLevenshtein(tw, term);
+                            const maxWLen = Math.max(tw.length, term.length);
+                            if (maxWLen >= 4 && dist <= 2) {
+                                score += 45;
+                            } else if (maxWLen === 3 && dist <= 1) {
+                                score += 35;
+                            }
+
+                            // Bigram similarity test
+                            const sim = calculateBigramSimilarity(tw, term);
+                            if (sim >= 0.60) {
+                                score += Math.round(sim * 35);
+                            }
+                        }
+
+                        const catWords = (catName + ' ' + catSlug).split(/[\s\-_]+/);
+                        for (const cw of catWords) {
+                            if (cw.startsWith(term) || cw.includes(term)) score += 40;
+                            const dist = calculateLevenshtein(cw, term);
+                            if (Math.max(cw.length, term.length) >= 4 && dist <= 2) {
+                                score += 40;
+                            }
+                            const sim = calculateBigramSimilarity(cw, term);
+                            if (sim >= 0.60) score += Math.round(sim * 30);
+                        }
+                    }
+                }
+
+                if (score > 0) {
+                    scoredProducts.push({ product: p, score });
+                }
+            }
+
+            // 3. Sort by relevance score descending
+            scoredProducts.sort((a, b) => b.score - a.score);
+            let matched = scoredProducts.map(item => item.product);
+
+            // 4. Relaxed fallback if 0 matches found
+            if (matched.length === 0 && q.length >= 2) {
+                const relaxed = allItems.filter(p => {
+                    const text = (p.title + ' ' + p.brand + ' ' + (p.description || '')).toLowerCase();
+                    return text.includes(q.substring(0, Math.min(3, q.length)));
+                });
+                if (relaxed.length > 0) {
+                    matched = relaxed;
+                }
+            }
+
+            return { matched, query: rawQuery };
+        }
+
+        // Handle Mobile App Search Input & Dynamic Grid Display
+        function handleMobileSearch(term, isVoice = false) {
+            if (!term || typeof term !== 'string') return;
+            const cleanTerm = term.trim();
+            if (!cleanTerm) return;
+
+            // Sync all search input boxes
+            const mInput = document.getElementById('mSearchInput');
+            if (mInput && mInput.value !== cleanTerm) mInput.value = cleanTerm;
+            const catInput = document.getElementById('mCatSearchInput');
+            if (catInput && catInput.value !== cleanTerm) catInput.value = cleanTerm;
+            const topInput = document.getElementById('topSearchInput');
+            if (topInput && topInput.value !== cleanTerm) topInput.value = cleanTerm;
+
+            switchMobileTab('home');
+            showMobileSpinner(180);
+
+            const grid = document.getElementById('mProdGrid2');
+            if (!grid) return;
+
+            const { matched } = smartSearchCatalog(cleanTerm);
+
+            if (matched.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column:span 2;background:#FFF;border-radius:12px;padding:28px 16px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.04);margin-bottom:12px;">
+                        <div style="font-size:36px;margin-bottom:8px;">🔍</div>
+                        <b style="font-size:15px;color:#111827;display:block;">"${cleanTerm}" এর সরাসরি কোনো প্রোডাক্ট মেলেনি</b>
+                        <p style="font-size:12.5px;color:#6B7280;margin:6px 0 16px;">তবে আমাদের স্টোরের জনপ্রিয় ট্রেন্ডিং কালেকশন নিচে দেখানো হচ্ছে:</p>
+                        <button type="button" onclick="clearMobileSearch()" style="background:#059669;color:#fff;border:none;border-radius:20px;padding:7px 18px;font-size:12.5px;font-weight:700;cursor:pointer;">
+                            সকল প্রোডাক্ট দেখুন
+                        </button>
+                    </div>
+                `;
+                setTimeout(() => renderMobileProducts(currentMobileGender), 300);
+            } else {
+                const bannerHtml = `
+                    <div id="mSearchStatusBanner" style="grid-column:span 2;background:#ECFDF5;border:1.5px solid #A7F3D0;border-radius:12px;padding:11px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(5,150,105,0.08);">
+                        <div>
+                            <div style="font-size:13.5px;font-weight:800;color:#065F46;display:flex;align-items:center;gap:6px;">
+                                <span>${isVoice ? '🎙️' : '🔍'} "${cleanTerm}"</span>
+                            </div>
+                            <span style="font-size:11.5px;color:#047857;margin-top:2px;display:block;">${matched.length} টি সম্পর্কিত প্রোডাক্ট পাওয়া গেছে</span>
+                        </div>
+                        <button type="button" onclick="clearMobileSearch()" style="background:#059669;color:#fff;border:none;border-radius:6px;padding:6px 12px;font-size:11.5px;font-weight:700;cursor:pointer;">
+                            সব দেখুন ✕
+                        </button>
+                    </div>
+                `;
+
+                const cardsHtml = matched.map(p => {
+                    const bestPrice = Math.max(199, Math.round(p.price * 0.89));
+                    const isLiked = wishlist.includes(p.id);
+                    const isAmber = (p.rating || 4.2) < 4.0;
+
+                    return `
+                        <div class="m-prod-card" onclick="handleProductClick(${p.id})">
+                            <div class="m-prod-imgbox">
+                                <img src="${p.image}" alt="${p.title}" loading="lazy">
+                                <span class="m-rating-badge ${isAmber ? 'amber' : ''}">★ ${Number(p.rating || 4.2).toFixed(1)}</span>
+                            </div>
+                            <div class="m-prod-title-row">
+                                <span class="m-prod-name">${p.title}</span>
+                                <button type="button" class="m-heart-btn ${isLiked ? 'liked' : ''}" onclick="event.stopPropagation();toggleWishlist(${p.id});this.classList.toggle('liked');this.textContent = this.classList.contains('liked') ? '❤️' : '♡';" style="background:none;border:none;font-size:18px;cursor:pointer;padding:0;">
+                                    ${isLiked ? '❤️' : '♡'}
+                                </button>
+                            </div>
+                            <div class="m-prod-price-row">
+                                <b>₹${p.price}</b>
+                                <del>₹${p.mrp}</del>
+                                <span class="m-disc">${p.discount_percent}% ছাড়</span>
+                            </div>
+                            <div class="m-best-price-row">
+                                <span class="m-bp-icon">%</span>
+                                <span>সেরা দাম ₹ ${bestPrice}</span>
+                            </div>
+                            <div class="m-color-dots">
+                                <span class="m-cdot active" style="background:#1F2937;"></span>
+                                <span class="m-cdot" style="background:#9CA3AF;"></span>
+                                <span class="m-cdot" style="background:#1E3A8A;"></span>
+                            </div>
+                            <button type="button" class="m-wa-order-btn" onclick="event.stopPropagation(); orderProductOnWhatsApp(${p.id})">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.22-.19-.47-.32z"/></svg>
+                                <span>হোয়াটসঅ্যাপে অর্ডার</span>
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+
+                grid.innerHTML = bannerHtml + cardsHtml;
+
+                // Smoothly scroll down to results
+                setTimeout(() => {
+                    grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            }
+        }
+
+        // Reset Mobile Search to Default Category
+        function clearMobileSearch() {
+            const mInput = document.getElementById('mSearchInput');
+            if (mInput) mInput.value = '';
+            const catInput = document.getElementById('mCatSearchInput');
+            if (catInput) catInput.value = '';
+            const topInput = document.getElementById('topSearchInput');
+            if (topInput) topInput.value = '';
+
+            renderMobileProducts(currentMobileGender);
+            showToast('✓ সকল প্রোডাক্ট কালেকশন দেখানো হচ্ছে');
+        }
+
+        // =========================================================================
+        // LIVE VOICE SEARCH MANAGER (Web Speech API + Multilingual + UI Overlay)
+        // =========================================================================
+
+        let currentVoiceLang = 'bn-IN';
+        let activeVoiceRec = null;
+        let isVoiceListening = false;
+        let voiceSearchContext = 'mobile';
+
+        function startVoiceSearch(context = 'mobile') {
+            voiceSearchContext = context;
+            const modal = document.getElementById('voiceSearchModal');
+            if (modal) modal.classList.add('open');
+
+            // Reset modal UI state
+            const statusEl = document.getElementById('voiceStatusText');
+            const subStatusEl = document.getElementById('voiceSubStatus');
+            const transcriptEl = document.getElementById('voiceTranscriptText');
+            const fallbackWrap = document.getElementById('voiceFallbackWrap');
+            const micOuter = document.getElementById('voiceMicOuter');
+            const micBtn = document.getElementById('voiceMicModalBtn');
+
+            if (statusEl) statusEl.textContent = '🎙️ শুনছি... বলুন যা খুঁজতে চান';
+            if (subStatusEl) subStatusEl.textContent = 'যেমন: "জিন্স", "শাড়ি", "কুর্তি", "ছেলেদের শার্ট", "বাচ্চাদের পোশাক", "টি-শার্ট"';
+            if (transcriptEl) {
+                transcriptEl.textContent = 'আপনি যা বলবেন তা এখানে স্বয়ংক্রিয়ভাবে ভেসে উঠবে...';
+                transcriptEl.style.color = '#9CA3AF';
+                transcriptEl.style.fontStyle = 'italic';
+            }
+            if (fallbackWrap) fallbackWrap.style.display = 'none';
+
             const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-            const voiceBtn = document.getElementById('mVoiceBtn');
             if (!SpeechRec) {
-                showToast('🎙️ আপনার ডিভাইসে ভয়েস সার্চ সমর্থন করে না। লিখে অনুসন্ধান করুন।');
+                if (statusEl) statusEl.textContent = '⚠️ আপনার ব্রাউজারে স্বয়ংক্রিয় ভয়েস সমর্থন করে না';
+                if (subStatusEl) subStatusEl.textContent = 'অনুগ্রহ করে নিচের অপশনগুলোতে ট্যাপ করুন অথবা নাম লিখুন:';
+                if (fallbackWrap) fallbackWrap.style.display = 'block';
                 return;
             }
+
             try {
-                const rec = new SpeechRec();
-                rec.lang = 'bn-IN';
-                rec.continuous = false;
-                rec.interimResults = false;
+                if (activeVoiceRec) {
+                    try { activeVoiceRec.abort(); } catch (e) {}
+                    activeVoiceRec = null;
+                }
 
-                if (voiceBtn) voiceBtn.classList.add('mic-listening');
-                showToast('🎙️ বলুন... আমরা শুনছি (যেমন: শাড়ি, জিন্স, কুর্তি)');
+                activeVoiceRec = new SpeechRec();
+                activeVoiceRec.lang = currentVoiceLang;
+                activeVoiceRec.continuous = false;
+                activeVoiceRec.interimResults = true;
+                activeVoiceRec.maxAlternatives = 3;
 
-                rec.onresult = function(e) {
-                    if (voiceBtn) voiceBtn.classList.remove('mic-listening');
-                    const text = e.results[0][0].transcript;
-                    const input = document.getElementById('mSearchInput');
-                    if (input) {
-                        input.value = text;
-                        showToast(`🔍 খোঁজা হচ্ছে: "${text}"`);
-                        handleMobileSearch(text);
+                activeVoiceRec.onstart = function() {
+                    isVoiceListening = true;
+                    if (micOuter) micOuter.classList.add('active');
+                    if (micBtn) micBtn.classList.add('listening');
+                    if (statusEl) statusEl.textContent = '🎙️ শুনছি... এখন স্পষ্ট করে বলুন...';
+                };
+
+                activeVoiceRec.onresult = function(event) {
+                    let interimText = '';
+                    let finalText = '';
+
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        const transcript = event.results[i][0].transcript;
+                        if (event.results[i].isFinal) {
+                            finalText += transcript;
+                        } else {
+                            interimText += transcript;
+                        }
+                    }
+
+                    const displayText = finalText || interimText;
+                    if (displayText && transcriptEl) {
+                        transcriptEl.textContent = `"${displayText}"`;
+                        transcriptEl.style.color = '#065F46';
+                        transcriptEl.style.fontWeight = '700';
+                        transcriptEl.style.fontStyle = 'normal';
+                    }
+
+                    if (finalText) {
+                        if (statusEl) statusEl.textContent = `✓ শনাক্ত করা হয়েছে: "${finalText}"`;
+                        if (subStatusEl) subStatusEl.textContent = '🔎 সম্পর্কিত প্রোডাক্ট ডিসপ্লেতে লোড হচ্ছে...';
+                        if (micOuter) micOuter.classList.remove('active');
+                        if (micBtn) micBtn.classList.remove('listening');
+
+                        setTimeout(() => {
+                            executeVoiceSearch(finalText);
+                        }, 400);
                     }
                 };
-                rec.onerror = function() {
-                    if (voiceBtn) voiceBtn.classList.remove('mic-listening');
-                    showToast('🎙️ ভয়েস শনাক্ত করা যায়নি, আবার চেষ্টা করুন');
+
+                activeVoiceRec.onerror = function(event) {
+                    isVoiceListening = false;
+                    if (micOuter) micOuter.classList.remove('active');
+                    if (micBtn) micBtn.classList.remove('listening');
+
+                    const err = event.error;
+                    if (err === 'not-allowed' || err === 'service-not-allowed') {
+                        if (statusEl) statusEl.textContent = '⚠️ মাইক্রোফোন অ্যাক্সেসের অনুমতি দিন';
+                        if (subStatusEl) subStatusEl.textContent = 'ব্রাউজারের অ্যাড্রেস বারে মাইক্রোফোন Allow করুন অথবা নিচে নাম লিখুন:';
+                        if (fallbackWrap) fallbackWrap.style.display = 'block';
+                    } else if (err === 'no-speech') {
+                        if (statusEl) statusEl.textContent = '🎙️ কোনো শব্দ পাওয়া যায়নি';
+                        if (subStatusEl) subStatusEl.textContent = 'মাইক্রোফোন বোতামে ট্যাপ করে আবার বলুন বা নিচে পছন্দের অপশন বেছে নিন:';
+                    } else if (err === 'network') {
+                        // Fallback to English if Bengali speech pack isn't downloaded
+                        if (currentVoiceLang === 'bn-IN') {
+                            switchVoiceLanguage('en-IN');
+                            return;
+                        }
+                        if (statusEl) statusEl.textContent = '🌐 ভয়েস সংযোগ পাওয়া যায়নি';
+                        if (subStatusEl) subStatusEl.textContent = 'অনুগ্রহ করে নিচের অপশনগুলোতে ট্যাপ করুন অথবা লিখে সার্চ করুন:';
+                        if (fallbackWrap) fallbackWrap.style.display = 'block';
+                    } else {
+                        if (statusEl) statusEl.textContent = '🎙️ আবার চেষ্টা করুন';
+                        if (subStatusEl) subStatusEl.textContent = 'বোতামে ট্যাপ করে বলুন বা নিচে সিলেক্ট করুন';
+                    }
                 };
-                rec.onend = function() {
-                    if (voiceBtn) voiceBtn.classList.remove('mic-listening');
+
+                activeVoiceRec.onend = function() {
+                    isVoiceListening = false;
+                    if (micOuter) micOuter.classList.remove('active');
+                    if (micBtn) micBtn.classList.remove('listening');
                 };
-                rec.start();
+
+                activeVoiceRec.start();
+
             } catch (err) {
-                if (voiceBtn) voiceBtn.classList.remove('mic-listening');
-                showToast('🎙️ মাইক্রোফোন চালু করা যায়নি');
+                isVoiceListening = false;
+                if (micOuter) micOuter.classList.remove('active');
+                if (micBtn) micBtn.classList.remove('listening');
+                if (statusEl) statusEl.textContent = '⚠️ মাইক্রোফোন চালু করা যায়নি';
+                if (fallbackWrap) fallbackWrap.style.display = 'block';
             }
+        }
+
+        function toggleVoiceListening() {
+            if (isVoiceListening && activeVoiceRec) {
+                try { activeVoiceRec.stop(); } catch (e) {}
+                isVoiceListening = false;
+                const micOuter = document.getElementById('voiceMicOuter');
+                const micBtn = document.getElementById('voiceMicModalBtn');
+                if (micOuter) micOuter.classList.remove('active');
+                if (micBtn) micBtn.classList.remove('listening');
+                document.getElementById('voiceStatusText').textContent = '⏸️ ভয়েস থামানো হয়েছে। আবার বলতে ট্যাপ করুন';
+            } else {
+                startVoiceSearch(voiceSearchContext);
+            }
+        }
+
+        function switchVoiceLanguage(lang) {
+            currentVoiceLang = lang;
+            const bnBtn = document.getElementById('voiceLangBn');
+            const enBtn = document.getElementById('voiceLangEn');
+
+            if (lang === 'bn-IN') {
+                if (bnBtn) { bnBtn.style.background = '#059669'; bnBtn.style.color = '#fff'; bnBtn.style.fontWeight = '700'; }
+                if (enBtn) { enBtn.style.background = 'transparent'; enBtn.style.color = '#4B5563'; enBtn.style.fontWeight = '600'; }
+                showToast('🌐 ভাষা সেট করা হয়েছে: বাংলা (Bengali)');
+            } else {
+                if (enBtn) { enBtn.style.background = '#059669'; enBtn.style.color = '#fff'; enBtn.style.fontWeight = '700'; }
+                if (bnBtn) { bnBtn.style.background = 'transparent'; bnBtn.style.color = '#4B5563'; bnBtn.style.fontWeight = '600'; }
+                showToast('🌐 Language set to: English');
+            }
+
+            if (activeVoiceRec && isVoiceListening) {
+                try { activeVoiceRec.abort(); } catch (e) {}
+                setTimeout(() => startVoiceSearch(voiceSearchContext), 200);
+            }
+        }
+
+        function closeVoiceSearchModal() {
+            if (activeVoiceRec) {
+                try { activeVoiceRec.abort(); } catch (e) {}
+                activeVoiceRec = null;
+            }
+            isVoiceListening = false;
+            document.getElementById('voiceSearchModal')?.classList.remove('open');
+        }
+
+        function executeVoiceSearch(spokenText, optionalEnglishTerm = '') {
+            closeVoiceSearchModal();
+            const term = (spokenText || '').trim();
+            if (!term) return;
+
+            showToast(`🎙️ "${term}" খোঁজা হচ্ছে...`);
+
+            if (window.innerWidth > 768 && voiceSearchContext === 'desktop') {
+                const topInput = document.getElementById('topSearchInput');
+                if (topInput) {
+                    topInput.value = term;
+                    topInput.closest('form')?.submit();
+                    return;
+                }
+            }
+
+            handleMobileSearch(term, true);
         }
 
         // Camera / Visual Search Scanner
@@ -4634,54 +5333,6 @@
                 document.body.appendChild(modal);
             } else {
                 modal.style.display = 'flex';
-            }
-        }
-
-        function handleMobileSearch(term) {
-            if (!term) return;
-            switchMobileTab('home');
-            showMobileSpinner(250);
-
-            const grid = document.getElementById('mProdGrid2');
-            if (!grid) return;
-
-            const q = term.toLowerCase().trim();
-            const matched = Object.values(CATALOG).filter(p =>
-                p.title.toLowerCase().includes(q) ||
-                p.brand.toLowerCase().includes(q) ||
-                (p.description && p.description.toLowerCase().includes(q))
-            );
-
-            if (matched.length === 0) {
-                grid.innerHTML = `<div style="grid-column:span 2;text-align:center;padding:32px 14px;color:#6B7280;">"${term}" এর জন্য কোনো প্রোডাক্ট পাওয়া যায়নি। জনপ্রিয় কালেকশন দেখানো হচ্ছে:</div>`;
-                setTimeout(() => renderMobileProducts(currentMobileGender), 400);
-            } else {
-                grid.innerHTML = matched.map(p => {
-                    const bestPrice = Math.max(199, Math.round(p.price * 0.89));
-                    return `
-                        <div class="m-prod-card" onclick="handleProductClick(${p.id})">
-                            <div class="m-prod-imgbox">
-                                <img src="${p.image}" alt="${p.title}" loading="lazy">
-                                <span class="m-rating-badge">★ ${Number(p.rating || 4.2).toFixed(1)}</span>
-                            </div>
-                            <div class="m-prod-title-row">
-                                <span class="m-prod-name">${p.title}</span>
-                                <button type="button" onclick="event.stopPropagation();toggleWishlist(${p.id})" style="background:none;border:none;font-size:18px;">♡</button>
-                            </div>
-                            <div class="m-prod-price-row">
-                                <b>₹${p.price}</b> <del>₹${p.mrp}</del> <span class="m-disc">${p.discount_percent}% ছাড়</span>
-                            </div>
-                            <div class="m-best-price-row">
-                                <span class="m-bp-icon">%</span>
-                                <span>সেরা দাম ₹ ${bestPrice}</span>
-                            </div>
-                            <button type="button" class="m-wa-order-btn" onclick="event.stopPropagation(); orderProductOnWhatsApp(${p.id})">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.22-.19-.47-.32z"/></svg>
-                                <span>হোয়াটসঅ্যাপে অর্ডার</span>
-                            </button>
-                        </div>
-                    `;
-                }).join('');
             }
         }
 
