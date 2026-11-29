@@ -1,0 +1,4694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="{{ $settings['primary_color'] ?? '#D3145A' }}">
+    <title>{{ $settings['site_name'] ?? 'LimeRoad' }} - Shop Women, Men, Kids, Home & Exclusive Stories</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,800;1,900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --lr-pink: {{ $settings['primary_color'] ?? '#D3145A' }};
+            --lr-coral: #E05A5A;
+            --lr-lime: {{ $settings['accent_color'] ?? '#99CC33' }};
+            --lr-bg: {{ $settings['bg_color'] ?? '#EEEEEE' }};
+            --lr-card: #FFFFFF;
+            --lr-text: #212121;
+            --lr-muted: #757575;
+            --lr-border: #E0E0E0;
+            --main-container: 1320px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100vw;
+            font-family: 'Roboto', Arial, Helvetica, sans-serif;
+            background: var(--lr-bg);
+            color: var(--lr-text);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* =====================================================
+           1. EXACT LIMEROAD WHITE STICKY TOP HEADER BAR
+           ===================================================== */
+        .lr-top-header {
+            position: sticky;
+            top: 0;
+            z-index: 500;
+            background: #FFFFFF;
+            height: 58px;
+            width: 100%;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+        }
+        .lr-header-container {
+            max-width: var(--main-container);
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .lr-header-left {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            gap: 24px;
+        }
+
+        .lr-brand-logo {
+            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            font-style: italic;
+            font-weight: 900;
+            font-size: 27px;
+            color: #000000;
+            text-decoration: none;
+            letter-spacing: -0.6px;
+            line-height: 1;
+            user-select: none;
+            padding-right: 6px;
+        }
+
+        .lr-primary-nav {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            gap: 4px;
+        }
+        .lr-nav-item {
+            position: static;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+        .lr-nav-link {
+            height: 100%;
+            display: inline-flex;
+            align-items: center;
+            padding: 0 15px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #212121;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            border-bottom: 4px solid transparent;
+            transition: border-color 0.15s, color 0.15s;
+        }
+        .lr-nav-link:hover,
+        .lr-nav-item:hover > .lr-nav-link,
+        .lr-nav-link.active {
+            border-bottom-color: var(--lr-pink);
+            color: var(--lr-pink);
+        }
+        .lr-nav-link.offers-color {
+            color: #D85757;
+        }
+        .lr-nav-link.vmart-color {
+            color: #E11B5A;
+        }
+
+        /* =====================================================
+           2. 5-COLUMN MEGA MENU DROPDOWN WITH GREY PILL HEADERS
+              (Instant Open on Menu Hover & Instant Close on Blank Display)
+           ===================================================== */
+        .mega-page-dimmer {
+            position: fixed;
+            top: 58px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.48);
+            display: none;
+            z-index: 480;
+            pointer-events: auto;
+        }
+        .mega-page-dimmer.active {
+            display: block;
+        }
+        .mega-dropdown-box {
+            position: fixed;
+            top: 58px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 1220px;
+            max-height: 78vh;
+            overflow-y: auto;
+            background: #FFFFFF;
+            padding: 22px 28px 28px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.22);
+            display: none;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 20px;
+            z-index: 495;
+        }
+        .lr-nav-item.mega-open > .lr-nav-link {
+            border-bottom-color: var(--lr-pink);
+            color: var(--lr-pink);
+        }
+        .lr-nav-item.mega-open > .mega-dropdown-box {
+            display: grid;
+        }
+        .mega-col {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .mega-pill-heading {
+            display: inline-block;
+            align-self: flex-start;
+            background: #EFEFEF;
+            color: #212121;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 5px 11px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            margin-top: 12px;
+            text-decoration: none;
+        }
+        .mega-pill-heading:first-child {
+            margin-top: 0;
+        }
+        .mega-links-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding-left: 4px;
+        }
+        .mega-links-list a {
+            text-decoration: none;
+            color: #4A4A4A;
+            font-size: 12.5px;
+            font-weight: 400;
+            line-height: 1.35;
+        }
+        .mega-links-list a:hover {
+            color: var(--lr-pink);
+            font-weight: 500;
+        }
+
+        /* =====================================================
+           3. TOP-RIGHT UTILITY ICONS + PROFILE POPOVER
+           ===================================================== */
+        .lr-header-right {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            gap: 26px;
+        }
+        .lr-util-item {
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #212121;
+            background: none;
+            border: none;
+            border-bottom: 4px solid transparent;
+            cursor: pointer;
+            gap: 3px;
+            padding: 4px 6px 0;
+        }
+        .lr-util-item:hover {
+            border-bottom-color: var(--lr-pink);
+        }
+        .lr-util-item span.u-label {
+            font-size: 10.5px;
+            font-weight: 400;
+            color: #333333;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+        .util-badge {
+            position: absolute;
+            top: 4px;
+            right: -2px;
+            background: var(--lr-pink);
+            color: #fff;
+            font-size: 9.5px;
+            font-weight: 800;
+            min-width: 16px;
+            height: 16px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+
+        .profile-popover-wrap {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+        .profile-popover {
+            position: absolute;
+            top: 58px;
+            right: 0;
+            width: 315px;
+            background: #FFFFFF;
+            border-radius: 0 0 6px 6px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+            padding: 22px 24px;
+            display: none;
+            z-index: 600;
+            text-align: left;
+            cursor: default;
+        }
+        .profile-popover-wrap:hover .profile-popover,
+        .profile-popover-wrap.open .profile-popover {
+            display: block;
+        }
+        .profile-popover-wrap:hover > .lr-util-item {
+            border-bottom-color: var(--lr-pink);
+        }
+        .pp-welcome {
+            font-size: 14px;
+            font-weight: 700;
+            color: #212121;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .pp-sub {
+            font-size: 13.5px;
+            color: #555555;
+            margin-top: 4px;
+        }
+        .pp-login-btn {
+            display: inline-block;
+            margin-top: 14px;
+            margin-bottom: 18px;
+            background: linear-gradient(90deg, #D81B60 0%, #F4511E 100%);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 5px;
+            padding: 9px 20px;
+            font-size: 13.5px;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        .pp-divider {
+            height: 1px;
+            background: #EEEEEE;
+            margin: 14px 0;
+        }
+        .pp-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .pp-links a, .pp-links button {
+            background: none;
+            border: none;
+            text-align: left;
+            font-size: 12.5px;
+            color: #616161;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            padding: 0;
+        }
+        .pp-links a:hover, .pp-links button:hover {
+            color: var(--lr-pink);
+        }
+        .pp-hindi-pill {
+            display: inline-block;
+            background: #808080;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 16px;
+            padding: 4px 16px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        /* =====================================================
+           4. SUB-HEADER TABS & 14 CIRCULAR CATEGORY BUBBLES
+              (Strictly Contained Inside Main Container)
+           ===================================================== */
+        .lr-subnav-section {
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 14px 16px 6px;
+            overflow: hidden;
+        }
+        .sub-gender-tabs {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 14px;
+            padding-left: 88px;
+        }
+        .sub-gender-tab {
+            font-size: 12.5px;
+            font-weight: 500;
+            color: #9E9E9E;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding-bottom: 3px;
+            border-bottom: 2px solid transparent;
+        }
+        .sub-gender-tab.active {
+            color: #212121;
+            border-bottom-color: var(--lr-lime);
+        }
+
+        .bubbles-row-wrap {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            scrollbar-width: none;
+        }
+        .bubbles-row-wrap::-webkit-scrollbar { display: none; }
+
+        .my-feed-bubble-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-shrink: 0;
+        }
+        .my-feed-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .my-circle {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: 1.8px solid var(--lr-lime);
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+        }
+        .my-circle-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #FDEEF2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            font-weight: 700;
+            color: #212121;
+        }
+        .my-vertical-divider {
+            width: 1px;
+            height: 58px;
+            background: #CCCCCC;
+        }
+
+        .cat-bubble-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            width: 64px;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+        .cat-bubble-item:hover {
+            transform: translateY(-2px);
+        }
+        .cat-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            border: 2px solid #FFFFFF;
+        }
+        .cat-bubble-item.active .cat-circle {
+            border-color: var(--lr-pink);
+        }
+        .cat-circle img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .bubble-label {
+            margin-top: 7px;
+            font-size: 9.5px;
+            font-weight: 500;
+            color: #333333;
+            text-transform: uppercase;
+            letter-spacing: 0.2px;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 66px;
+        }
+        .cat-bubble-item.active .bubble-label {
+            color: var(--lr-pink);
+            font-weight: 700;
+        }
+
+        .bubbles-scrollbar-track {
+            width: 88%;
+            height: 8px;
+            background: #BDBDBD;
+            border-radius: 1px;
+            margin: 4px 0 14px 4px;
+        }
+
+        /* =====================================================
+           5. 2-UP PROMOTIONAL BANNERS (STRICT CONTAINER BOUNDS)
+           ===================================================== */
+        .banners-strip-wrap {
+            max-width: 1080px;
+            width: 100%;
+            margin: 0 auto 20px;
+            padding: 0 16px;
+            overflow: hidden;
+        }
+        .banners-two-up {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            width: 100%;
+        }
+        .promo-banner-card {
+            position: relative;
+            width: 100%;
+            height: 205px;
+            min-width: 0;
+            border-radius: 2px;
+            overflow: hidden;
+            cursor: pointer;
+            background: #D7CCC8;
+        }
+        .promo-banner-card img.banner-bg-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .banner-left-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(78, 65, 58, 0.94) 0%, rgba(78, 65, 58, 0.68) 55%, rgba(0,0,0,0) 100%);
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: #FFFFFF;
+        }
+        .banner-left-overlay .b-pink-title {
+            font-size: 25px;
+            font-weight: 700;
+            color: #F8BBD0;
+            line-height: 1.05;
+        }
+        .banner-left-overlay .b-white-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #FFFFFF;
+            line-height: 1.15;
+            margin-bottom: 4px;
+        }
+        .banner-left-overlay .b-sub {
+            font-size: 11px;
+            color: #E0E0E0;
+            margin-bottom: 10px;
+        }
+        .banner-pink-box {
+            align-self: flex-start;
+            background: #F8C8D4;
+            color: #3E1C24;
+            padding: 5px 14px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .banner-pink-box b {
+            font-size: 19px;
+            font-weight: 900;
+            display: block;
+            line-height: 1;
+        }
+        .banner-pink-box span {
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .banner-dots {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 5px;
+        }
+        .banner-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.75);
+        }
+        .banner-dot.active {
+            background: var(--lr-lime);
+        }
+
+        /* =====================================================
+           6. EXACT 4-COLUMN "By Ankita Manot / LIMEROAD EXCLUSIVE STOR"
+              4-PHOTO COLLAGE CARDS GRID (Screenshot 2, 3, 7 & New Screenshot)
+              Strictly Contained Inside Main Container (Zero Overflow!)
+           ===================================================== */
+        .lr-feed-container {
+            max-width: var(--main-container);
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 16px 48px;
+            overflow: hidden;
+        }
+        .stories-four-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            width: 100%;
+        }
+        .lr-story-card {
+            background: #FFFFFF;
+            border-radius: 6px;
+            padding: 10px 10px 12px;
+            border: 1px solid #E4E4E4;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            width: 100%;
+            overflow: hidden;
+        }
+        .story-author-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            padding: 0 2px;
+            min-width: 0;
+        }
+        .story-author-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        .story-author-text {
+            font-size: 11.5px;
+            color: #888888;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .story-author-text b {
+            color: #212121;
+            font-weight: 700;
+        }
+
+        /* 4-Photo Collage Inside Each Card:
+           Left Main Vertical Image (2fr) + Right 3 Stacked Thumbnails (1fr)
+           Using strict CSS Grid + position:absolute images so zero overflow is guaranteed! */
+        .story-collage-box {
+            display: grid;
+            grid-template-columns: minmax(0, 2.05fr) minmax(0, 1fr);
+            gap: 5px;
+            height: 325px;
+            width: 100%;
+            min-width: 0;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .story-main-photo {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+            overflow: hidden;
+            background: #F4F4F4;
+        }
+        .story-main-photo img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.25s ease;
+        }
+        .lr-story-card:hover .story-main-photo img {
+            transform: scale(1.02);
+        }
+        .story-right-thumbs {
+            display: grid;
+            grid-template-rows: repeat(3, minmax(0, 1fr));
+            gap: 5px;
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+            overflow: hidden;
+        }
+        .story-thumb-item {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+            overflow: hidden;
+            background: #F4F4F4;
+        }
+        .story-thumb-item img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .story-plus-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.32);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+
+        /* Bottom Row of Card: "LIMEROAD EXCLUSIVE STOR" + Pink Outline Heart + Share Icon */
+        .story-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 11px;
+            margin-top: auto;
+            min-width: 0;
+            gap: 6px;
+        }
+        .story-footer-title {
+            font-size: 11.5px;
+            font-weight: 400;
+            color: #212121;
+            text-transform: uppercase;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+            min-width: 0;
+        }
+        .story-footer-icons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        .story-icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1px;
+            transition: transform 0.15s;
+        }
+        .story-icon-btn:hover {
+            transform: scale(1.12);
+        }
+        .story-icon-btn.liked svg {
+            fill: var(--lr-pink);
+        }
+
+        /* Floating Scroll-To-Top Circle Button (Bottom Right) */
+        .scroll-top-fab {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            border: 1px solid #E0E0E0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 300;
+            color: #424242;
+        }
+
+        .search-modal-bar {
+            position: fixed;
+            top: 58px;
+            left: 0;
+            right: 0;
+            background: #FFFFFF;
+            padding: 16px 24px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            z-index: 550;
+            display: none;
+            justify-content: center;
+        }
+        .search-modal-bar.open { display: flex; }
+
+        @media (max-width: 1024px) {
+            .stories-four-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .banners-two-up {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        /* =====================================================================
+           EXACT LIMEROAD MOBILE APP UI (MATCHING 00:00 - 02:30 VIDEO 1:1)
+           Desktop (>768px) keeps the desktop website untouched;
+           Mobile (<=768px) switches seamlessly to the exact Mobile App UI!
+           ===================================================================== */
+        .mobile-app-root {
+            display: none;
+        }
+        @media (max-width: 768px) {
+            .lr-top-header,
+            .lr-subnav-section,
+            .banners-strip-wrap,
+            .lr-feed-container,
+            .scroll-top-fab {
+                display: none !important;
+            }
+            html, body {
+                background: #FFFFFF !important;
+            }
+            .mobile-app-root {
+                display: block;
+                width: 100%;
+                max-width: 100vw;
+                min-height: 100vh;
+                background: #FFFFFF;
+                padding-bottom: 68px;
+                overflow-x: hidden;
+            }
+        }
+
+        /* Mobile App Top Bar (00:00 - 00:08) */
+        .m-topbar {
+            position: sticky;
+            top: 0;
+            z-index: 400;
+            background: #FFFFFF;
+            height: 54px;
+            padding: 0 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #F3F4F6;
+        }
+        .m-topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .m-MenuBtn {
+            background: none;
+            border: none;
+            padding: 4px;
+            cursor: pointer;
+            color: #111;
+        }
+        .m-logo-stack {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+        }
+        .m-logo-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-weight: 900;
+            font-size: 22px;
+            color: #000;
+            line-height: 1;
+            letter-spacing: -0.4px;
+        }
+        .m-logo-sub {
+            font-size: 9.5px;
+            color: #6B7280;
+            font-weight: 400;
+            margin-top: 2px;
+        }
+        .m-topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .m-icon-btn {
+            background: none;
+            border: none;
+            color: #111;
+            cursor: pointer;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Mobile Rounded Search Pill (00:00 - 00:04) */
+        .m-search-wrap {
+            padding: 8px 14px 10px;
+            background: #FFFFFF;
+        }
+        .m-search-pill {
+            display: flex;
+            align-items: center;
+            height: 42px;
+            border: 1px solid #D1D5DB;
+            border-radius: 24px;
+            padding: 0 14px;
+            background: #FFFFFF;
+            gap: 10px;
+        }
+        .m-search-pill input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 13.5px;
+            color: #111;
+            background: transparent;
+        }
+        .m-search-pill .m-s-divider {
+            width: 1px;
+            height: 18px;
+            background: #D1D5DB;
+        }
+
+        /* Gender Pill Tabs: Women | Men | Girls | Boys (00:00, 00:48, 00:52, 00:54) */
+        .m-gender-bar {
+            background: #F4F9E9;
+            padding: 8px 12px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            border-top: 1px solid #ECF3DF;
+            border-bottom: 1px solid #ECF3DF;
+        }
+        .m-gender-pill {
+            text-align: center;
+            padding: 6px 4px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #374151;
+            border-radius: 20px;
+            border: 1.2px solid transparent;
+            background: transparent;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .m-gender-pill.active {
+            background: #FFFFFF;
+            border-color: #84CC16;
+            color: #111827;
+            font-weight: 700;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+        }
+
+        /* Sub-Category Cutout Thumbnails Row (All, Winter, Sweatshirts, Shackets, Jeans) */
+        .m-subcats-row {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 10px 14px 0;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E5E7EB;
+            scrollbar-width: none;
+        }
+        .m-subcats-row::-webkit-scrollbar { display: none; }
+        .m-subcat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 62px;
+            cursor: pointer;
+            padding-bottom: 8px;
+            border-bottom: 3px solid transparent;
+            text-decoration: none;
+        }
+        .m-subcat-item.active {
+            border-bottom-color: #84CC16;
+        }
+        .m-subcat-thumb {
+            width: 56px;
+            height: 60px;
+            border-radius: 10px;
+            background: #F3F8EA;
+            overflow: hidden;
+            position: relative;
+        }
+        .m-subcat-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .m-subcat-label {
+            margin-top: 5px;
+            font-size: 11.5px;
+            color: #374151;
+            font-weight: 500;
+            max-width: 64px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: center;
+        }
+        .m-subcat-item.active .m-subcat-label {
+            font-weight: 700;
+            color: #111;
+        }
+
+        /* Sticky 5-Square Sub-Category Bar on Scroll (00:08 - 00:44) */
+        .m-sticky-catstrip {
+            position: sticky;
+            top: 54px;
+            z-index: 350;
+            background: #FFFFFF;
+            padding: 8px 10px;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            border-bottom: 1px solid #E5E7EB;
+            scrollbar-width: none;
+        }
+        .m-sticky-catstrip::-webkit-scrollbar { display: none; }
+        .m-sq-cat {
+            min-width: 66px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .m-sq-cat-img {
+            width: 62px;
+            height: 62px;
+            border-radius: 6px;
+            background: #F3F4F6;
+            overflow: hidden;
+        }
+        .m-sq-cat-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .m-sq-cat span {
+            margin-top: 4px;
+            font-size: 10.5px;
+            color: #1F2937;
+            text-align: center;
+            line-height: 1.15;
+            font-weight: 500;
+        }
+
+        /* Mobile Hero Editorial Banner (00:00 - 00:05, 01:12, 01:27) */
+        .m-hero-box {
+            position: relative;
+            width: 100%;
+            height: 360px;
+            overflow: hidden;
+            background: #27272A;
+        }
+        .m-hero-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .m-hero-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.72) 100%);
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            color: #FFFFFF;
+        }
+        .m-hero-tag {
+            align-self: flex-start;
+            background: rgba(0,0,0,0.55);
+            border: 1px solid rgba(255,255,255,0.4);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 12px;
+            letter-spacing: 0.6px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .m-hero-title {
+            font-family: Georgia, serif;
+            font-size: 34px;
+            font-weight: 700;
+            line-height: 1.05;
+            margin-bottom: 6px;
+        }
+        .m-hero-sub {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            opacity: 0.95;
+        }
+        .m-hero-btn {
+            align-self: flex-start;
+            background: #84CC16;
+            color: #111827;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .m-lime-ticker {
+            background: #A3E635;
+            color: #111827;
+            font-size: 9.5px;
+            font-weight: 800;
+            padding: 6px 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* 3-Column Category Offer Grid (00:06, 01:17, 01:28) */
+        .m-cat-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            padding: 12px;
+            background: #FFFFFF;
+        }
+        .m-cg-card {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .m-cg-img {
+            width: 100%;
+            height: 125px;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #F3F4F6;
+        }
+        .m-cg-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .m-cg-name {
+            font-size: 11px;
+            color: #374151;
+            margin-top: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .m-cg-offer {
+            font-size: 11.5px;
+            font-weight: 800;
+            color: #111827;
+        }
+
+        /* LimeRoad EXCLUSIVE Neon Banner + Editorial Banners (00:06 - 00:08, 01:29) */
+        .m-exclusive-header {
+            background: linear-gradient(90deg, #84CC16 0%, #A3E635 50%, #84CC16 100%);
+            padding: 12px 16px;
+            text-align: center;
+            color: #111827;
+        }
+        .m-exclusive-header h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-weight: 900;
+            font-size: 24px;
+            line-height: 1;
+        }
+        .m-exclusive-header .m-ex-sub {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-top: 2px;
+        }
+        .m-exclusive-header .m-ex-pill {
+            display: inline-block;
+            margin-top: 4px;
+            font-size: 9.5px;
+            font-weight: 800;
+            border-bottom: 1.5px solid #111;
+        }
+        .m-editorial-card {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            margin-bottom: 6px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .m-editorial-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .m-editorial-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.05) 35%, rgba(0,0,0,0.72) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 14px;
+            color: #FFFFFF;
+        }
+        .m-editorial-overlay h4 {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+        .m-editorial-btn {
+            margin-top: 6px;
+            background: #FFFFFF;
+            color: #111827;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 4px 14px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Mobile 2-Column Product Cards with Rating Pill, Best Price & Color Swatch Dots (00:09 - 00:44) */
+        .m-prod-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            padding: 10px;
+            background: #FFFFFF;
+        }
+        .m-prod-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            background: #FFFFFF;
+        }
+        .m-prod-imgbox {
+            position: relative;
+            width: 100%;
+            height: 240px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #F3F4F6;
+        }
+        .m-prod-imgbox img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .m-rating-badge {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            background: #ECFDF5;
+            color: #065F46;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+        }
+        .m-rating-badge.amber {
+            background: #FFFBEB;
+            color: #92400E;
+        }
+        .m-prod-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-top: 7px;
+        }
+        .m-prod-name {
+            font-size: 12px;
+            color: #374151;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex: 1;
+        }
+        .m-prod-price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+            margin-top: 3px;
+            flex-wrap: wrap;
+        }
+        .m-prod-price-row b {
+            font-size: 14px;
+            color: #111827;
+        }
+        .m-prod-price-row del {
+            font-size: 11.5px;
+            color: #9CA3AF;
+        }
+        .m-prod-price-row span.m-disc {
+            font-size: 11.5px;
+            color: #92400E;
+            font-weight: 700;
+        }
+        .m-best-price-row {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 3px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #4338CA;
+        }
+        .m-bp-icon {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #E0E7FF;
+            color: #4338CA;
+            font-size: 9.5px;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .m-color-dots {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 6px;
+        }
+        .m-cdot {
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            border: 1px solid #D1D5DB;
+        }
+        .m-cdot.active {
+            outline: 1.5px solid #374151;
+            outline-offset: 1px;
+        }
+
+        /* Mobile Community Look Card ("Kriti 16,414 followers" - 01:58 - 02:01) */
+        .m-kriti-look-card {
+            background: #FFFFFF;
+            padding: 12px;
+            border-top: 6px solid #F3F4F6;
+            border-bottom: 6px solid #F3F4F6;
+        }
+        .m-kriti-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .m-kriti-header img {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .m-kriti-collage {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 6px;
+            height: 270px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        /* Floating Bottom-Right GREEN FRIDAY Mini PiP Card (00:00 - 02:08) */
+        .m-pip-promo {
+            position: fixed;
+            bottom: 70px;
+            right: 12px;
+            width: 86px;
+            height: 58px;
+            border-radius: 6px;
+            background: #111827;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+            z-index: 380;
+            overflow: hidden;
+            border: 1.5px solid #84CC16;
+            cursor: pointer;
+        }
+        .m-pip-close {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.75);
+            color: #fff;
+            border: none;
+            font-size: 10px;
+            line-height: 1;
+            z-index: 5;
+        }
+
+        /* Dark Charcoal Left Hamburger Drawer (00:56 - 01:01) */
+        .m-dark-drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 800;
+            display: none;
+        }
+        .m-dark-drawer-backdrop.open { display: block; }
+        .m-dark-drawer {
+            width: 82%;
+            max-width: 320px;
+            height: 100%;
+            background: #1C1C1E;
+            color: #FFFFFF;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        .m-dd-header {
+            padding: 16px;
+            border-bottom: 1px solid #2C2C2E;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .m-dd-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #E5E7EB;
+            color: #65A30D;
+            font-family: Georgia, serif;
+            font-weight: 900;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .m-dd-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 16px;
+            border-bottom: 1px solid #2C2C2E;
+            color: #F3F4F6;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 500;
+            background: none;
+            border-left: none;
+            border-right: none;
+            border-top: none;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+        }
+        .m-dd-item-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .m-dd-circle-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #E5E7EB;
+            color: #1C1C1E;
+            font-size: 13px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Sticky 5-Tab Bottom Navigation Bar: Home | Store | Categories | Offers | Bag */
+        .m-bottom-tabs {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: #FFFFFF;
+            border-top: 1px solid #E5E7EB;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            z-index: 450;
+        }
+        .m-btab {
+            flex: 1;
+            border: none;
+            background: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            cursor: pointer;
+            color: #6B7280;
+            font-size: 10.5px;
+            font-weight: 500;
+        }
+        .m-btab-icon-pill {
+            padding: 3px 14px;
+            border-radius: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.15s;
+        }
+        .m-btab.active {
+            color: #111827;
+            font-weight: 700;
+        }
+        .m-btab.active .m-btab-icon-pill {
+            background: #D9F99D;
+            color: #365314;
+        }
+
+        /* Mobile Screen Views (Home / Store / Categories / Offers / SignIn / MobilePDP) */
+        .m-screen-view {
+            display: none;
+        }
+        .m-screen-view.active {
+            display: block;
+        }
+
+        /* =====================================================
+           SLIDE-OVER SHEETS (PDP, LOGIN, CART, SCRAPBOOK, ORDERS)
+           ===================================================== */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 700;
+            display: none;
+            align-items: center;
+            justify-content: flex-end;
+        }
+        .drawer-backdrop.open { display: flex; }
+        .drawer-sheet {
+            width: 100%;
+            max-width: 480px;
+            height: 100vh;
+            background: #FFFFFF;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -6px 0 30px rgba(0,0,0,0.25);
+        }
+        .drawer-sheet.pdp-wide { max-width: 860px; }
+        .sheet-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: #fff;
+            padding: 14px 18px;
+            border-bottom: 1px solid #E5E7EB;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .sheet-header h4 { font-size: 15px; font-weight: 800; color: #212121; }
+        .close-x {
+            background: #F3F4F6;
+            border: none;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .pdp-grid-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+            gap: 20px;
+            padding: 18px;
+        }
+        @media (max-width: 720px) {
+            .pdp-grid-layout { grid-template-columns: minmax(0, 1fr); padding: 10px; }
+        }
+        .pdp-gallery {
+            position: relative;
+            width: 100%;
+            height: 440px;
+            background: #F9FAFB;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+        .pdp-gallery img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .size-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+        .size-pill {
+            min-width: 42px;
+            height: 36px;
+            padding: 0 12px;
+            border-radius: 18px;
+            border: 1.5px solid #D1D5DB;
+            background: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .size-pill.active {
+            border-color: var(--lr-pink);
+            background: #FFF0F5;
+            color: var(--lr-pink);
+        }
+        .btn-outline-pink {
+            flex: 1;
+            padding: 12px;
+            border-radius: 5px;
+            border: 1.5px solid var(--lr-pink);
+            background: #fff;
+            color: var(--lr-pink);
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .btn-fill-pink {
+            flex: 1.3;
+            padding: 12px;
+            border-radius: 5px;
+            border: none;
+            background: linear-gradient(90deg, #D3145A 0%, #F15A24 100%);
+            color: #fff;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #D1D5DB;
+            border-radius: 5px;
+            font-size: 13px;
+            margin-bottom: 10px;
+            outline: none;
+        }
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            border-bottom: 1px solid #F1F2F4;
+            background: #fff;
+        }
+        .cart-item img { width: 70px; height: 90px; object-fit: cover; border-radius: 4px; flex-shrink: 0; }
+        .qty-ctrl {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid #D1D5DB;
+            border-radius: 4px;
+        }
+        .qty-ctrl button { width: 26px; height: 26px; border: none; background: #F9FAFB; font-weight: 800; cursor: pointer; }
+        .qty-ctrl span { padding: 0 10px; font-size: 12px; font-weight: 700; }
+
+        .lr-toast {
+            position: fixed;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #212121;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 2500;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+            display: none;
+        }
+        .lr-toast.show { display: inline-block; }
+    
+        /* =====================================================================
+           EXACT VIDEO PARITY MOBILE ENHANCEMENTS (Video 00:00 - 02:30 1:1)
+           ===================================================================== */
+
+        /* Desktop Mobile Simulator Toggle Bar */
+        .m-desktop-preview-bar {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 9999;
+            background: #111827;
+            color: #FFFFFF;
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.35);
+            border: 1px solid #374151;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            .m-desktop-preview-bar { display: none !important; }
+        }
+
+        /* Desktop Force Mobile Simulator Mode */
+        body.force-mobile-view {
+            background: #18181B !important;
+            padding: 24px 0 !important;
+        }
+        body.force-mobile-view .lr-top-header,
+        body.force-mobile-view .lr-subnav-section,
+        body.force-mobile-view .banners-strip-wrap,
+        body.force-mobile-view .lr-feed-container,
+        body.force-mobile-view .scroll-top-fab {
+            display: none !important;
+        }
+        body.force-mobile-view .mobile-app-root {
+            display: block !important;
+            max-width: 430px !important;
+            min-height: 880px !important;
+            margin: 0 auto !important;
+            border-radius: 28px !important;
+            box-shadow: 0 16px 50px rgba(0,0,0,0.65) !important;
+            overflow: hidden !important;
+            position: relative !important;
+            border: 6px solid #27272A !important;
+        }
+        body.force-mobile-view .m-topbar {
+            position: sticky !important;
+            top: 0 !important;
+        }
+        body.force-mobile-view .m-bottom-tabs {
+            position: fixed !important;
+            bottom: auto !important;
+            top: auto !important;
+            max-width: 418px !important;
+            margin: 0 auto !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            border-radius: 0 0 22px 22px !important;
+        }
+        body.force-mobile-view .m-pip-promo {
+            position: absolute !important;
+            right: 12px !important;
+            bottom: 74px !important;
+        }
+        body.force-mobile-view .m-call-help-btn {
+            position: absolute !important;
+            right: 14px !important;
+            bottom: 125px !important;
+        }
+        body.force-mobile-view .m-pdp-sticky-bar {
+            position: absolute !important;
+            bottom: 60px !important;
+            max-width: 418px !important;
+        }
+        body.force-mobile-view .m-center-spinner-overlay {
+            position: absolute !important;
+        }
+
+        /* Center Circular Lime-Green Loading Spinner (Video 00:48, 00:52, 00:54, 01:24) */
+        .m-center-spinner-overlay {
+            position: fixed;
+            top: 48%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 650;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+        .m-center-spinner-overlay.active {
+            display: flex;
+        }
+        .m-lime-spinner {
+            width: 38px;
+            height: 38px;
+            border: 3.5px solid rgba(132, 204, 22, 0.22);
+            border-top-color: #84CC16;
+            border-radius: 50%;
+            animation: lrSpin 0.65s linear infinite;
+            filter: drop-shadow(0 2px 6px rgba(132,204,22,0.3));
+        }
+        @keyframes lrSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Animated Shimmer Skeleton Loader (Video 00:14, 00:20, 00:27, 00:30, 00:34) */
+        .m-skeleton-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            background: #FFFFFF;
+        }
+        .m-skeleton-box {
+            width: 100%;
+            height: 240px;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #F3F4F6 25%, #E5E7EB 50%, #F3F4F6 75%);
+            background-size: 200% 100%;
+            animation: mShimmer 1.4s infinite;
+        }
+        .m-skeleton-line {
+            height: 12px;
+            border-radius: 4px;
+            margin-top: 8px;
+            background: linear-gradient(90deg, #F3F4F6 25%, #E5E7EB 50%, #F3F4F6 75%);
+            background-size: 200% 100%;
+            animation: mShimmer 1.4s infinite;
+        }
+        .m-skeleton-line.short {
+            width: 55%;
+            height: 10px;
+            margin-top: 5px;
+        }
+        @keyframes mShimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Google Phone Number Selector Bottom Sheet (Video 01:05 - 01:10) */
+        .m-google-phone-sheet-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 950;
+            display: none;
+            align-items: flex-end;
+        }
+        .m-google-phone-sheet-backdrop.open {
+            display: flex;
+        }
+        .m-google-phone-sheet {
+            width: 100%;
+            background: #FFFFFF;
+            border-radius: 20px 20px 0 0;
+            padding: 20px 18px 24px;
+            animation: mSlideUpSheet 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes mSlideUpSheet {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        .m-gps-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .m-gps-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 6px;
+        }
+        .m-gps-desc {
+            font-size: 12px;
+            color: #6B7280;
+            line-height: 1.45;
+            margin-bottom: 16px;
+        }
+        .m-gps-number-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            border: 1px solid #E5E7EB;
+            border-radius: 12px;
+            background: #F9FAFB;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .m-gps-number-card:hover {
+            background: #F3F4F6;
+            border-color: #D1D5DB;
+        }
+        .m-gps-phone-num {
+            font-size: 15px;
+            font-weight: 800;
+            color: #111827;
+            letter-spacing: 0.5px;
+        }
+        .m-gps-phone-sub {
+            font-size: 11px;
+            color: #6B7280;
+            margin-top: 1px;
+        }
+
+        /* Wishlist Heart Pulse Animation */
+        @keyframes heartPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.35); }
+            100% { transform: scale(1); }
+        }
+        .m-heart-btn.liked {
+            color: #EF4444 !important;
+            animation: heartPulse 0.3s ease;
+        }
+
+        /* Video PDP Floating Call Button (02:11 - 02:25) */
+        .m-call-help-btn {
+            position: fixed;
+            right: 14px;
+            bottom: 125px;
+            z-index: 460;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+            filter: drop-shadow(0 3px 10px rgba(37,99,235,0.3));
+        }
+
+        /* Top Notification Bell Red Dot Badge */
+        .m-notif-dot {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 7.5px;
+            height: 7.5px;
+            background: #EF4444;
+            border-radius: 50%;
+            border: 1.5px solid #FFFFFF;
+        }
+
+        /* Wishlist Badge Counter */
+        .m-wish-badge {
+            position: absolute;
+            top: -3px;
+            right: -6px;
+            background: #84CC16;
+            color: #111827;
+            font-size: 9px;
+            font-weight: 900;
+            padding: 1px 4.5px;
+            border-radius: 10px;
+            line-height: 1.2;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Floating Desktop Simulator Mode Switcher -->
+    <div class="m-desktop-preview-bar" id="desktopPreviewBar" onclick="toggleDesktopMobileMode()">
+        <span id="dtModeIcon">📱</span>
+        <span id="dtModeText">Preview Exact Mobile App (Video 1:1)</span>
+    </div>
+
+    <div id="lrToast" class="lr-toast"></div>
+
+    <!-- =====================================================
+         1. EXACT LIMEROAD STICKY HEADER
+         ===================================================== -->
+    <header class="lr-top-header">
+        <div class="lr-header-container">
+            <div class="lr-header-left">
+                <a href="{{ route('home') }}" class="lr-brand-logo">{{ $settings['site_name'] ?? 'LimeRoad' }}</a>
+
+                <nav class="lr-primary-nav" id="primaryMegaNav">
+                    <!-- WOMEN -->
+                    <div class="lr-nav-item has-mega">
+                        <a href="{{ route('home', ['segment' => 'women']) }}" class="lr-nav-link {{ $segment === 'women' ? 'active' : '' }}">WOMEN</a>
+                        <div class="mega-dropdown-box">
+                            <div class="mega-col">
+                                <a href="{{ route('home', ['segment' => 'women', 'category' => 'women-ethnic-sets']) }}" class="mega-pill-heading">Ethnic Wear</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Kurta Kurtis', 'Sarees', 'Ethnic Sets', 'Ethnic Co Ord Sets', 'Lehengas And Blouse', 'Ethnic Dresses', 'Skirts', 'Leggings, Salwar & Churidaar', 'Shawls & Dupattas', 'Tapered Pants', 'Woolen Kurta', 'Unstitched & Semi Stitched Suits'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'women', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                                <a href="{{ route('home', ['segment' => 'women', 'category' => 'women-winter']) }}" class="mega-pill-heading" style="margin-top:16px;">Winter Wear Accessories Combo</a>
+                            </div>
+                            <div class="mega-col">
+                                <a href="{{ route('home', ['segment' => 'women', 'category' => 'women-dresses']) }}" class="mega-pill-heading">Western Wear</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Dresses', 'Jeans', 'Jeggings', 'Tops', 'Tunics', 'T-Shirts', 'Trousers', 'Co Ord Set', 'Shirts', 'Jumpsuits', 'Shorts', 'Kaftans', 'Shrugs', 'Cargos', 'Joggers', 'Shackets', 'Sweaters & Sweatshirts', 'Jackets, Blazers & Coats', 'Mufflers,Gloves & Caps', 'Stoles'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'women', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <a href="{{ route('home', ['segment' => 'women', 'q' => 'Sports']) }}" class="mega-pill-heading">Sports & Activewear</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Swim Wear', 'Tights', 'Track Pants', 'Sports Bra'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'women', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                                <a href="{{ route('home', ['segment' => 'women', 'category' => 'women-lingerie']) }}" class="mega-pill-heading">Lingerie & Sleepwear</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Bra', 'Panties', 'Lingerie Sets', 'Sleepwear & Loungewear', 'Shape Wear', 'Camisoles & Thermals'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'women', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                                <a href="{{ route('home', ['segment' => 'women', 'q' => 'Plus Size']) }}" class="mega-pill-heading">Western Wear Pluss Size</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Dresses', 'Tops', 'Co Ords', 'T-Shirts'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'women', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <a href="{{ route('home', ['segment' => 'women', 'category' => 'women-accessories']) }}" class="mega-pill-heading">Jewellery</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Imitation Jewellery', 'Earrings', 'Necklace & Pendants', 'Rings, Bangles & Bracelets'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'women', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                                <a href="{{ route('home', ['segment' => 'women', 'category' => 'women-footwear']) }}" class="mega-pill-heading">Footwear</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Flats', 'Heels', 'Casual Shoes', 'Flip Flops', 'Sport Shoes & Sneakers', 'Boots'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'women', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                                <a href="{{ route('home', ['segment' => 'women', 'q' => 'Watch']) }}" class="mega-pill-heading">Electronics</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Smart Watches', 'Bluetooth Speaker', 'Earbuds', 'Bluethooth Neckband'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'women', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <span class="mega-pill-heading">Brands</span>
+                                <ul class="mega-links-list">
+                                    @foreach(['3Buddy Fashion', 'Anubhutte', 'Aurelia', 'Azira', 'Baggit', 'Clovia', 'Cottinfab', 'Drape And Dazzle', 'Globus', 'Hive91', 'Miss Chase', 'Miss Chase A', 'MELON - By PlusS', 'Mojilaa', 'Moomaya', 'Oxolloxo', 'Readiprint', 'SOCH', 'Styli', 'Trendif', 'Vaamsi'] as $brandItem)
+                                        <li><a href="{{ route('home', ['segment' => 'women', 'brand' => $brandItem]) }}">{{ $brandItem }}</a></li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MEN -->
+                    <div class="lr-nav-item has-mega">
+                        <a href="{{ route('home', ['segment' => 'men']) }}" class="lr-nav-link {{ $segment === 'men' ? 'active' : '' }}">MEN</a>
+                        <div class="mega-dropdown-box">
+                            <div class="mega-col">
+                                <a href="{{ route('home', ['segment' => 'men', 'category' => 'men-shirts']) }}" class="mega-pill-heading">Top Wear</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Casual Shirts', 'Co Ord Set', 'Formal Shirts', 'Polo T Shirts', 'Suits & Blazers', 'T-Shirts', 'Oversized T Shirts'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'men', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                                <a href="{{ route('home', ['segment' => 'men', 'category' => 'men-jeans']) }}" class="mega-pill-heading">Bottom Wear</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Cargos', 'Casual Trousers', 'Formal Trousers', 'Jeans', 'Joggers', 'Shorts & Three Fourth'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'men', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <a href="{{ route('home', ['segment' => 'men', 'category' => 'men-kurtas']) }}" class="mega-pill-heading">Ethnic Wear</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Ethnic Wear Sets', 'Ethnic Bottom Wear', 'Kurtas', 'Nehru Jackets', 'Waist Coat'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'men', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                                <a href="{{ route('home', ['segment' => 'men', 'q' => 'Sports']) }}" class="mega-pill-heading">Sports Wear</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Shorts', 'T-Shirts', 'Track Pants', 'Track Suits'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'men', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                                <a href="{{ route('home', ['segment' => 'men', 'q' => 'Plus Size']) }}" class="mega-pill-heading">Plus Size</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Bottom Wear', 'Inner Wear', 'Top Wear'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'men', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <a href="{{ route('home', ['segment' => 'men', 'category' => 'men-footwear']) }}" class="mega-pill-heading">Footwear</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Casual Shoes', 'Formal Shoes', 'Jutis And Mojaris', 'Sports Shoes', 'Slippers & Sandals'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'men', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                                <a href="{{ route('home', ['segment' => 'men', 'category' => 'men-winter']) }}" class="mega-pill-heading">Winter Wear</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Sweatshirts', 'Jackets', 'Sweaters', 'Shackets', 'Shawls & Mufflers', 'Thermals', 'Gloves', 'Accessories Combos', 'Coats'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'men', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <a href="{{ route('home', ['segment' => 'men', 'category' => 'men-watches']) }}" class="mega-pill-heading">Accessories</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Caps And Hats', 'Cufflinks & Bracelets', 'Lapel Pins & Brooch', 'Handkerchiefs', 'Headphones & Speakers', 'Socks', 'Ties & Pocket Squares'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'men', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                                <span class="mega-pill-heading">Innerwear</span>
+                                <ul class="mega-links-list">
+                                    @foreach(['Boxers', 'Briefs', 'Vests'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'men', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                                <span class="mega-pill-heading">Electronics</span>
+                                <ul class="mega-links-list">
+                                    @foreach(['Smart Watches', 'Bluetooth Speaker', 'Earbuds', 'Bluethooth Neckband'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'men', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <span class="mega-pill-heading">Brands</span>
+                                <ul class="mega-links-list">
+                                    @foreach(['Linaria', 'Xee', 'Ketch', 'RIGO', 'SHOWOFF', 'Duke', 'FTX', 'Dollar', 'Veera Paridhaan', 'MERRIMENT', 'Classic Polo', 'CAMEY', 'Jompers', 'GETGOLF', 'UNIBERRY', 'BLISS BOYS', 'CHKOKKO', 'CINOCCI', 'KEPA', 'OGEN', 'UG Fashion'] as $brandItem)
+                                        <li><a href="{{ route('home', ['segment' => 'men', 'brand' => $brandItem]) }}">{{ $brandItem }}</a></li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KIDS (Full 5-Column Mega Menu) -->
+                    <div class="lr-nav-item has-mega">
+                        <a href="{{ route('home', ['segment' => 'kids']) }}" class="lr-nav-link {{ $segment === 'kids' ? 'active' : '' }}">KIDS</a>
+                        <div class="mega-dropdown-box">
+                            <div class="mega-col">
+                                <a href="{{ route('home', ['segment' => 'kids', 'category' => 'kids-boys-sets']) }}" class="mega-pill-heading">Boys Topwear</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['T-Shirts', 'Polo T-Shirts', 'Casual Shirts', 'Sweatshirts & Hoodies', 'Jackets & Sweaters', 'Co-Ord Sets', 'Clothing Sets', 'Party Suits & Waistcoats', 'Innerwear & Vests'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'kids', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                                <a href="{{ route('home', ['segment' => 'kids', 'category' => 'kids-boys-sets']) }}" class="mega-pill-heading">Boys Bottomwear</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Jeans', 'Trousers & Pants', 'Track Pants & Joggers', 'Shorts & Dungarees', 'Cargos', 'Briefs & Trunks'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'kids', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <a href="{{ route('home', ['segment' => 'kids', 'category' => 'kids-girls-dresses']) }}" class="mega-pill-heading">Girls Topwear</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Dresses & Frocks', 'Party Gown Dresses', 'Tops & Tees', 'Tunics & Kurtis', 'Jumpsuits & Rompers', 'Co-Ord Sets', 'Clothing Sets', 'Jackets, Shrugs & Sweaters', 'Sweatshirts & Hoodies'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'kids', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                                <a href="{{ route('home', ['segment' => 'kids', 'category' => 'kids-girls-dresses']) }}" class="mega-pill-heading">Girls Bottomwear</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Jeans & Jeggings', 'Skirts & Shorts', 'Leggings & Tights', 'Trousers & Palazzos', 'Track Pants & Joggers'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'kids', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <a href="{{ route('home', ['segment' => 'kids', 'category' => 'kids-ethnic']) }}" class="mega-pill-heading">Kids Ethnic Wear</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Boys Kurta Pyjama', 'Boys Nehru Jackets', 'Boys Sherwani & Dhoti Sets', 'Girls Lehenga Choli', 'Girls Kurta & Suit Sets', 'Girls Ethnic Gown', 'Festive Sibling Combos'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'kids', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                                <a href="{{ route('home', ['segment' => 'kids', 'q' => 'Infant']) }}" class="mega-pill-heading">Infant & Baby (0-2 Yrs)</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Baby Rompers & Onesies', 'Infant Bodysuits', 'Baby Gift Sets', 'Winter Sleepsuits', 'Baby Booties & Caps'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'kids', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <a href="{{ route('home', ['segment' => 'kids', 'category' => 'kids-footwear']) }}" class="mega-pill-heading">Kids Footwear</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Boys Casual Shoes', 'Boys Sports Sneakers', 'Boys Sandals & Clogs', 'Girls Ballerinas & Bellies', 'Girls Party Heels & Sandals', 'School Shoes', 'Flip Flops & Crocs'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'kids', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                                <a href="{{ route('home', ['segment' => 'kids', 'q' => 'Toys']) }}" class="mega-pill-heading">Toys & Accessories</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Soft Plush Toys', 'Educational & Board Games', 'Action Figures & Cars', 'Dolls & Dollhouses', 'School Bags & Backpacks', 'Kids Watches & Sunglasses', 'Hair Accessories & Caps'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'kids', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <span class="mega-pill-heading">Brands</span>
+                                <ul class="mega-links-list">
+                                    @foreach(['Hopscotch', 'BLISS BOYS', 'Allen Solly Junior', 'Biba Kids', 'Mini Klub', 'Gini & Jony', 'Kuchipoo', 'Cucumber', 'Babyhug', 'Naughty Ninos', 'Peppermint', '612 League', 'LilPicks', 'Hellcat', 'Cutiekins', 'Y&F Kids', 'ToonyPort', 'Max Kids', 'Pantaloons Junior', 'V-Mart Kids'] as $brandItem)
+                                        <li><a href="{{ route('home', ['segment' => 'kids', 'brand' => $brandItem]) }}">{{ $brandItem }}</a></li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- HOME (Full 5-Column Mega Menu) -->
+                    <div class="lr-nav-item has-mega">
+                        <a href="{{ route('home', ['segment' => 'home']) }}" class="lr-nav-link {{ $segment === 'home' ? 'active' : '' }}">HOME</a>
+                        <div class="mega-dropdown-box">
+                            <div class="mega-col">
+                                <a href="{{ route('home', ['segment' => 'home', 'category' => 'home-bedsheets']) }}" class="mega-pill-heading">Bed Linen & Bedroom</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['King Size Bedsheets', 'Queen Size Bedsheets', 'Single Bedsheets', 'Fitted Elastic Bedsheets', '3D Printed Bedsheets', 'Jaipuri Cotton Bedsheets', 'AC Dohars & Comforters', 'Quilts & Heavy Blankets', 'Pillow Covers & Bolsters', 'Bed Runners & Protectors'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'home', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                                <a href="{{ route('home', ['segment' => 'home', 'q' => 'Blanket']) }}" class="mega-pill-heading">Winter Bedding</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Fleece Blankets', 'Mink Blankets', 'Velvet Comforter Sets', 'Thermal Mattress Toppers'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'home', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <a href="{{ route('home', ['segment' => 'home', 'category' => 'home-cushions']) }}" class="mega-pill-heading">Curtains & Furnishings</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Door Curtains (7ft & 9ft)', 'Window Curtains (5ft)', 'Blackout Thermal Curtains', 'Sheer Organza Curtains', 'Cushion Covers (Set of 5)', 'Velvet & Embroidered Cushions', 'Sofa Covers & Throws', 'Diwan Sets (6 & 8 Pcs)', 'Chair Pads & Table Runners'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'home', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                                <a href="{{ route('home', ['segment' => 'home', 'q' => 'Carpet']) }}" class="mega-pill-heading">Flooring & Carpets</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Living Room Carpets', 'Bedside Runners', 'Anti-Skid Doormats', 'Cotton Dhurries & Rugs'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'home', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <a href="{{ route('home', ['segment' => 'home', 'category' => 'home-decor']) }}" class="mega-pill-heading">Wall & Home Decor</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Metal Wall Art & Sculptures', 'Canvas Paintings & Frames', 'Designer Wall Clocks', 'Wooden Key Holders & Shelves', 'Decorative Mirrors', 'Photo Frames Collage', 'Vases & Dry Flowers', 'Artificial Potted Plants', 'Showpieces & Figurines', 'Spiritual Idols & Pooja Essentials', 'Aroma Candles & Diffusers'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'home', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <a href="{{ route('home', ['segment' => 'home', 'category' => 'home-kitchen']) }}" class="mega-pill-heading">Kitchen & Dining</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['Dinnerware & Crockery Sets', 'Coffee Mugs & Tea Cups', 'Insulated Water Bottles & Flasks', 'Kitchen Storage Containers', 'Spice Racks & Organizers', 'Non-Stick Cookware & Pans', 'Lunch Boxes & Tiffins', 'Tablecloths & Placemats', 'Aprons, Gloves & Kitchen Towels'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'home', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                                <a href="{{ route('home', ['segment' => 'home', 'q' => 'Bath']) }}" class="mega-pill-heading">Bath & Organizers</a>
+                                <ul class="mega-links-list">
+                                    @foreach(['100% Cotton Bath Towels', 'Hand & Face Towels Set', 'Bathroom Accessories Sets', 'Laundry Bags & Baskets', 'Wardrobe & Saree Organizers', 'Shoe Racks'] as $item)
+                                        <li><a href="{{ route('home', ['segment' => 'home', 'q' => $item]) }}">{{ $item }}</a></li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <span class="mega-pill-heading">Brands</span>
+                                <ul class="mega-links-list">
+                                    @foreach(['Cortina', 'Spaces Home', 'Home Centre', 'Story@Home', 'Bombay Dyeing', 'Raymond Home', 'D\'Decor', 'Swayam', 'Jaipur Fabric', 'Trident', 'Bianca', 'Bella Casa', 'Portico New York', 'Dreamscape', 'Haus & Kinder', 'Klotthe', 'Status Carpet', 'Aapno Rajasthan', 'CraftVatika', 'Tied Ribbons', 'Milton Home'] as $brandItem)
+                                        <li><a href="{{ route('home', ['segment' => 'home', 'brand' => $brandItem]) }}">{{ $brandItem }}</a></li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OFFERS -->
+                    <div class="lr-nav-item no-mega">
+                        <a href="{{ route('home', ['segment' => 'offers']) }}" class="lr-nav-link offers-color {{ $segment === 'offers' ? 'active' : '' }}">OFFERS</a>
+                    </div>
+
+                    <!-- VMART -->
+                    <div class="lr-nav-item no-mega">
+                        <a href="{{ route('home', ['segment' => 'all']) }}" class="lr-nav-link vmart-color {{ $segment === 'all' ? 'active' : '' }}">VMART</a>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Right 4 Utility Icons: SCRAPBOOK | SEARCH | CART | PROFILE -->
+            <div class="lr-header-right">
+                <button type="button" class="lr-util-item" onclick="openScrapbookModal()">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="#212121"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/></svg>
+                    <span class="u-label">SCRAPBOOK</span>
+                </button>
+
+                <button type="button" class="lr-util-item" onclick="toggleSearchBar()">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="2.2"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.35" y2="16.35"/></svg>
+                    <span class="u-label">SEARCH</span>
+                </button>
+
+                <button type="button" class="lr-util-item" onclick="openCartSheet()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#212121"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                    <span class="util-badge" id="cartBadge">0</span>
+                    <span class="u-label">CART</span>
+                </button>
+
+                <!-- PROFILE Popover -->
+                <div class="profile-popover-wrap" id="profileWrap">
+                    <button type="button" class="lr-util-item" onclick="document.getElementById('profileWrap').classList.toggle('open')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#212121"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                        <span class="u-label">PROFILE</span>
+                    </button>
+
+                    <div class="profile-popover">
+                        <div class="pp-welcome" id="userWelcomeTitle">WELCOME!</div>
+                        <div class="pp-sub" id="userWelcomeSub">To view account details</div>
+                        <button type="button" class="pp-login-btn" id="userLoginBtn" onclick="openLoginModal()">LOGIN</button>
+
+                        <div class="pp-divider"></div>
+                        <ul class="pp-links">
+                            <li><button type="button" onclick="openProfileOrdersSheet()">ORDERS</button></li>
+                            <li><button type="button" onclick="openProfileOrdersSheet()">RETURN REPLACEMENT</button></li>
+                            <li><button type="button" onclick="openProfileOrdersSheet()">LR CREDITS</button></li>
+                        </ul>
+
+                        <div class="pp-divider"></div>
+                        <ul class="pp-links">
+                            <li><button type="button" onclick="showToast('📞 Customer Care: {{ $settings['support_phone'] ?? '+91 124-6633000' }}')">CUSTOMER SUPPORT</button></li>
+                            <li><button type="button" onclick="openWishlistSheet()">FAQ & HELP / WISHLIST (<span id="wishlistBadge">0</span>)</button></li>
+                            <li><a href="{{ route('admin.dashboard') }}" style="color:var(--lr-pink);font-weight:700;">⚙️ ADMIN DASHBOARD</a></li>
+                        </ul>
+
+                        <div class="pp-divider"></div>
+                        <button type="button" class="pp-hindi-pill" onclick="showToast('Language preference updated')">हिन्दी</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Background Dimmer for Mega Menu (Hovering blank display immediately closes Mega Menu) -->
+    <div class="mega-page-dimmer" id="megaPageDimmer"></div>
+
+    <!-- Search Overlay -->
+    <div class="search-modal-bar" id="searchModalBar">
+        <form action="{{ route('home') }}" method="GET" style="width:100%;max-width:720px;display:flex;gap:10px;">
+            <input type="hidden" name="segment" value="{{ $segment }}">
+            <input type="text" name="q" id="topSearchInput" value="{{ $search }}" placeholder="Search for Kurtas, Sarees, Tops, Dresses, Jeans, Brands or Stories..." class="form-input" style="margin:0;height:42px;font-size:14px;">
+            <button type="submit" class="btn-fill-pink" style="flex:0 0 120px;height:42px;padding:0;">SEARCH</button>
+            <button type="button" onclick="toggleSearchBar()" style="border:none;background:#F3F4F6;width:42px;height:42px;border-radius:5px;cursor:pointer;font-size:16px;">✕</button>
+        </form>
+    </div>
+
+    <!-- =====================================================
+         2. SUB-TABS (WOMEN | MEN | GIRLS | BOYS) + MY FEED
+            & 14 CIRCULAR BUBBLES + SCROLLBAR
+         ===================================================== -->
+    <section class="lr-subnav-section">
+        <div class="sub-gender-tabs">
+            <a href="{{ route('home', ['segment' => 'women']) }}" class="sub-gender-tab {{ $segment === 'women' ? 'active' : '' }}">WOMEN</a>
+            <a href="{{ route('home', ['segment' => 'men']) }}" class="sub-gender-tab {{ $segment === 'men' ? 'active' : '' }}">MEN</a>
+            <a href="{{ route('home', ['segment' => 'kids', 'category' => 'kids-girls-dresses']) }}" class="sub-gender-tab {{ ($activeCategory && $activeCategory->slug === 'kids-girls-dresses') ? 'active' : '' }}">GIRLS</a>
+            <a href="{{ route('home', ['segment' => 'kids', 'category' => 'kids-boys-sets']) }}" class="sub-gender-tab {{ ($activeCategory && $activeCategory->slug === 'kids-boys-sets') ? 'active' : '' }}">BOYS</a>
+        </div>
+
+        <div class="bubbles-row-wrap">
+            <div class="my-feed-bubble-group">
+                <a href="{{ route('home', ['segment' => $segment]) }}" class="my-feed-item">
+                    <div class="my-circle">
+                        <div class="my-circle-inner">MY</div>
+                    </div>
+                    <span class="bubble-label" style="margin-top:6px;">MY FEED</span>
+                </a>
+                <div class="my-vertical-divider"></div>
+            </div>
+
+            @foreach($categories as $cat)
+                <a href="{{ route('home', ['segment' => $cat->segment, 'category' => $cat->slug]) }}"
+                   class="cat-bubble-item {{ ($activeCategory && $activeCategory->id === $cat->id) ? 'active' : '' }}">
+                    <div class="cat-circle">
+                        <img src="{{ $cat->image }}" alt="{{ $cat->name }}" loading="lazy">
+                    </div>
+                    <span class="bubble-label">{{ $cat->name }}</span>
+                </a>
+            @endforeach
+        </div>
+
+        <div class="bubbles-scrollbar-track"></div>
+    </section>
+
+    <!-- =====================================================
+         3. 2-UP PROMOTIONAL BANNERS STRIP
+         ===================================================== -->
+    @if(!$activeCategory && !$search && $banners->count() > 0)
+    <section class="banners-strip-wrap">
+        <div class="banners-two-up">
+            @php $bFirst = $banners->first(); @endphp
+            <div class="promo-banner-card" onclick="window.location.href='{{ route('home', ['segment' => 'women', 'category' => $bFirst->link_category ?? 'women-bottoms']) }}'">
+                <img src="{{ $bFirst->image }}" alt="{{ $bFirst->title }}" class="banner-bg-img">
+                <div class="banner-left-overlay">
+                    <div class="b-pink-title">Bottomwear</div>
+                    <div class="b-white-title">For Every Mood</div>
+                    <div class="b-sub">{{ $bFirst->subtitle ?: 'Jeans | Trousers | Skirts | Shorts & more' }}</div>
+                    <div class="banner-pink-box">
+                        <b>15% OFF</b>
+                        <span>on prepaid orders</span>
+                    </div>
+                </div>
+                <div class="banner-dots">
+                    <span class="banner-dot"></span>
+                    <span class="banner-dot"></span>
+                    <span class="banner-dot"></span>
+                    <span class="banner-dot"></span>
+                    <span class="banner-dot active"></span>
+                    <span class="banner-dot"></span>
+                </div>
+            </div>
+
+            @php $bSecond = $banners->skip(1)->first() ?? $bFirst; @endphp
+            <div class="promo-banner-card" style="background:#ECEFF1;" onclick="window.location.href='{{ route('home', ['segment' => 'women', 'category' => $bSecond->link_category ?? 'women-tops']) }}'">
+                <img src="{{ $bSecond->image }}" alt="{{ $bSecond->title }}" class="banner-bg-img" style="width:68%;">
+                <div style="position:absolute;top:0;right:0;bottom:0;width:36%;background:rgba(245,245,245,0.96);padding:14px 12px;display:flex;flex-direction:column;justify-content:center;text-align:right;">
+                    <div style="font-size:24px;font-weight:900;color:#BC7A6B;line-height:0.95;">MOVE</div>
+                    <div style="font-size:24px;font-weight:900;color:#4E241E;line-height:1;">MORE</div>
+                    <div style="font-size:11.5px;font-weight:700;color:#212121;margin-top:2px;">Sweat Better</div>
+                    <div style="width:34px;height:3px;background:#212121;margin:7px 0 7px auto;"></div>
+                    <div style="font-size:9px;color:#555;line-height:1.3;">Sportswear for Your<br>Everyday Hustle</div>
+                    <div style="font-size:8.5px;color:#777;margin-top:7px;">Starting From</div>
+                    <div style="font-size:20px;font-weight:900;color:#000;line-height:1;">₹249</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    @endif
+
+    <!-- =====================================================
+         4. MAIN 4-COLUMN FEED CONTAINER
+            ALL CARDS IN EXACT 4-PHOTO COLLAGE STYLE FROM SCREENSHOT!
+            (Strictly Contained Inside 1180px Main Container)
+         ===================================================== -->
+    <main class="lr-feed-container">
+
+        @if($activeCategory || $search || $brandFilter || $priceFilter)
+            <div style="background:#FFFFFF;padding:11px 16px;border-radius:6px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;border:1px solid #E4E4E4;font-size:12.5px;">
+                <div>
+                    Showing:
+                    <b style="color:var(--lr-pink);">{{ $activeCategory ? $activeCategory->name : ($brandFilter ?: ($search ? "\"$search\"" : 'Filtered Collection')) }}</b>
+                    ({{ $products->count() }} Styles)
+                </div>
+                <a href="{{ route('home', ['segment' => $segment]) }}" style="color:var(--lr-pink);font-weight:700;text-decoration:none;">← Show All Stories</a>
+            </div>
+        @endif
+
+        <div class="stories-four-grid">
+            <!-- A. Render Curated Story Cards in Exact 4-Photo Collage Format -->
+            @if(!$activeCategory && !$search && !$brandFilter)
+                @foreach($looks as $look)
+                    @php
+                        $lookProds = $look->products;
+                        $sideProds = $lookProds->slice(1, 3)->values();
+                        while ($sideProds->count() < 3 && $lookProds->count() > 0) {
+                            $sideProds->push($lookProds->first());
+                        }
+                        $plusCount = str_starts_with((string)$look->style_tag, '+') ? $look->style_tag : '+27';
+                    @endphp
+                    <article class="lr-story-card">
+                        <div class="story-author-row">
+                            <img src="{{ $look->curator_avatar }}" alt="{{ $look->curator_name }}" class="story-author-avatar">
+                            <span class="story-author-text">By <b>{{ $look->curator_name }}</b></span>
+                        </div>
+
+                        <div class="story-collage-box" onclick="openStoryCollectionModal({{ $look->id }}, '{{ addslashes($look->title) }}', {{ json_encode($lookProds->pluck('id')) }})">
+                            <div class="story-main-photo">
+                                <img src="{{ $look->cover_image }}" alt="{{ $look->title }}" loading="lazy">
+                            </div>
+                            <div class="story-right-thumbs">
+                                @foreach($sideProds as $idx => $sp)
+                                    <div class="story-thumb-item" onclick="event.stopPropagation(); openProductDetail({{ $sp->id }})">
+                                        <img src="{{ $sp->image }}" alt="{{ $sp->title }}" loading="lazy">
+                                        @if($idx === 2)
+                                            <div class="story-plus-overlay" onclick="event.stopPropagation(); openStoryCollectionModal({{ $look->id }}, '{{ addslashes($look->title) }}', {{ json_encode($lookProds->pluck('id')) }})">
+                                                {{ $plusCount }}
+                                            </div>
+                                        @endif
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+
+                        <div class="story-card-footer">
+                            <span class="story-footer-title">{{ $look->title }}</span>
+                            <div class="story-footer-icons">
+                                <button type="button" class="story-icon-btn" id="lookLikeBtn-{{ $look->id }}" onclick="toggleLikeItem('look', {{ $look->id }})" title="Like Story">
+                                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#D3145A" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                                </button>
+                                <button type="button" class="story-icon-btn" onclick="shareOnWhatsApp('Check out this LimeRoad Exclusive Story by {{ addslashes($look->curator_name) }}!')" title="Share Story">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="1.9"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                @endforeach
+            @endif
+
+            <!-- B. Render Catalog Products in the EXACT SAME 4-Photo Collage Card Style from User's Screenshot! -->
+            @foreach($products as $product)
+                @php
+                    $galleryImgs = is_array($product->gallery) && count($product->gallery) >= 4
+                        ? $product->gallery
+                        : [
+                            $product->image,
+                            'https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=400&q=80',
+                            'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=400&q=80',
+                            'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=400&q=80',
+                        ];
+                    $plusBadge = str_starts_with((string)$product->badge, '+') ? $product->badge : '+24';
+                @endphp
+                <article class="lr-story-card">
+                    <div class="story-author-row">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Ankita Manot" class="story-author-avatar">
+                        <span class="story-author-text">By <b>Ankita Manot</b></span>
+                    </div>
+
+                    <div class="story-collage-box" onclick="openProductDetail({{ $product->id }})">
+                        <div class="story-main-photo">
+                            <img src="{{ $galleryImgs[0] }}" alt="{{ $product->title }}" loading="lazy">
+                        </div>
+                        <div class="story-right-thumbs">
+                            <div class="story-thumb-item">
+                                <img src="{{ $galleryImgs[1] ?? $product->image }}" alt="{{ $product->title }}" loading="lazy">
+                            </div>
+                            <div class="story-thumb-item">
+                                <img src="{{ $galleryImgs[2] ?? $product->image }}" alt="{{ $product->title }}" loading="lazy">
+                            </div>
+                            <div class="story-thumb-item">
+                                <img src="{{ $galleryImgs[3] ?? $product->image }}" alt="{{ $product->title }}" loading="lazy">
+                                <div class="story-plus-overlay">{{ $plusBadge }}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="story-card-footer">
+                        <span class="story-footer-title">LIMEROAD EXCLUSIVE STOR</span>
+                        <div class="story-footer-icons">
+                            <button type="button" class="story-icon-btn" id="wishBtn-{{ $product->id }}" onclick="toggleWishlist({{ $product->id }})" title="Like">
+                                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#D3145A" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                            </button>
+                            <button type="button" class="story-icon-btn" onclick="shareOnWhatsApp('Shop {{ addslashes($product->brand . ' ' . $product->title) }} at ₹{{ $product->price }} on LimeRoad!')" title="Share">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="1.9"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            @endforeach
+        </div>
+    </main>
+
+    <!-- Floating Bottom-Right Scroll-To-Top Button -->
+    <button type="button" class="scroll-top-fab" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Scroll to top">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <!-- =====================================================================
+         EXACT LIMEROAD MOBILE APP INTERFACE (MATCHING VIDEO 00:00 - 02:30 1:1)
+         Visible automatically on mobile screens & Android/iOS WebView!
+         ===================================================================== -->
+        <div class="mobile-app-root" id="mobileAppRoot">
+
+        <!-- Center Circular Lime-Green Loading Spinner (Video 00:48, 00:52, 00:54, 01:24) -->
+        <div class="m-center-spinner-overlay" id="mCenterSpinner">
+            <div class="m-lime-spinner"></div>
+        </div>
+
+        <!-- 1. DARK CHARCOAL LEFT HAMBURGER DRAWER (Video 00:56 - 01:01) -->
+        <div class="m-dark-drawer-backdrop" id="mDarkDrawer" onclick="toggleMobileDarkDrawer(false)">
+            <div class="m-dark-drawer" onclick="event.stopPropagation()">
+                <div class="m-dd-header">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <div class="m-dd-avatar">LR</div>
+                        <div>
+                            <div style="font-size:13px;font-weight:800;letter-spacing:0.4px;" id="mDrawerWelcome">WELCOME</div>
+                            <button type="button" onclick="toggleMobileDarkDrawer(false);switchMobileTab('signin')" style="background:none;border:none;color:#84CC16;font-size:13px;font-weight:700;padding:0;cursor:pointer;display:flex;align-items:center;gap:3px;" id="mDrawerSignBtn">
+                                Sign in / Sign up <span style="font-size:12px;">❯</span>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="button" onclick="toggleMobileDarkDrawer(false)" style="background:none;border:none;color:#9CA3AF;font-size:22px;cursor:pointer;line-height:1;padding:4px;">✕</button>
+                </div>
+
+                <div style="padding-bottom:24px;">
+                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);openProfileOrdersSheet()">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon" style="color:#65A30D;font-family:Georgia,serif;">LR</span><span>LR Orders/Help</span></span><span>❯</span>
+                    </button>
+                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);openProfileOrdersSheet()">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon" style="color:#65A30D;font-family:Georgia,serif;">LR</span><span>LR Credits</span></span><span>❯</span>
+                    </button>
+                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);switchMobileTab('offers')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🎁</span><span>My Rewards & Coupons</span></span><span>❯</span>
+                    </button>
+                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);switchMobileTab('store')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🏬</span><span>V-Mart Store</span></span><span>❯</span>
+                    </button>
+                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);switchMobileTab('store')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🛍️</span><span>V-Mart Exclusive</span></span><span>❯</span>
+                    </button>
+                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);switchMobileGender('men')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">👔</span><span>Shop Men's Wear</span></span><span>❯</span>
+                    </button>
+                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);switchMobileGender('women')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">👗</span><span>Shop Women's Wear</span></span><span>❯</span>
+                    </button>
+                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);filterSubcategory('men-winter')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🧥</span><span>Shop Winter</span></span><span>❯</span>
+                    </button>
+                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);switchMobileGender('boys')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🧒</span><span>Shop Kids' Wear</span></span><span>❯</span>
+                    </button>
+                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);showToast('🏠 Home Decor Section')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🏠</span><span>Shop Home</span></span><span>❯</span>
+                    </button>
+                    <button type="button" class="m-dd-item" onclick="shareOnWhatsApp('Download the LimeRoad Fashion App!')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">⊶</span><span>Share App</span></span><span>❯</span>
+                    </button>
+                    <button type="button" class="m-dd-item" onclick="showToast('⭐ Thank you for rating LimeRoad 5 Stars!')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">★</span><span>Rate App</span></span><span>❯</span>
+                    </button>
+                    <button type="button" class="m-dd-item" onclick="showToast('📞 Support: +91 124-6633000')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">?</span><span>Customer Support</span></span><span>❯</span>
+                    </button>
+                    <button type="button" class="m-dd-item" onclick="showToast('✉️ Email: customercare@limeroad.com')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">?</span><span>Contact Us</span></span><span>❯</span>
+                    </button>
+                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);openProfileOrdersSheet()">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">?</span><span>FAQ</span></span><span>❯</span>
+                    </button>
+                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);showToast('LimeRoad Terms of Use')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">?</span><span>Terms of Use</span></span><span>❯</span>
+                    </button>
+                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);showToast('LimeRoad Privacy Policy')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">?</span><span>Privacy Policy</span></span><span>❯</span>
+                    </button>
+                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);showToast('Easy 7-Day Return Policy')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">?</span><span>Return Policy</span></span><span>❯</span>
+                    </button>
+                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);showToast('LimeRoad Disclaimer')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">?</span><span>Disclaimer</span></span><span>❯</span>
+                    </button>
+                    <a href="{{ route('admin.dashboard') }}" class="m-dd-item" style="color:#84CC16;">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">⚙️</span><span>Admin Control Panel</span></span><span>❯</span>
+                    </a>
+                    <div style="padding:16px;font-size:12.5px;color:#9CA3AF;">© LimeRoad</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =====================================================
+             SCREEN A: MOBILE HOME SCREEN (Video 00:00 - 01:32, 01:50 - 02:08)
+             ===================================================== -->
+        <div id="mScreen-home" class="m-screen-view active">
+            <!-- Top App Bar (00:00 - 00:05) -->
+            <div class="m-topbar">
+                <div class="m-topbar-left">
+                    <button type="button" class="m-MenuBtn" onclick="toggleMobileDarkDrawer(true)" aria-label="Menu">
+                        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    </button>
+                    <a href="javascript:void(0)" onclick="switchMobileTab('home');switchMobileGender('men')" class="m-logo-stack">
+                        <span class="m-logo-title"><span style="color:#84CC16;">Lime</span>Road</span>
+                        <span class="m-logo-sub">A V-Mart Retail Enterprise</span>
+                    </a>
+                </div>
+                <div class="m-topbar-right">
+                    <button type="button" class="m-icon-btn" onclick="openWishlistSheet()" title="Wishlist">
+                        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        <span class="m-wish-badge" id="mWishBadge">0</span>
+                    </button>
+                    <button type="button" class="m-icon-btn" onclick="showToast('🔔 Autumn-Winter ’25 Collection Live!')" title="Notifications">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        <span class="m-notif-dot"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Rounded Pill Search Bar with Mic, Camera & QR Scanner (Video 00:00 - 00:04) -->
+            <div class="m-search-wrap" style="display:flex;align-items:center;gap:8px;">
+                <div class="m-search-pill" style="flex:1;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.35" y2="16.35"/></svg>
+                    <input type="text" id="mSearchInput" placeholder="Search for products, bra..." oninput="handleMobileSearch(this.value)">
+                    <button type="button" class="m-icon-btn" onclick="showToast('🎤 Voice Search Listening...')" title="Voice Search">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                    </button>
+                    <div class="m-s-divider"></div>
+                    <button type="button" class="m-icon-btn" onclick="showToast('📷 Visual Camera Search')" title="Camera Search">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#374151" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    </button>
+                </div>
+                <button type="button" onclick="showToast('🔍 QR & Barcode Scanner Ready')" style="background:none;border:none;padding:4px;cursor:pointer;color:#374151;" title="Barcode / QR Scanner">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="8" x2="7" y2="16"/><line x1="10.5" y1="8" x2="10.5" y2="16"/><line x1="14" y1="8" x2="14" y2="16"/><line x1="17" y1="8" x2="17" y2="16"/></svg>
+                </button>
+            </div>
+
+            <!-- Gender Tabs Bar: Women | Men | Girls | Boys (Video 00:00, 00:48, 00:52, 00:54) -->
+            <div class="m-gender-bar">
+                <button type="button" class="m-gender-pill" id="mGTab-women" onclick="switchMobileGender('women')">Women</button>
+                <button type="button" class="m-gender-pill active" id="mGTab-men" onclick="switchMobileGender('men')">Men</button>
+                <button type="button" class="m-gender-pill" id="mGTab-girls" onclick="switchMobileGender('girls')">Girls</button>
+                <button type="button" class="m-gender-pill" id="mGTab-boys" onclick="switchMobileGender('boys')">Boys</button>
+            </div>
+
+            <!-- Sub-Category Avatar Row (All, Winter, Sweatshirts, Shackets, Jeans) -->
+            <div class="m-subcats-row" id="mSubcatsRow"></div>
+
+            <!-- Hero Editorial Banner + Lime Ticker (Video 00:01, 01:12, 01:27) -->
+            <div id="mHeroContainer"></div>
+            <div class="m-lime-ticker" id="mLimeTicker">FRESH LAYERS, JUST LANDED &nbsp;•&nbsp; NEW SEASON OFFERS &nbsp;•&nbsp; WARM LOOKS, COOLER PRICES</div>
+
+            <!-- Growing Into New Looks Age Grid (Shown dynamically for Boys / Kids) -->
+            <div id="mAgeGridContainer" style="display:none;padding:16px 12px;text-align:center;background:#FAFDF3;">
+                <h3 style="font-family:Georgia,serif;font-size:20px;color:#111;">Growing Into New Looks</h3>
+                <p style="font-size:12px;color:#6B7280;margin:4px 0 12px;">(Newborn • Infant • Toddler • Kids)</p>
+                <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;">
+                    <div style="background:#FEF3C7;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-winterwear')">0-3 Months</div>
+                    <div style="background:#DBEAFE;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-winterwear')">3-6 Months</div>
+                    <div style="background:#D1FAE5;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-shirts')">6-9 Months</div>
+                    <div style="background:#FCE7F3;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-t-shirts')">9-12 Months</div>
+                    <div style="background:#FFEDD5;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-twin-sets')">12-18 Months</div>
+                    <div style="background:#EDE9FE;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-winterwear')">18-24 Months</div>
+                    <div style="background:#F3E8FF;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-winterwear')">2-4 Years</div>
+                    <div style="background:#FEE2E2;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-shirts')">4-6 Years</div>
+                    <div style="background:#ECFCCB;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-t-shirts')">6-8 Years</div>
+                    <div style="background:#E0F2FE;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-twin-sets')">8-10 Years</div>
+                    <div style="background:#CFFAFE;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-winterwear')">10-12 Years</div>
+                    <div style="background:#FEF9C3;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-winterwear')">12+ Years</div>
+                </div>
+            </div>
+
+            <!-- 3-Column Category Offer Grid (Video 00:06 & 01:28) -->
+            <div class="m-cat-grid-3" id="mCatGrid3"></div>
+
+            <!-- LimeRoad EXCLUSIVE Neon Banner + Editorial Banners (Video 00:06 - 00:08, 01:29) -->
+            <div class="m-exclusive-header">
+                <h3>LimeRoad</h3>
+                <div class="m-ex-sub">EXCLUSIVE</div>
+                <span class="m-ex-pill">SHOP THE COLLECTION</span>
+            </div>
+            <div id="mExclusiveSection"></div>
+
+            <!-- Sticky 5-Square Sub-Category Strip on Scroll (Video 00:08 - 00:44) -->
+            <div class="m-sticky-catstrip" id="mStickyCatStrip"></div>
+
+            <!-- Mobile 2-Column Product Grid with Shimmer Skeleton Loaders (Video 00:08 - 00:44) -->
+            <div class="m-prod-grid-2" id="mProdGrid2"></div>
+
+            <!-- Kriti Community Look Card (Video 01:58 - 02:01) -->
+            <div id="mKritiContainer">
+                <div class="m-kriti-look-card" onclick="openStoryCollectionModal(1, 'Cozy Mode | Sweatshirts', [1, 2, 3])">
+                    <div class="m-kriti-header">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Kriti">
+                        <div>
+                            <b style="font-size:13.5px;color:#111;display:block;">Kriti</b>
+                            <span style="font-size:11px;color:#6B7280;">16,414 followers</span>
+                        </div>
+                    </div>
+                    <div class="m-kriti-collage">
+                        <div style="height:100%;overflow:hidden;">
+                            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80" alt="" style="width:100%;height:100%;object-fit:cover;">
+                        </div>
+                        <div style="display:grid;grid-template-rows:1fr 1fr;gap:6px;height:100%;">
+                            <div style="overflow:hidden;">
+                                <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=400&q=80" alt="" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div style="position:relative;overflow:hidden;">
+                                <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=400&q=80" alt="" style="width:100%;height:100%;object-fit:cover;">
+                                <span style="position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,0.65);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;">🖼️ 37</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+                        <b style="font-size:14px;color:#111;">Cozy Mode | Sweatshirts</b>
+                        <div style="display:flex;gap:12px;">
+                            <button type="button" onclick="event.stopPropagation();showToast('❤️ Added to Liked Stories!')" style="background:none;border:none;font-size:18px;">♡</button>
+                            <button type="button" onclick="event.stopPropagation();shareOnWhatsApp('Check out Kriti Cozy Mode Look on LimeRoad!')" style="background:none;border:none;font-size:17px;">⊶</button>
+                        </div>
+                    </div>
+                    <p style="font-size:11.5px;color:#6B7280;margin-top:3px;">Make a style statement with eye-catching typography prints, relaxed fits and a modern appeal.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- =====================================================
+             SCREEN B: "STORE" TAB SCREEN (Video 01:33 - 01:39)
+             ===================================================== -->
+        <div id="mScreen-store" class="m-screen-view">
+            <div class="m-topbar">
+                <div class="m-topbar-left">
+                    <button type="button" class="m-MenuBtn" onclick="switchMobileTab('home')">‹</button>
+                    <b style="font-size:16px;">Stores</b>
+                </div>
+                <button type="button" class="m-icon-btn" onclick="switchMobileTab('signin')">👤</button>
+            </div>
+            <div style="padding:16px 14px;">
+                <div style="text-align:center;margin-bottom:16px;">
+                    <h2 style="font-size:20px;font-weight:800;color:#854D0E;">Explore our Stores</h2>
+                    <p style="font-size:12px;color:#6B7280;margin-top:2px;">Specially curated options for you</p>
+                </div>
+                <div onclick="switchMobileGender('men')" style="position:relative;height:168px;border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:0 4px 12px rgba(0,0,0,0.1);cursor:pointer;">
+                    <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800" alt="V-Mart" style="width:100%;height:100%;object-fit:cover;">
+                    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0.78) 0%,rgba(0,0,0,0.2) 70%);padding:18px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;">
+                        <span style="background:#DC2626;color:#fff;font-weight:900;font-size:13px;padding:4px 8px;border-radius:6px;align-self:flex-start;margin-bottom:6px;">V-MART</span>
+                        <div style="font-size:26px;font-weight:900;line-height:1.05;">V-Mart</div>
+                        <div style="font-size:12px;opacity:0.9;margin-top:3px;">Shop the Best</div>
+                        <span style="position:absolute;right:14px;bottom:14px;width:30px;height:30px;border-radius:50%;border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:13px;">❯</span>
+                    </div>
+                </div>
+                <div onclick="switchMobileGender('women')" style="position:relative;height:168px;border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:0 4px 12px rgba(0,0,0,0.1);cursor:pointer;">
+                    <img src="https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=800" alt="LimeRoad" style="width:100%;height:100%;object-fit:cover;">
+                    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0.78) 0%,rgba(0,0,0,0.2) 70%);padding:18px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;">
+                        <span style="background:#84CC16;color:#fff;font-weight:900;font-size:13px;padding:4px 8px;border-radius:6px;align-self:flex-start;margin-bottom:6px;">LR</span>
+                        <div style="font-size:26px;font-weight:900;line-height:1.05;">LimeRoad</div>
+                        <div style="font-size:12px;opacity:0.9;margin-top:3px;">Fresh Fashion Drops</div>
+                        <span style="position:absolute;right:14px;bottom:14px;width:30px;height:30px;border-radius:50%;border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:13px;">❯</span>
+                    </div>
+                </div>
+                <div onclick="switchMobileGender('women')" style="position:relative;height:168px;border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:0 4px 12px rgba(0,0,0,0.1);cursor:pointer;">
+                    <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=800" alt="House of Sarees" style="width:100%;height:100%;object-fit:cover;">
+                    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0.78) 0%,rgba(0,0,0,0.2) 70%);padding:18px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;">
+                        <div style="font-size:26px;font-weight:900;line-height:1.05;">House of Sarees</div>
+                        <div style="font-size:12px;opacity:0.9;margin-top:3px;">From timeless classic to modern drapes</div>
+                        <span style="position:absolute;right:14px;bottom:14px;width:30px;height:30px;border-radius:50%;border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:13px;">❯</span>
+                    </div>
+                </div>
+                <div onclick="switchMobileGender('women')" style="position:relative;height:168px;border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:0 4px 12px rgba(0,0,0,0.1);cursor:pointer;">
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800" alt="Selesta" style="width:100%;height:100%;object-fit:cover;">
+                    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0.78) 0%,rgba(0,0,0,0.2) 70%);padding:18px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;">
+                        <div style="font-size:26px;font-weight:900;line-height:1.05;">Selesta</div>
+                        <div style="font-size:12px;opacity:0.9;margin-top:3px;">The Dress Club • Feminine. Fierce. Free.</div>
+                        <span style="position:absolute;right:14px;bottom:14px;width:30px;height:30px;border-radius:50%;border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:13px;">❯</span>
+                    </div>
+                </div>
+                <div onclick="switchMobileGender('men')" style="position:relative;height:168px;border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:0 4px 12px rgba(0,0,0,0.1);cursor:pointer;">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800" alt="SnapUp" style="width:100%;height:100%;object-fit:cover;">
+                    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0.78) 0%,rgba(0,0,0,0.2) 70%);padding:18px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;">
+                        <span style="background:#F59E0B;color:#fff;font-weight:900;font-size:13px;padding:4px 8px;border-radius:6px;align-self:flex-start;margin-bottom:6px;">S</span>
+                        <div style="font-size:26px;font-weight:900;line-height:1.05;">SnapUp</div>
+                        <div style="font-size:12px;opacity:0.9;margin-top:3px;">Tune to SnapUp</div>
+                        <span style="position:absolute;right:14px;bottom:14px;width:30px;height:30px;border-radius:50%;border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:13px;">❯</span>
+                    </div>
+                </div>
+                <div onclick="switchMobileGender('women')" style="position:relative;height:168px;border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:0 4px 12px rgba(0,0,0,0.1);cursor:pointer;">
+                    <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800" alt="Rock Bottom Co." style="width:100%;height:100%;object-fit:cover;">
+                    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0.78) 0%,rgba(0,0,0,0.2) 70%);padding:18px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;">
+                        <div style="font-size:26px;font-weight:900;line-height:1.05;">Rock Bottom Co.</div>
+                        <div style="font-size:12px;opacity:0.9;margin-top:3px;">No rules. Just epic bottomwear</div>
+                        <span style="position:absolute;right:14px;bottom:14px;width:30px;height:30px;border-radius:50%;border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:13px;">❯</span>
+                    </div>
+                </div>
+                <div onclick="switchMobileGender('men')" style="position:relative;height:168px;border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:0 4px 12px rgba(0,0,0,0.1);cursor:pointer;">
+                    <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800" alt="Athleisure" style="width:100%;height:100%;object-fit:cover;">
+                    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0.78) 0%,rgba(0,0,0,0.2) 70%);padding:18px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;">
+                        <div style="font-size:26px;font-weight:900;line-height:1.05;">Athleisure</div>
+                        <div style="font-size:12px;opacity:0.9;margin-top:3px;">VIBE. GRIND. REPEAT</div>
+                        <span style="position:absolute;right:14px;bottom:14px;width:30px;height:30px;border-radius:50%;border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:13px;">❯</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =====================================================
+             SCREEN C: "CATEGORIES" TAB SCREEN (Video 01:40 - 01:43)
+             ===================================================== -->
+        <div id="mScreen-categories" class="m-screen-view">
+            <div class="m-search-wrap" style="padding-top:12px;">
+                <div class="m-search-pill">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.35" y2="16.35"/></svg>
+                    <input type="text" placeholder="Search in All store" onkeydown="if(event.key==='Enter')handleMobileSearch(this.value)">
+                    <span>📷</span>
+                    <div class="m-s-divider"></div>
+                    <span>🎤</span>
+                </div>
+            </div>
+            <div style="display:flex;border-bottom:1px solid #E5E7EB;padding:0 12px;">
+                <button type="button" onclick="switchMobileCatTab('all', this)" style="flex:1;text-align:center;padding:11px 4px;font-size:13.5px;font-weight:800;color:#111;background:none;border:none;border-bottom:2.5px solid #111;cursor:pointer;">All</button>
+                <button type="button" onclick="switchMobileCatTab('men', this)" style="flex:1;text-align:center;padding:11px 4px;font-size:13.5px;font-weight:500;color:#4B5563;background:none;border:none;border-bottom:2.5px solid transparent;cursor:pointer;">Men</button>
+                <button type="button" onclick="switchMobileCatTab('women', this)" style="flex:1;text-align:center;padding:11px 4px;font-size:13.5px;font-weight:500;color:#4B5563;background:none;border:none;border-bottom:2.5px solid transparent;cursor:pointer;">Women</button>
+                <button type="button" onclick="switchMobileCatTab('boys', this)" style="flex:1;text-align:center;padding:11px 4px;font-size:13.5px;font-weight:500;color:#4B5563;background:none;border:none;border-bottom:2.5px solid transparent;cursor:pointer;">Boys</button>
+                <button type="button" onclick="switchMobileCatTab('girls', this)" style="flex:1;text-align:center;padding:11px 4px;font-size:13.5px;font-weight:500;color:#4B5563;background:none;border:none;border-bottom:2.5px solid transparent;cursor:pointer;">Girls</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:14px 12px;" id="mCategoryGridItems">
+                <!-- Trending Now Tile -->
+                <div onclick="switchMobileTab('home')" style="background:linear-gradient(135deg,#1E293B 0%,#475569 100%);border-radius:10px;padding:10px 8px;color:#fff;display:flex;flex-direction:column;justify-content:center;height:105px;cursor:pointer;">
+                    <b style="font-size:13px;line-height:1.15;">Trending<br>Now</b>
+                    <span style="font-size:9.5px;opacity:0.85;margin-top:6px;">Season's Hottest Picks</span>
+                </div>
+                <div onclick="handleMobileSearch('Jeans')" style="text-align:center;cursor:pointer;">
+                    <div style="width:100%;height:78px;border-radius:8px;overflow:hidden;background:#F9FAFB;"><img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=200" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                    <span style="font-size:11.5px;color:#1F2937;margin-top:5px;display:block;">Relaxed Jeans</span>
+                </div>
+                <div onclick="handleMobileSearch('Bomber Jacket')" style="text-align:center;cursor:pointer;">
+                    <div style="width:100%;height:78px;border-radius:8px;overflow:hidden;background:#F9FAFB;"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                    <span style="font-size:11.5px;color:#1F2937;margin-top:5px;display:block;">Bomber Jacket</span>
+                </div>
+                <div onclick="handleMobileSearch('Casual Shirts')" style="text-align:center;cursor:pointer;">
+                    <div style="width:100%;height:78px;border-radius:8px;overflow:hidden;background:#F9FAFB;"><img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=200" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                    <span style="font-size:11.5px;color:#1F2937;margin-top:5px;display:block;">Casual Shirts</span>
+                </div>
+                <div onclick="handleMobileSearch('Shoes')" style="text-align:center;cursor:pointer;">
+                    <div style="width:100%;height:78px;border-radius:8px;overflow:hidden;background:#F9FAFB;"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                    <span style="font-size:11.5px;color:#1F2937;margin-top:5px;display:block;">Sport Shoes</span>
+                </div>
+                <div onclick="handleMobileSearch('Sneakers')" style="text-align:center;cursor:pointer;">
+                    <div style="width:100%;height:78px;border-radius:8px;overflow:hidden;background:#F9FAFB;"><img src="https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                    <span style="font-size:11.5px;color:#1F2937;margin-top:5px;display:block;">Sneakers</span>
+                </div>
+                <div onclick="handleMobileSearch('Boots')" style="text-align:center;cursor:pointer;">
+                    <div style="width:100%;height:78px;border-radius:8px;overflow:hidden;background:#F9FAFB;"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=200" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                    <span style="font-size:11.5px;color:#1F2937;margin-top:5px;display:block;">Boots</span>
+                </div>
+                <div onclick="handleMobileSearch('Mufflers')" style="text-align:center;cursor:pointer;">
+                    <div style="width:100%;height:78px;border-radius:8px;overflow:hidden;background:#F9FAFB;"><img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=200" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                    <span style="font-size:11.5px;color:#1F2937;margin-top:5px;display:block;">Mufflers</span>
+                </div>
+                <div onclick="handleMobileSearch('Shawls')" style="text-align:center;cursor:pointer;">
+                    <div style="width:100%;height:78px;border-radius:8px;overflow:hidden;background:#F9FAFB;"><img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=200" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                    <span style="font-size:11.5px;color:#1F2937;margin-top:5px;display:block;">Shawls</span>
+                </div>
+                <div onclick="handleMobileSearch('Stoles')" style="text-align:center;cursor:pointer;">
+                    <div style="width:100%;height:78px;border-radius:8px;overflow:hidden;background:#F9FAFB;"><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=200" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                    <span style="font-size:11.5px;color:#1F2937;margin-top:5px;display:block;">Stoles</span>
+                </div>
+                <div onclick="handleMobileSearch('Bags')" style="text-align:center;cursor:pointer;">
+                    <div style="width:100%;height:78px;border-radius:8px;overflow:hidden;background:#F9FAFB;"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=200" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                    <span style="font-size:11.5px;color:#1F2937;margin-top:5px;display:block;">Bags</span>
+                </div>
+                <div onclick="handleMobileSearch('Belts')" style="text-align:center;cursor:pointer;">
+                    <div style="width:100%;height:78px;border-radius:8px;overflow:hidden;background:#F9FAFB;"><img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=200" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                    <span style="font-size:11.5px;color:#1F2937;margin-top:5px;display:block;">Belts</span>
+                </div>
+                <div onclick="handleMobileSearch('Wallets')" style="text-align:center;cursor:pointer;">
+                    <div style="width:100%;height:78px;border-radius:8px;overflow:hidden;background:#F9FAFB;"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=200" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                    <span style="font-size:11.5px;color:#1F2937;margin-top:5px;display:block;">Wallets</span>
+                </div>
+                <div onclick="handleMobileSearch('Sunglasses')" style="text-align:center;cursor:pointer;">
+                    <div style="width:100%;height:78px;border-radius:8px;overflow:hidden;background:#F9FAFB;"><img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=200" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                    <span style="font-size:11.5px;color:#1F2937;margin-top:5px;display:block;">Sunglasses</span>
+                </div>
+                <div onclick="handleMobileSearch('Ballerina')" style="text-align:center;cursor:pointer;">
+                    <div style="width:100%;height:78px;border-radius:8px;overflow:hidden;background:#F9FAFB;"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=200" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                    <span style="font-size:11.5px;color:#1F2937;margin-top:5px;display:block;">Ballerina</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- =====================================================
+             SCREEN D: "OFFERS" TAB SCREEN (Video 01:44 - 01:48)
+             ===================================================== -->
+        <div id="mScreen-offers" class="m-screen-view">
+            <div class="m-topbar">
+                <div class="m-topbar-left">
+                    <button type="button" class="m-MenuBtn" onclick="switchMobileTab('home')">‹</button>
+                    <b style="font-size:16px;">Offers</b>
+                </div>
+                <div class="m-topbar-right">
+                    <button type="button" class="m-icon-btn" onclick="switchMobileTab('categories')">🔍</button>
+                    <button type="button" class="m-icon-btn" onclick="openWishlistSheet()">♡</button>
+                    <button type="button" class="m-icon-btn" onclick="openCartSheet()">🛍️</button>
+                </div>
+            </div>
+            <!-- 2x4 Circular Offer Badges -->
+            <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px;">
+                <div onclick="switchMobileGender('men')" style="text-align:center;cursor:pointer;">
+                    <div style="width:68px;height:68px;border-radius:50%;overflow:hidden;margin:0 auto;border:2px solid #84CC16;"><img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=200" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                    <b style="font-size:9px;color:#111;display:block;margin-top:4px;line-height:1.2;">UP TO 85% OFF<br>GREEN FRIDAY</b>
+                </div>
+                <div onclick="switchMobileGender('women')" style="text-align:center;cursor:pointer;">
+                    <div style="width:68px;height:68px;border-radius:50%;overflow:hidden;margin:0 auto;"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=200" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                    <b style="font-size:9.5px;color:#111;display:block;margin-top:4px;">LIMEROAD STORE</b>
+                </div>
+                <div onclick="switchMobileGender('men')" style="text-align:center;cursor:pointer;">
+                    <div style="width:68px;height:68px;border-radius:50%;overflow:hidden;margin:0 auto;"><img src="https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=200" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                    <b style="font-size:9.5px;color:#111;display:block;margin-top:4px;">DEAL ZONE</b>
+                </div>
+                <div onclick="switchMobileTab('store')" style="text-align:center;cursor:pointer;">
+                    <div style="width:68px;height:68px;border-radius:50%;overflow:hidden;margin:0 auto;background:#DC2626;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:12px;">V-MART</div>
+                    <b style="font-size:9.5px;color:#111;display:block;margin-top:4px;">V-MART</b>
+                </div>
+                <div onclick="switchMobileGender('women')" style="text-align:center;cursor:pointer;">
+                    <div style="width:68px;height:68px;border-radius:50%;overflow:hidden;margin:0 auto;"><img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=200" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                    <b style="font-size:9.5px;color:#111;display:block;margin-top:4px;">WESTERN</b>
+                </div>
+                <div onclick="switchMobileGender('men')" style="text-align:center;cursor:pointer;">
+                    <div style="width:68px;height:68px;border-radius:50%;overflow:hidden;margin:0 auto;"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                    <b style="font-size:9.5px;color:#111;display:block;margin-top:4px;">MEN</b>
+                </div>
+                <div onclick="switchMobileGender('girls')" style="text-align:center;cursor:pointer;">
+                    <div style="width:68px;height:68px;border-radius:50%;overflow:hidden;margin:0 auto;"><img src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=200" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                    <b style="font-size:9.5px;color:#111;display:block;margin-top:4px;">GIRLS</b>
+                </div>
+                <div onclick="switchMobileGender('boys')" style="text-align:center;cursor:pointer;">
+                    <div style="width:68px;height:68px;border-radius:50%;overflow:hidden;margin:0 auto;"><img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                    <b style="font-size:9.5px;color:#111;display:block;margin-top:4px;">BOYS</b>
+                </div>
+            </div>
+            <!-- THE WINTER EDIT Hero Banner (Video 01:45) -->
+            <div style="position:relative;height:310px;overflow:hidden;">
+                <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=800&q=80" alt="THE WINTER EDIT" style="width:100%;height:100%;object-fit:cover;">
+                <div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,0.85) 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:18px;color:#fff;">
+                    <div style="font-size:28px;font-weight:900;letter-spacing:1px;">THE <span style="color:#A3E635;">WINTER</span> EDIT</div>
+                    <div style="font-size:12px;font-weight:700;letter-spacing:1.5px;margin-top:2px;">YOUR NEXT &lt;STYLE&gt; CHAPTER</div>
+                </div>
+            </div>
+            <div style="background:#F5F0E6;padding:14px 12px;text-align:center;">
+                <h4 style="font-size:20px;font-weight:800;letter-spacing:2px;color:#1F2937;margin-bottom:12px;">LAYER IT UP</h4>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;" id="mOfferLayerProducts"></div>
+            </div>
+        </div>
+
+        <!-- =====================================================
+             SCREEN E: FULL-SCREEN "SIGN IN / SIGN UP" (Video 01:02 - 01:11)
+             ===================================================== -->
+        <div id="mScreen-signin" class="m-screen-view">
+            <div class="m-topbar">
+                <div class="m-topbar-left">
+                    <button type="button" class="m-MenuBtn" onclick="switchMobileTab('home')">‹</button>
+                    <b style="font-size:16px;">Sign In / Sign Up</b>
+                </div>
+            </div>
+            <div style="padding:18px 16px;">
+                <!-- Confetti Discover FREE Surprises Banner (Video 01:03) -->
+                <div style="background:linear-gradient(135deg,#FFFBEB 0%,#FEF3C7 100%);border:1px solid #FDE68A;border-radius:10px;padding:16px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;">
+                    <div>
+                        <div style="font-size:11px;color:#374151;">Welcome to <b style="font-family:Georgia,serif;font-style:italic;"><span style="color:#84CC16;">Lime</span>Road</b></div>
+                        <div style="font-size:18px;font-weight:900;color:#111;margin:4px 0;">Discover <span style="background:#A855F7;color:#fff;padding:1px 7px;border-radius:4px;font-size:15px;">FREE</span><br>Surprises!</div>
+                        <div style="font-size:10px;color:#B45309;font-weight:700;">See your offers by Logging in Today</div>
+                    </div>
+                    <div style="font-size:42px;">🎁</div>
+                </div>
+
+                <form onsubmit="handleMobileAppSignIn(event)">
+                    <input type="tel" id="mSignInPhone" maxlength="10" placeholder="Enter your mobile number"
+                           onclick="openGooglePhoneSheet()"
+                           oninput="document.getElementById('mNextSignBtn').style.background = this.value.length >= 10 ? '#84CC16' : '#E5E7EB'; document.getElementById('mNextSignBtn').style.color = this.value.length >= 10 ? '#111' : '#6B7280';"
+                           style="width:100%;padding:13px 14px;border:1px solid #D1D5DB;border-radius:6px;font-size:14px;outline:none;margin-bottom:14px;" required>
+
+                    <button type="submit" id="mNextSignBtn" style="width:100%;padding:13px;border:none;border-radius:6px;background:#E5E7EB;color:#6B7280;font-size:14px;font-weight:700;cursor:pointer;">
+                        NEXT
+                    </button>
+                </form>
+
+                <p style="font-size:11.5px;color:#6B7280;text-align:center;margin:16px 0;line-height:1.5;">
+                    By continuing, you agree to LimeRoad's<br>
+                    <a href="javascript:void(0)" style="color:#2563EB;">Terms & Conditions</a> and <a href="javascript:void(0)" style="color:#2563EB;">Privacy Policy</a>
+                </p>
+
+                <div style="display:flex;align-items:center;gap:10px;margin:20px 0;">
+                    <div style="flex:1;height:1px;background:#E5E7EB;"></div>
+                    <span style="font-size:12px;color:#6B7280;">Or sign in with</span>
+                    <div style="flex:1;height:1px;background:#E5E7EB;"></div>
+                </div>
+
+                <button type="button" onclick="quickTruecallerLogin()" style="width:100%;padding:13px;border:none;border-radius:6px;background:#1D6AE5;color:#FFFFFF;font-size:14.5px;font-weight:700;cursor:pointer;">
+                    Truecaller one tap
+                </button>
+            </div>
+
+            <!-- Google Phone Number Selector Bottom Sheet (Video 01:05 - 01:10) -->
+            <div class="m-google-phone-sheet-backdrop" id="mGooglePhoneSheet" onclick="closeGooglePhoneSheet()">
+                <div class="m-google-phone-sheet" onclick="event.stopPropagation()">
+                    <div class="m-gps-header">
+                        <svg viewBox="0 0 24 24" width="22" height="22">
+                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/>
+                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/>
+                            <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+                            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+                        </svg>
+                        <button type="button" onclick="closeGooglePhoneSheet()" style="border:none;background:none;font-size:20px;color:#9CA3AF;cursor:pointer;">✕</button>
+                    </div>
+                    <div class="m-gps-title">Choose a phone number</div>
+                    <p class="m-gps-desc">You can choose a phone number that's assigned to your phone, and Google will share it only with this app.</p>
+                    <div class="m-gps-number-card" onclick="selectGooglePhone('+919382559266')">
+                        <div style="width:36px;height:36px;border-radius:50%;background:#E5E7EB;display:flex;align-items:center;justify-content:center;font-size:18px;">📞</div>
+                        <div>
+                            <div class="m-gps-phone-num">+919382559266</div>
+                            <div class="m-gps-phone-sub">Primary SIM</div>
+                        </div>
+                    </div>
+                    <p style="font-size:11px;color:#9CA3AF;margin-top:14px;line-height:1.4;">
+                        You can update your phone number sharing preference in your <a href="javascript:void(0)" style="color:#2563EB;">device settings</a>.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- =====================================================
+             SCREEN F: FULL MOBILE PRODUCT DETAIL PAGE (Video 02:09 - 02:26)
+             ===================================================== -->
+        <div id="mScreen-pdp" class="m-screen-view">
+            <div id="mPdpContainer"></div>
+        </div>
+
+        <!-- Floating Bottom-Right GREEN FRIDAY Mini PiP Promo Card (Video 00:00 - 02:08) -->
+        <div class="m-pip-promo" id="mPipPromo" onclick="switchMobileTab('offers')">
+            <button type="button" class="m-pip-close" onclick="event.stopPropagation();document.getElementById('mPipPromo').style.display='none'">✕</button>
+            <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=200" alt="Green Friday" style="width:100%;height:100%;object-fit:cover;opacity:0.75;">
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;">
+                <span style="background:#84CC16;color:#111;font-size:8px;font-weight:900;padding:1px 4px;border-radius:2px;">GREEN FRIDAY</span>
+                <b style="font-size:8.5px;margin-top:2px;">BUY 1 GET 1</b>
+            </div>
+        </div>
+
+        <!-- Sticky 5-Tab Mobile App Bottom Navigation Bar: Home | Store | Categories | Offers | Bag -->
+        <nav class="m-bottom-tabs">
+            <button type="button" class="m-btab active" id="mTabBtn-home" onclick="switchMobileTab('home')">
+                <span class="m-btab-icon-pill">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                </span>
+                <span>Home</span>
+            </button>
+            <button type="button" class="m-btab" id="mTabBtn-store" onclick="switchMobileTab('store')">
+                <span class="m-btab-icon-pill">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg>
+                </span>
+                <span>Store</span>
+            </button>
+            <button type="button" class="m-btab" id="mTabBtn-categories" onclick="switchMobileTab('categories')">
+                <span class="m-btab-icon-pill">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                </span>
+                <span>Categories</span>
+            </button>
+            <button type="button" class="m-btab" id="mTabBtn-offers" onclick="switchMobileTab('offers')">
+                <span class="m-btab-icon-pill">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="9" y1="15" x2="15" y2="9"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg>
+                </span>
+                <span>Offers</span>
+            </button>
+            <button type="button" class="m-btab" id="mTabBtn-bag" onclick="openCartSheet()">
+                <span class="m-btab-icon-pill" style="position:relative;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <span class="util-badge" id="mNavCartBadge" style="position:absolute;top:-4px;right:-4px;display:none;">0</span>
+                </span>
+                <span>Bag</span>
+            </button>
+        </nav>
+    </div>
+
+    
+
+    <!-- =====================================================
+         STORY COLLECTION DRAWER (OPENS WHEN CLICKING +27 STORY CARD)
+         ===================================================== -->
+    <div class="drawer-backdrop" id="storyCollectionModal" onclick="closeModal('storyCollectionModal')">
+        <div class="drawer-sheet" onclick="event.stopPropagation()">
+            <div class="sheet-header">
+                <h4 id="storyModalTitle">LIMEROAD EXCLUSIVE STORY</h4>
+                <button type="button" class="close-x" onclick="closeModal('storyCollectionModal')">✕</button>
+            </div>
+            <div id="storyModalBody" style="padding:14px;"></div>
+        </div>
+    </div>
+
+    <!-- LOGIN MODAL -->
+    <div class="drawer-backdrop" id="loginModal" onclick="closeModal('loginModal')">
+        <div class="drawer-sheet" onclick="event.stopPropagation()">
+            <div class="sheet-header">
+                <h4>LOGIN / SIGN UP TO LIMEROAD</h4>
+                <button type="button" class="close-x" onclick="closeModal('loginModal')">✕</button>
+            </div>
+            <form onsubmit="handleUserLogin(event)" style="padding:24px 20px;">
+                <div style="font-family:'Playfair Display',serif;font-style:italic;font-weight:900;font-size:28px;margin-bottom:6px;">LimeRoad</div>
+                <p style="font-size:13px;color:#666;margin-bottom:18px;">Enter your Mobile Number or Name to view your Orders, LR Credits & Saved Looks.</p>
+                <input type="text" id="loginUserName" class="form-input" placeholder="Your Full Name *" required>
+                <input type="tel" id="loginUserPhone" class="form-input" placeholder="10-Digit Mobile Number *" required>
+                <button type="submit" class="btn-fill-pink" style="width:100%;margin-top:6px;">CONTINUE & LOGIN</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAIL SHEET (PDP) -->
+    <div class="drawer-backdrop" id="pdpModal" onclick="closeModal('pdpModal')">
+        <div class="drawer-sheet pdp-wide" onclick="event.stopPropagation()">
+            <div class="sheet-header">
+                <button type="button" class="close-x" onclick="closeModal('pdpModal')">←</button>
+                <h4 id="pdpHeaderBrand" style="flex:1;margin-left:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Product Details</h4>
+                <button type="button" class="close-x" onclick="openCartSheet()">🛒</button>
+            </div>
+            <div id="pdpContent"></div>
+        </div>
+    </div>
+
+    <!-- CREATE SCRAPBOOK LOOK MODAL -->
+    <div class="drawer-backdrop" id="scrapbookModal" onclick="closeModal('scrapbookModal')">
+        <div class="drawer-sheet" onclick="event.stopPropagation()">
+            <div class="sheet-header">
+                <h4>✎ CREATE SCRAPBOOK STORY (+50 LR CREDITS)</h4>
+                <button type="button" class="close-x" onclick="closeModal('scrapbookModal')">✕</button>
+            </div>
+            <form onsubmit="submitScrapbookLook(event)" style="padding:16px;">
+                <input type="text" id="sbTitle" class="form-input" value="LIMEROAD EXCLUSIVE STOR" placeholder="Story Title" required>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <input type="text" id="sbCurator" class="form-input" placeholder="Your Curator Name" value="Ankita Manot" required>
+                    <select id="sbSegment" class="form-input">
+                        <option value="women">Women Story</option>
+                        <option value="men">Men Story</option>
+                        <option value="kids">Kids Story</option>
+                        <option value="home">Home Story</option>
+                    </select>
+                </div>
+                <input type="text" id="sbDesc" class="form-input" placeholder="Styling tip or story description...">
+
+                <label style="font-size:12px;font-weight:700;display:block;margin:8px 0;">Select 2 to 4 Products for Your Story Collage:</label>
+                <div style="max-height:260px;overflow-y:auto;border:1px solid #E5E7EB;border-radius:6px;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px;">
+                    @foreach($allProductsCatalog as $catProd)
+                        <label style="display:flex;align-items:center;gap:6px;padding:6px;border:1px solid #F1F2F4;border-radius:5px;font-size:11px;cursor:pointer;">
+                            <input type="checkbox" name="sb_products" value="{{ $catProd->id }}" style="accent-color:var(--lr-pink);">
+                            <img src="{{ $catProd->image }}" alt="" style="width:34px;height:42px;object-fit:cover;border-radius:3px;">
+                            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                                <b>{{ $catProd->brand }}</b><br>₹{{ $catProd->price }}
+                            </span>
+                        </label>
+                    @endforeach
+                </div>
+                <button type="submit" class="btn-fill-pink" style="width:100%;">PUBLISH STORY TO FEED</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- WISHLIST DRAWER -->
+    <div class="drawer-backdrop" id="wishlistModal" onclick="closeModal('wishlistModal')">
+        <div class="drawer-sheet" onclick="event.stopPropagation()">
+            <div class="sheet-header">
+                <h4>♡ MY SAVED WISHLIST</h4>
+                <button type="button" class="close-x" onclick="closeModal('wishlistModal')">✕</button>
+            </div>
+            <div id="wishlistContainer" style="padding:14px;"></div>
+        </div>
+    </div>
+
+    <!-- SHOPPING CART & CHECKOUT DRAWER -->
+    <div class="drawer-backdrop" id="cartModal" onclick="closeModal('cartModal')">
+        <div class="drawer-sheet" onclick="event.stopPropagation()">
+            <div class="sheet-header">
+                <button type="button" class="close-x" onclick="closeModal('cartModal')">←</button>
+                <h4 style="flex:1;margin-left:10px;">🛒 SHOPPING CART</h4>
+                <span style="font-size:11.5px;color:#2E7D32;font-weight:700;">100% Safe</span>
+            </div>
+            <div id="cartContainer" style="flex:1;overflow-y:auto;background:#F1F2F4;"></div>
+        </div>
+    </div>
+
+    <!-- ORDERS & LR CREDITS DRAWER -->
+    <div class="drawer-backdrop" id="ordersModal" onclick="closeModal('ordersModal')">
+        <div class="drawer-sheet" onclick="event.stopPropagation()">
+            <div class="sheet-header">
+                <h4>📦 ORDERS & LR CREDITS</h4>
+                <button type="button" class="close-x" onclick="closeModal('ordersModal')">✕</button>
+            </div>
+            <div style="padding:14px;">
+                <div style="background:linear-gradient(90deg,#D81B60 0%,#F4511E 100%);color:#fff;padding:16px;border-radius:8px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+                    <div>
+                        <div style="font-size:15px;font-weight:700;" id="ordersUserHeader">LimeRoad Shopper</div>
+                        <div style="font-size:12px;opacity:0.95;margin-top:2px;">LR Credits Balance: <b id="lrCreditsDisplay">250 Credits</b></div>
+                    </div>
+                    <a href="{{ route('admin.dashboard') }}" style="background:#fff;color:#D81B60;text-decoration:none;padding:7px 12px;border-radius:5px;font-size:11.5px;font-weight:700;">⚙️ Admin Panel</a>
+                </div>
+
+                <h5 style="font-size:12.5px;font-weight:700;margin-bottom:10px;text-transform:uppercase;">Your Orders ({{ $recentOrders->count() }})</h5>
+                @foreach($recentOrders as $ord)
+                    <div style="border:1px solid #E5E7EB;border-radius:6px;padding:12px;margin-bottom:10px;background:#fff;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                            <b style="font-size:13px;color:var(--lr-pink);">{{ $ord->order_number }}</b>
+                            <span style="background:#E8F5E9;color:#2E7D32;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:12px;">
+                                ● {{ $ord->order_status }}
+                            </span>
+                        </div>
+                        <div style="font-size:11.5px;color:#666;margin-bottom:6px;">
+                            {{ $ord->customer_name }} ({{ $ord->customer_phone }}) • {{ $ord->city }}, {{ $ord->state }} - {{ $ord->pincode }}
+                        </div>
+                        @foreach($ord->items as $oItem)
+                            <div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px dashed #F1F2F4;font-size:11.5px;">
+                                <img src="{{ $oItem->product_image }}" alt="" style="width:34px;height:42px;object-fit:cover;border-radius:3px;">
+                                <div style="flex:1;">
+                                    <b>{{ $oItem->product_brand }}</b> - {{ $oItem->product_title }}
+                                    <div style="color:#757575;">Size: {{ $oItem->size }} | Qty: {{ $oItem->quantity }}</div>
+                                </div>
+                                <b>₹{{ $oItem->price * $oItem->quantity }}</b>
+                            </div>
+                        @endforeach
+                        <div style="display:flex;justify-content:space-between;border-top:1px solid #E5E7EB;padding-top:6px;margin-top:6px;font-size:12.5px;font-weight:700;">
+                            <span>{{ $ord->payment_method }} ({{ $ord->payment_status }})</span>
+                            <span>Total: ₹{{ number_format($ord->total_amount) }}</span>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CATALOG = @json($allProductsCatalog->keyBy('id'));
+        const COUPONS = @json($coupons->keyBy('code'));
+        const CSRF_TOKEN = document.querySelector('meta[name="csrf-token"]').content;
+        const FREE_SHIPPING_THRESHOLD = {{ (int) ($settings['free_shipping_threshold'] ?? 499) }};
+        const BASE_DELIVERY_CHARGE = {{ (int) ($settings['delivery_charge'] ?? 49) }};
+
+        let cart = JSON.parse(localStorage.getItem('lr_cart') || '[]');
+        let wishlist = JSON.parse(localStorage.getItem('lr_wishlist') || '[]');
+        let appliedCoupon = localStorage.getItem('lr_coupon') || '';
+        let lrCredits = parseInt(localStorage.getItem('lr_credits') || '250', 10);
+        let loggedInUser = JSON.parse(localStorage.getItem('lr_user') || 'null');
+
+        function showToast(msg) {
+            const t = document.getElementById('lrToast');
+            t.innerHTML = msg;
+            t.classList.add('show');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+        }
+
+        function toggleSearchBar() {
+            const bar = document.getElementById('searchModalBar');
+            bar.classList.toggle('open');
+            if (bar.classList.contains('open')) {
+                setTimeout(() => document.getElementById('topSearchInput')?.focus(), 80);
+            }
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+        }
+
+        function openScrapbookModal() {
+            document.getElementById('scrapbookModal').classList.add('open');
+        }
+
+        function openProfileOrdersSheet() {
+            document.getElementById('ordersModal').classList.add('open');
+        }
+
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('open');
+        }
+
+        function handleUserLogin(e) {
+            e.preventDefault();
+            const name = document.getElementById('loginUserName').value.trim();
+            const phone = document.getElementById('loginUserPhone').value.trim();
+            loggedInUser = { name, phone };
+            localStorage.setItem('lr_user', JSON.stringify(loggedInUser));
+            closeModal('loginModal');
+            syncUserHeader();
+            showToast(`Welcome to LimeRoad, <b>${name}</b>!`);
+        }
+
+        function syncUserHeader() {
+            if (loggedInUser && loggedInUser.name) {
+                document.getElementById('userWelcomeTitle').textContent = `HI, ${loggedInUser.name.toUpperCase()}!`;
+                document.getElementById('userWelcomeSub').textContent = `+91 ${loggedInUser.phone}`;
+                document.getElementById('userLoginBtn').textContent = 'SWITCH ACCOUNT';
+                document.getElementById('ordersUserHeader').textContent = `${loggedInUser.name} (${loggedInUser.phone})`;
+            }
+        }
+
+        function openStoryCollectionModal(lookId, title, productIds) {
+            document.getElementById('storyModalTitle').textContent = title;
+            const html = productIds.map(pid => {
+                const p = CATALOG[pid];
+                if (!p) return '';
+                return `
+                    <div class="cart-item" style="border:1px solid #E5E7EB;border-radius:6px;margin-bottom:10px;">
+                        <img src="${p.image}" alt="${p.title}" onclick="closeModal('storyCollectionModal');openProductDetail(${p.id})" style="cursor:pointer;">
+                        <div style="flex:1;">
+                            <div style="font-size:11px;font-weight:700;color:#757575;">${p.brand}</div>
+                            <div style="font-size:13px;font-weight:600;margin:2px 0 6px;">${p.title}</div>
+                            <div style="font-size:14px;font-weight:800;">₹${p.price} <del style="color:#999;font-size:11px;font-weight:400;">₹${p.mrp}</del> <span style="color:#388E3C;font-size:11px;">(${p.discount_percent}% off)</span></div>
+                            <div style="margin-top:8px;display:flex;gap:8px;">
+                                <button type="button" onclick="quickAddToCart(${p.id})" style="background:var(--lr-pink);color:#fff;border:none;padding:6px 12px;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;">+ ADD TO CART</button>
+                                <button type="button" onclick="closeModal('storyCollectionModal');openProductDetail(${p.id})" style="background:#F3F4F6;border:none;padding:6px 10px;border-radius:4px;font-size:11px;cursor:pointer;">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('storyModalBody').innerHTML = `
+                <div style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:12.5px;color:#555;">Curated by <b>Ankita Manot</b></span>
+                    <button type="button" onclick="shopFullLook(${JSON.stringify(productIds)});closeModal('storyCollectionModal');" class="btn-fill-pink" style="padding:7px 14px;font-size:11.5px;flex:none;">+ ADD ALL TO CART</button>
+                </div>
+                ${html}
+            `;
+            document.getElementById('storyCollectionModal').classList.add('open');
+        }
+
+        function shareOnWhatsApp(text) {
+            const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text + ' ' + window.location.href)}`;
+            window.open(url, '_blank');
+        }
+
+        async function toggleLikeItem(type, id) {
+            const btn = document.getElementById(type === 'look' ? `lookLikeBtn-${id}` : `wishBtn-${id}`);
+            const isLiked = btn && btn.classList.contains('liked');
+            if (btn) btn.classList.toggle('liked', !isLiked);
+
+            try {
+                const res = await fetch('/api/like', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': CSRF_TOKEN },
+                    body: JSON.stringify({ type, id, increment: !isLiked })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast(!isLiked ? '❤️ Saved to your liked stories!' : 'Removed like');
+                }
+            } catch (e) {}
+        }
+
+        function updateBadges() {
+            const totalQty = cart.reduce((s, i) => s + i.quantity, 0);
+            document.getElementById('cartBadge').textContent = totalQty;
+            document.getElementById('wishlistBadge').textContent = wishlist.length;
+            const credEl = document.getElementById('lrCreditsDisplay');
+            if (credEl) credEl.textContent = `${lrCredits} Credits`;
+        }
+
+        function toggleWishlist(productId) {
+            const idx = wishlist.indexOf(productId);
+            if (idx > -1) {
+                wishlist.splice(idx, 1);
+                showToast('Removed from Wishlist');
+            } else {
+                wishlist.push(productId);
+                showToast('❤️ Added to Wishlist!');
+                toggleLikeItem('product', productId);
+            }
+            localStorage.setItem('lr_wishlist', JSON.stringify(wishlist));
+            updateBadges();
+        }
+
+        function openWishlistSheet() {
+            const container = document.getElementById('wishlistContainer');
+            if (wishlist.length === 0) {
+                container.innerHTML = `<div style="text-align:center;padding:32px 12px;color:#757575;">Your wishlist is empty. Tap ♡ on any item to save it!</div>`;
+            } else {
+                container.innerHTML = wishlist.map(id => {
+                    const p = CATALOG[id];
+                    if (!p) return '';
+                    return `
+                        <div class="cart-item" style="border-radius:6px;margin-bottom:8px;border:1px solid #E5E7EB;">
+                            <img src="${p.image}" alt="${p.title}" onclick="closeModal('wishlistModal');openProductDetail(${p.id})" style="cursor:pointer;">
+                            <div style="flex:1;">
+                                <div style="font-size:11px;font-weight:700;color:#757575;">${p.brand}</div>
+                                <div style="font-size:13px;font-weight:600;margin:2px 0 6px;">${p.title}</div>
+                                <div style="font-size:14px;font-weight:800;">₹${p.price} <del style="color:#999;font-size:11px;font-weight:400;">₹${p.mrp}</del></div>
+                                <div style="margin-top:8px;display:flex;gap:8px;">
+                                    <button type="button" onclick="quickAddToCart(${p.id});closeModal('wishlistModal');" style="background:var(--lr-pink);color:#fff;border:none;padding:6px 12px;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;">MOVE TO CART</button>
+                                    <button type="button" onclick="toggleWishlist(${p.id});openWishlistSheet();" style="background:#F3F4F6;border:none;padding:6px 10px;border-radius:4px;font-size:11px;cursor:pointer;">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+            document.getElementById('wishlistModal').classList.add('open');
+        }
+
+        let activePdpSize = '';
+        let activePdpColor = '';
+
+        function openProductDetail(productId) {
+            const p = CATALOG[productId];
+            if (!p) return;
+
+            const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ['S', 'M', 'L', 'XL'];
+            const colors = Array.isArray(p.colors) && p.colors.length ? p.colors : ['Default'];
+            activePdpSize = sizes[0];
+            activePdpColor = colors[0];
+
+            document.getElementById('pdpHeaderBrand').textContent = `${p.brand} • ${p.title}`;
+
+            const specsHtml = p.specs ? Object.entries(p.specs).map(([k, v]) => `
+                <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #ECEEF1;font-size:12.5px;">
+                    <span style="color:#757575;">${k}</span>
+                    <b style="color:#212121;">${v}</b>
+                </div>
+            `).join('') : '';
+
+            document.getElementById('pdpContent').innerHTML = `
+                <div class="pdp-grid-layout">
+                    <div>
+                        <div class="pdp-gallery">
+                            <img src="${p.image}" alt="${p.title}">
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="padding:8px;">
+                            <div style="display:flex;justify-content:space-between;align-items:center;">
+                                <span style="font-size:12px;font-weight:700;color:var(--lr-pink);text-transform:uppercase;">${p.brand}</span>
+                                <span style="background:#E8F5E9;color:#2E7D32;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:4px;">${p.rating} ★ (${p.reviews_count} Reviews)</span>
+                            </div>
+                            <h1 style="font-size:18px;font-weight:700;margin:6px 0 10px;">${p.title}</h1>
+                            <div style="display:flex;align-items:baseline;gap:10px;">
+                                <span style="font-size:24px;font-weight:900;">₹${p.price}</span>
+                                <del style="font-size:14px;color:#9E9E9E;">MRP ₹${p.mrp}</del>
+                                <span style="font-size:14px;font-weight:700;color:#388E3C;">${p.discount_percent}% OFF</span>
+                            </div>
+                            <div style="font-size:11.5px;color:#2E7D32;font-weight:600;margin-top:4px;">Inclusive of all taxes • 15% OFF on Prepaid Orders</div>
+
+                            <div style="margin-top:14px;">
+                                <b style="font-size:12.5px;">SELECT SIZE</b>
+                                <div class="size-pills" id="pdpSizePills">
+                                    ${sizes.map((s, idx) => `<button type="button" class="size-pill ${idx === 0 ? 'active' : ''}" onclick="selectPdpSize(this, '${s}')">${s}</button>`).join('')}
+                                </div>
+                            </div>
+
+                            <div style="margin-top:14px;">
+                                <b style="font-size:12.5px;">SELECT COLOR</b>
+                                <div class="size-pills" id="pdpColorPills">
+                                    ${colors.map((c, idx) => `<button type="button" class="size-pill ${idx === 0 ? 'active' : ''}" onclick="selectPdpColor(this, '${c}')">${c}</button>`).join('')}
+                                </div>
+                            </div>
+
+                            <div style="display:flex;gap:10px;margin-top:18px;">
+                                <button type="button" class="btn-outline-pink" onclick="addPdpToCart(${p.id}, false)">ADD TO CART</button>
+                                <button type="button" class="btn-fill-pink" onclick="addPdpToCart(${p.id}, true)">BUY NOW</button>
+                            </div>
+
+                            <div style="margin-top:18px;border-top:1px solid #EEE;padding-top:14px;">
+                                <b style="font-size:12.5px;display:block;margin-bottom:6px;">PRODUCT DETAILS</b>
+                                <p style="font-size:12.5px;color:#555;line-height:1.5;margin-bottom:10px;">${p.description || ''}</p>
+                                ${specsHtml}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('pdpModal').classList.add('open');
+        }
+
+        function selectPdpSize(el, size) {
+            activePdpSize = size;
+            document.querySelectorAll('#pdpSizePills .size-pill').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function selectPdpColor(el, color) {
+            activePdpColor = color;
+            document.querySelectorAll('#pdpColorPills .size-pill').forEach(b => b.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        function quickAddToCart(productId) {
+            const p = CATALOG[productId];
+            if (!p) return;
+            const size = Array.isArray(p.sizes) && p.sizes.length ? p.sizes[0] : 'M';
+            const color = Array.isArray(p.colors) && p.colors.length ? p.colors[0] : 'Default';
+            addItemToCartState(productId, size, color, 1);
+            showToast(`🛒 Added <b>${p.brand}</b> to Cart!`);
+        }
+
+        function addPdpToCart(productId, openCheckoutNow) {
+            addItemToCartState(productId, activePdpSize || 'M', activePdpColor || 'Default', 1);
+            closeModal('pdpModal');
+            if (openCheckoutNow) {
+                openCartSheet();
+            } else {
+                showToast('🛒 Added to Cart!');
+            }
+        }
+
+        function shopFullLook(productIds) {
+            productIds.forEach(pid => {
+                const p = CATALOG[pid];
+                if (p) {
+                    const size = Array.isArray(p.sizes) && p.sizes.length ? p.sizes[0] : 'M';
+                    const color = Array.isArray(p.colors) && p.colors.length ? p.colors[0] : 'Default';
+                    addItemToCartState(pid, size, color, 1);
+                }
+            });
+            showToast(`✨ Story items added to Cart!`);
+            openCartSheet();
+        }
+
+        function addItemToCartState(id, size, color, qty) {
+            const existing = cart.find(i => i.id === id && i.size === size);
+            if (existing) {
+                existing.quantity = Math.min(10, existing.quantity + qty);
+            } else {
+                cart.push({ id, size, color, quantity: qty });
+            }
+            localStorage.setItem('lr_cart', JSON.stringify(cart));
+            updateBadges();
+        }
+
+        function updateCartQty(idx, delta) {
+            cart[idx].quantity += delta;
+            if (cart[idx].quantity <= 0) {
+                cart.splice(idx, 1);
+            }
+            localStorage.setItem('lr_cart', JSON.stringify(cart));
+            updateBadges();
+            renderCartSheet();
+        }
+
+        function openCartSheet() {
+            renderCartSheet();
+            document.getElementById('cartModal').classList.add('open');
+        }
+
+        function renderCartSheet() {
+            const container = document.getElementById('cartContainer');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div style="background:#fff;padding:48px 20px;text-align:center;margin:14px;border-radius:8px;">
+                        <div style="font-size:44px;margin-bottom:10px;">🛒</div>
+                        <h4 style="font-size:16px;margin-bottom:6px;">Your Cart is Empty!</h4>
+                        <p style="font-size:12.5px;color:#757575;margin-bottom:18px;">Explore Exclusive Stories by Ankita Manot & 50,000+ styles.</p>
+                        <button type="button" class="btn-fill-pink" onclick="closeModal('cartModal')">CONTINUE SHOPPING</button>
+                    </div>
+                `;
+                return;
+            }
+
+            let subtotalMrp = 0;
+            let subtotalSelling = 0;
+
+            const itemsHtml = cart.map((item, idx) => {
+                const p = CATALOG[item.id];
+                if (!p) return '';
+                subtotalMrp += p.mrp * item.quantity;
+                subtotalSelling += p.price * item.quantity;
+
+                return `
+                    <div class="cart-item">
+                        <img src="${p.image}" alt="${p.title}">
+                        <div style="flex:1;">
+                            <div style="display:flex;justify-content:space-between;">
+                                <span style="font-size:11px;font-weight:700;color:#757575;">${p.brand}</span>
+                                <button type="button" onclick="updateCartQty(${idx}, -99)" style="border:none;background:none;color:#999;cursor:pointer;font-size:13px;">✕</button>
+                            </div>
+                            <div style="font-size:12.5px;font-weight:600;margin:2px 0 4px;">${p.title}</div>
+                            <div style="font-size:11px;color:#666;">Size: <b>${item.size}</b> • Color: <b>${item.color}</b></div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+                                <div>
+                                    <b style="font-size:14px;">₹${p.price * item.quantity}</b>
+                                    <del style="font-size:11px;color:#999;margin-left:4px;">₹${p.mrp * item.quantity}</del>
+                                </div>
+                                <div class="qty-ctrl">
+                                    <button type="button" onclick="updateCartQty(${idx}, -1)">−</button>
+                                    <span>${item.quantity}</span>
+                                    <button type="button" onclick="updateCartQty(${idx}, 1)">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const productDiscount = Math.max(0, subtotalMrp - subtotalSelling);
+            let couponDiscount = 0;
+            if (appliedCoupon && COUPONS[appliedCoupon]) {
+                const c = COUPONS[appliedCoupon];
+                if (subtotalSelling >= c.min_order_amount) {
+                    if (c.discount_type === 'percent') {
+                        couponDiscount = Math.round((subtotalSelling * c.discount_value) / 100);
+                        if (c.max_discount) couponDiscount = Math.min(couponDiscount, c.max_discount);
+                    } else {
+                        couponDiscount = c.discount_value;
+                    }
+                }
+            }
+
+            const delivery = subtotalSelling >= FREE_SHIPPING_THRESHOLD ? 0 : BASE_DELIVERY_CHARGE;
+            const finalPayable = Math.max(99, subtotalSelling - couponDiscount + delivery);
+
+            container.innerHTML = `
+                <div>${itemsHtml}</div>
+
+                <div style="background:#fff;padding:12px;margin-top:8px;">
+                    <div style="font-size:12px;font-weight:700;margin-bottom:6px;">APPLY COUPON (LRNEW200 / PREPAID15)</div>
+                    <div style="display:flex;gap:8px;">
+                        <input type="text" id="cartCouponInput" value="${appliedCoupon}" placeholder="Enter LRNEW200" class="form-input" style="margin:0;text-transform:uppercase;">
+                        <button type="button" onclick="applyCartCoupon()" style="background:var(--lr-pink);color:#fff;border:none;padding:0 16px;border-radius:5px;font-weight:700;font-size:12px;cursor:pointer;">APPLY</button>
+                    </div>
+                </div>
+
+                <div style="background:#fff;padding:14px;margin-top:8px;">
+                    <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;color:#555;">
+                        <span>Total MRP</span><span>₹${subtotalMrp}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;color:#2E7D32;">
+                        <span>MRP Discount</span><span>- ₹${productDiscount}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;color:#D3145A;">
+                        <span>Coupon Discount</span><span>- ₹${couponDiscount}</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:900;border-top:1px solid #E5E7EB;padding-top:10px;">
+                        <span>Total Payable</span><span>₹${finalPayable}</span>
+                    </div>
+                </div>
+
+                <form onsubmit="submitOrderCheckout(event)" style="background:#fff;padding:14px;margin-top:8px;">
+                    <div style="font-size:12.5px;font-weight:700;margin-bottom:10px;color:var(--lr-pink);">DELIVERY ADDRESS & PAYMENT</div>
+                    <input type="text" id="chkName" class="form-input" placeholder="Full Name *" value="${loggedInUser?.name || ''}" required>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                        <input type="tel" id="chkPhone" class="form-input" placeholder="Mobile Number *" value="${loggedInUser?.phone || ''}" required>
+                        <input type="text" id="chkPincode" class="form-input" placeholder="Pincode *" required>
+                    </div>
+                    <input type="text" id="chkAddress" class="form-input" placeholder="House No, Street, Area *" required>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                        <input type="text" id="chkCity" class="form-input" placeholder="City *" required>
+                        <input type="text" id="chkState" class="form-input" placeholder="State *" value="West Bengal" required>
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px;">
+                        <label style="border:1.5px solid var(--lr-pink);background:#FFF5F8;padding:8px;border-radius:5px;font-size:11.5px;font-weight:700;text-align:center;cursor:pointer;">
+                            <input type="radio" name="pay_mode" value="COD" checked> COD
+                        </label>
+                        <label style="border:1px solid #D1D5DB;padding:8px;border-radius:5px;font-size:11.5px;font-weight:700;text-align:center;cursor:pointer;">
+                            <input type="radio" name="pay_mode" value="UPI"> UPI (15% Off)
+                        </label>
+                        <label style="border:1px solid #D1D5DB;padding:8px;border-radius:5px;font-size:11.5px;font-weight:700;text-align:center;cursor:pointer;">
+                            <input type="radio" name="pay_mode" value="CARD"> Card
+                        </label>
+                    </div>
+
+                    <button type="submit" id="placeOrderBtn" class="btn-fill-pink" style="width:100%;font-size:14px;padding:13px;">
+                        PLACE ORDER • ₹${finalPayable}
+                    </button>
+                </form>
+            `;
+        }
+
+        function applyCartCoupon() {
+            const code = document.getElementById('cartCouponInput').value.trim().toUpperCase();
+            if (COUPONS[code]) {
+                appliedCoupon = code;
+                localStorage.setItem('lr_coupon', code);
+                showToast(`🎉 Coupon ${code} applied!`);
+                renderCartSheet();
+            } else {
+                showToast('⚠️ Try LRNEW200 or PREPAID15');
+            }
+        }
+
+        async function submitOrderCheckout(e) {
+            e.preventDefault();
+            const btn = document.getElementById('placeOrderBtn');
+            btn.disabled = true;
+            btn.textContent = 'PLACING ORDER...';
+
+            const payload = {
+                customer_name: document.getElementById('chkName').value,
+                customer_phone: document.getElementById('chkPhone').value,
+                pincode: document.getElementById('chkPincode').value,
+                address: document.getElementById('chkAddress').value,
+                city: document.getElementById('chkCity').value,
+                state: document.getElementById('chkState').value,
+                payment_method: document.querySelector('input[name="pay_mode"]:checked').value,
+                coupon_code: appliedCoupon,
+                items: cart
+            };
+
+            try {
+                const res = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': CSRF_TOKEN },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    cart = [];
+                    localStorage.setItem('lr_cart', '[]');
+                    lrCredits += 100;
+                    localStorage.setItem('lr_credits', lrCredits);
+                    updateBadges();
+
+                    document.getElementById('cartContainer').innerHTML = `
+                        <div style="background:#fff;padding:36px 20px;text-align:center;margin:14px;border-radius:10px;">
+                            <div style="width:60px;height:60px;border-radius:50%;background:#E8F5E9;color:#2E7D32;font-size:30px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px;">✓</div>
+                            <h3 style="font-size:18px;margin-bottom:6px;">Order Confirmed!</h3>
+                            <p style="font-size:13px;color:var(--lr-pink);font-weight:700;margin-bottom:8px;">Order ID: ${data.order.order_number}</p>
+                            <p style="font-size:12px;color:#666;margin-bottom:18px;">Saved in SQLite & visible in your Orders and Admin Panel.</p>
+                            <button type="button" class="btn-fill-pink" onclick="window.location.reload()">CONTINUE SHOPPING</button>
+                        </div>
+                    `;
+                } else {
+                    btn.disabled = false;
+                }
+            } catch (err) {
+                btn.disabled = false;
+            }
+        }
+
+        async function submitScrapbookLook(e) {
+            e.preventDefault();
+            const checked = Array.from(document.querySelectorAll('input[name="sb_products"]:checked')).map(i => parseInt(i.value, 10));
+            if (checked.length < 2 || checked.length > 4) {
+                showToast('⚠️ Please select 2 to 4 products!');
+                return;
+            }
+
+            const payload = {
+                title: document.getElementById('sbTitle').value,
+                curator_name: document.getElementById('sbCurator').value,
+                segment: document.getElementById('sbSegment').value,
+                description: document.getElementById('sbDesc').value,
+                style_tag: '+27',
+                product_ids: checked
+            };
+
+            try {
+                const res = await fetch('/api/looks', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': CSRF_TOKEN },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast('🎉 Story published! Reloading...');
+                    setTimeout(() => window.location.reload(), 800);
+                }
+            } catch (err) {}
+        }
+
+        syncUserHeader();
+        updateBadges();
+
+                // =====================================================================
+        // EXACT VIDEO 1:1 MOBILE APP CONTROLLER (MATCHING VIDEO 00:00 - 02:30)
+        // =====================================================================
+
+        const GENDER_DATA = {
+            men: {
+                ticker: "FRESH LAYERS, JUST LANDED &nbsp;•&nbsp; NEW SEASON OFFERS &nbsp;•&nbsp; WARM LOOKS, COOLER PRICES",
+                heroTag: "● AUTUMN WINTER '24",
+                heroTitle: "The season<br>of layers.",
+                heroSub: "Time To Switch Up Your Style",
+                heroBtn: "Shop Now",
+                heroImg: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80",
+                subcats: [
+                    { label: "All", img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=200", slug: "all" },
+                    { label: "Winter", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200", slug: "men-winter" },
+                    { label: "Sweatshirts", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200", slug: "men-sweatshirts" },
+                    { label: "Shackets", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=200", slug: "men-shackets" },
+                    { label: "Jeans", img: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=200", slug: "men-jeans" },
+                ],
+                offerTiles: [
+                    { name: "Denim Jackets", offer: "UNDER ₹999", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300" },
+                    { name: "Solid Sweatshirts", offer: "MIN 20% Off", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=300" },
+                    { name: "Casual Jackets", offer: "MIN 30% Off", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=300" },
+                    { name: "Casual Blazers", offer: "UP TO 60% Off", img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=300" },
+                    { name: "Jeans", offer: "UNDER ₹999", img: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=300" },
+                    { name: "Pullover", offer: "MIN 20% Off", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300" },
+                ],
+                editorials: [
+                    { title: "URBAN EDGE", img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800" },
+                    { title: "STREET UTILITY", img: "https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=800" },
+                    { title: "GRAPHIC CALLING", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800" },
+                ],
+                stickyStrip: [
+                    { label: "Sweatshirts", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200" },
+                    { label: "Pullovers", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200" },
+                    { label: "Bomber Jackets", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200" },
+                    { label: "Formal Trousers", img: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=200" },
+                    { label: "Casual Jacket", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=200" },
+                ]
+            },
+            women: {
+                ticker: "FRESH LAYERS, JUST LANDED &nbsp;•&nbsp; NEW SEASON OFFERS &nbsp;•&nbsp; WARM LOOKS, COOLER PRICES",
+                heroTag: "● AUTUMN WINTER '24",
+                heroTitle: "The season<br>of layers.",
+                heroSub: "Time To Switch Up Your Style",
+                heroBtn: "Shop Now",
+                heroImg: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80",
+                subcats: [
+                    { label: "All", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=200", slug: "all" },
+                    { label: "Winter", img: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=200", slug: "women-winter" },
+                    { label: "Sweatshirts", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200", slug: "women-sweatshirts" },
+                    { label: "Sarees", img: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=200", slug: "women-sarees" },
+                    { label: "Ethnic Sets", img: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=200", slug: "women-ethnic-sets" },
+                ],
+                offerTiles: [
+                    { name: "Jackets", offer: "UP TO 40% Off", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300" },
+                    { name: "Sweatshirts", offer: "MIN 40% Off", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=300" },
+                    { name: "Blazers", offer: "UP TO 70% Off", img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=300" },
+                    { name: "Long-Sleeve Tops", offer: "UNDER ₹899", img: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=300" },
+                    { name: "Wide Leg Jeans", offer: "UP TO 70% Off", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=300" },
+                    { name: "Cardigans", offer: "MIN 40% Off", img: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=300" },
+                ],
+                editorials: [
+                    { title: "AMBER HAZE", img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800" },
+                    { title: "MODERN MONOCHROME", img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800" },
+                ],
+                stickyStrip: [
+                    { label: "Jeans", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=200" },
+                    { label: "Sweatshirts", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200" },
+                    { label: "Jackets", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200" },
+                    { label: "Cardigans", img: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=200" },
+                    { label: "Pullovers", img: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=200" },
+                ]
+            },
+            girls: {
+                ticker: "LITTLE LAYERS, BIG PERSONALITY &nbsp;•&nbsp; NEW SEASON NEW VIBE &nbsp;•&nbsp; WINTER ESSENTIALS",
+                heroTag: "● FESTIVE & WINTER '24",
+                heroTitle: "Fall into<br>autumn style.",
+                heroSub: "BRIGHT LAYERS, LITTLE ESSENTIALS, HAPPY DAYS",
+                heroBtn: "EXPLORE THE EDIT →",
+                heroImg: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=800&q=80",
+                subcats: [
+                    { label: "All", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=200", slug: "all" },
+                    { label: "Winterwear", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200", slug: "girls-winterwear" },
+                    { label: "Twin Sets", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=200", slug: "girls-twin-sets" },
+                    { label: "Ethnic Wear", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=200", slug: "girls-ethnic-wear" },
+                    { label: "Frocks", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200", slug: "girls-frocks" },
+                ],
+                offerTiles: [
+                    { name: "Frocks", offer: "UP TO 75% Off", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=300" },
+                    { name: "Winter Jackets", offer: "MIN 40% Off", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=300" },
+                    { name: "Twin Sets", offer: "UNDER ₹699", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=300" },
+                    { name: "Ethnic Sets", offer: "UP TO 65% Off", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=300" },
+                    { name: "Sweaters", offer: "UNDER ₹599", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=300" },
+                    { name: "Footwear", offer: "MIN 30% Off", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300" },
+                ],
+                editorials: [],
+                stickyStrip: [
+                    { label: "Frocks", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=200" },
+                    { label: "Twin Sets", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=200" },
+                    { label: "Winterwear", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200" },
+                    { label: "Sweaters", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200" },
+                    { label: "Ethnic Sets", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=200" },
+                ]
+            },
+            boys: {
+                ticker: "LITTLE LAYERS, BIG PERSONALITY &nbsp;•&nbsp; NEW SEASON NEW VIBE &nbsp;•&nbsp; WINTER ESSENTIALS",
+                heroTag: "● AUTUMN WINTER '24",
+                heroTitle: "Fall into<br>autumn style.",
+                heroSub: "BRIGHT LAYERS, LITTLE ESSENTIALS, HAPPY DAYS",
+                heroBtn: "EXPLORE THE EDIT →",
+                heroImg: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=800&q=80",
+                subcats: [
+                    { label: "All", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200", slug: "all" },
+                    { label: "Winterwear", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200", slug: "boys-winterwear" },
+                    { label: "Shirts", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=200", slug: "boys-shirts" },
+                    { label: "T Shirts", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200", slug: "boys-t-shirts" },
+                    { label: "Twin Sets", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200", slug: "boys-twin-sets" },
+                ],
+                offerTiles: [
+                    { name: "Sweatshirts", offer: "UNDER ₹499", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=300" },
+                    { name: "Regular Jackets", offer: "UNDER ₹699", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=300" },
+                    { name: "Twin sets & Dungarees", offer: "UP TO 75% Off", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=300" },
+                    { name: "Shackets", offer: "UP TO 80% Off", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=300" },
+                    { name: "Jogger Sets", offer: "UP TO 80% Off", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=300" },
+                    { name: "Sweaters", offer: "UP TO 75% Off", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=300" },
+                ],
+                editorials: [],
+                stickyStrip: [
+                    { label: "Sweatshirts", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200" },
+                    { label: "Jackets", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200" },
+                    { label: "Joggers", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200" },
+                    { label: "Shackets", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200" },
+                    { label: "Twin Sets", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=200" },
+                ]
+            }
+        };
+
+        let currentMobileGender = 'men';
+        let currentSubcatFilter = 'all';
+        let previousMobileScrollPos = 0;
+
+        function toggleDesktopMobileMode() {
+            document.body.classList.toggle('force-mobile-view');
+            const isForced = document.body.classList.contains('force-mobile-view');
+            document.getElementById('dtModeIcon').textContent = isForced ? '💻' : '📱';
+            document.getElementById('dtModeText').textContent = isForced ? 'Return to Desktop View' : 'Preview Exact Mobile App (Video 1:1)';
+            showToast(isForced ? '📱 Switched to 1:1 Mobile App View!' : '💻 Returned to Desktop View');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileDarkDrawer(open) {
+            document.getElementById('mDarkDrawer')?.classList.toggle('open', open);
+        }
+
+        function switchMobileTab(tabName) {
+            document.querySelectorAll('.m-screen-view').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById('mScreen-' + tabName);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.m-bottom-tabs .m-btab').forEach(b => b.classList.remove('active'));
+            const btn = document.getElementById('mTabBtn-' + tabName);
+            if (btn) btn.classList.add('active');
+
+            if (tabName === 'offers') {
+                renderOffersLayerProducts();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showMobileSpinner(duration = 350) {
+            const sp = document.getElementById('mCenterSpinner');
+            if (sp) {
+                sp.classList.add('active');
+                setTimeout(() => sp.classList.remove('active'), duration);
+            }
+        }
+
+        // Gender Switcher matching Video 00:00, 00:48, 00:52, 00:54, 01:24
+        function switchMobileGender(gender) {
+            currentMobileGender = gender;
+            currentSubcatFilter = 'all';
+
+            // Active pill state
+            document.querySelectorAll('.m-gender-pill').forEach(b => b.classList.remove('active'));
+            document.getElementById('mGTab-' + gender)?.classList.add('active');
+
+            // Show center circular lime spinner
+            showMobileSpinner(320);
+
+            // Render subcategories, hero, ticker, offer grid, exclusives, sticky strip & products
+            renderMobileSubcats(gender);
+            renderMobileHero(gender);
+            renderMobileOfferGrid(gender);
+            renderMobileExclusives(gender);
+            renderMobileStickyStrip(gender);
+            renderMobileProducts(gender);
+
+            // Show age grid only for boys/girls
+            const ageGrid = document.getElementById('mAgeGridContainer');
+            if (ageGrid) {
+                ageGrid.style.display = (gender === 'boys' || gender === 'girls') ? 'block' : 'none';
+            }
+        }
+
+        function renderMobileSubcats(gender) {
+            const data = GENDER_DATA[gender] || GENDER_DATA.men;
+            const container = document.getElementById('mSubcatsRow');
+            if (!container) return;
+
+            container.innerHTML = data.subcats.map((sc, idx) => `
+                <div class="m-subcat-item ${idx === 0 ? 'active' : ''}" onclick="selectSubcatChip(this, '${sc.slug}')">
+                    <div class="m-subcat-thumb">
+                        <img src="${sc.img}" alt="${sc.label}" loading="lazy">
+                    </div>
+                    <span class="m-subcat-label">${sc.label}</span>
+                </div>
+            `).join('');
+        }
+
+        function selectSubcatChip(el, slug) {
+            document.querySelectorAll('#mSubcatsRow .m-subcat-item').forEach(i => i.classList.remove('active'));
+            el.classList.add('active');
+            filterSubcategory(slug);
+        }
+
+        function filterSubcategory(slug) {
+            currentSubcatFilter = slug;
+            showMobileSpinner(280);
+            renderMobileProducts(currentMobileGender, slug);
+        }
+
+        function renderMobileHero(gender) {
+            const data = GENDER_DATA[gender] || GENDER_DATA.men;
+            const heroEl = document.getElementById('mHeroContainer');
+            const tickerEl = document.getElementById('mLimeTicker');
+            if (!heroEl) return;
+
+            heroEl.innerHTML = `
+                <div class="m-hero-box">
+                    <img src="${data.heroImg}" alt="${data.heroTitle}" loading="eager">
+                    <div class="m-hero-gradient">
+                        <span class="m-hero-tag">${data.heroTag}</span>
+                        <div class="m-hero-title">${data.heroTitle}</div>
+                        <div class="m-hero-sub">${data.heroSub}</div>
+                        <button type="button" class="m-hero-btn" onclick="showToast('🛍️ Exploring ${data.heroTag}')">${data.heroBtn}</button>
+                    </div>
+                </div>
+            `;
+
+            if (tickerEl) {
+                tickerEl.innerHTML = data.ticker;
+            }
+        }
+
+        function renderMobileOfferGrid(gender) {
+            const data = GENDER_DATA[gender] || GENDER_DATA.men;
+            const grid = document.getElementById('mCatGrid3');
+            if (!grid) return;
+
+            grid.innerHTML = data.offerTiles.map(t => `
+                <div class="m-cg-card" onclick="handleMobileSearch('${t.name}')">
+                    <div class="m-cg-img"><img src="${t.img}" alt="${t.name}" loading="lazy"></div>
+                    <span class="m-cg-name">${t.name}</span>
+                    <span class="m-cg-offer">${t.offer}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderMobileExclusives(gender) {
+            const data = GENDER_DATA[gender] || GENDER_DATA.men;
+            const container = document.getElementById('mExclusiveSection');
+            if (!container) return;
+
+            container.innerHTML = data.editorials.map(ed => `
+                <div class="m-editorial-card" onclick="handleMobileSearch('${ed.title}')">
+                    <img src="${ed.img}" alt="${ed.title}" loading="lazy">
+                    <div class="m-editorial-overlay">
+                        <h4>${ed.title}</h4>
+                        <span class="m-editorial-btn">SHOP NOW ❯</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderMobileStickyStrip(gender) {
+            const data = GENDER_DATA[gender] || GENDER_DATA.men;
+            const strip = document.getElementById('mStickyCatStrip');
+            if (!strip) return;
+
+            strip.innerHTML = data.stickyStrip.map(s => `
+                <div class="m-sq-cat" onclick="handleMobileSearch('${s.label}')">
+                    <div class="m-sq-cat-img"><img src="${s.img}" alt="${s.label}" loading="lazy"></div>
+                    <span>${s.label}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderMobileProducts(gender, filterSlug = 'all') {
+            const grid = document.getElementById('mProdGrid2');
+            if (!grid) return;
+
+            // Render shimmer skeleton cards first (Video 00:14, 00:20, 00:27)
+            grid.innerHTML = `
+                <div class="m-skeleton-card"><div class="m-skeleton-box"></div><div class="m-skeleton-line"></div><div class="m-skeleton-line short"></div></div>
+                <div class="m-skeleton-card"><div class="m-skeleton-box"></div><div class="m-skeleton-line"></div><div class="m-skeleton-line short"></div></div>
+                <div class="m-skeleton-card"><div class="m-skeleton-box"></div><div class="m-skeleton-line"></div><div class="m-skeleton-line short"></div></div>
+                <div class="m-skeleton-card"><div class="m-skeleton-box"></div><div class="m-skeleton-line"></div><div class="m-skeleton-line short"></div></div>
+            `;
+
+            setTimeout(() => {
+                let allItems = Object.values(CATALOG);
+                let targetSeg = (gender === 'boys' || gender === 'girls') ? 'kids' : gender;
+
+                let filtered = allItems.filter(p => {
+                    if (targetSeg === 'kids') {
+                        return p.segment === 'kids';
+                    }
+                    return p.segment === targetSeg;
+                });
+
+                if (filtered.length < 6) {
+                    // Fallback pad with all products so user can scroll indefinitely like in the video
+                    filtered = filtered.concat(allItems);
+                }
+
+                grid.innerHTML = filtered.map(p => {
+                    const bestPrice = Math.max(199, Math.round(p.price * 0.89));
+                    const isLiked = wishlist.includes(p.id);
+                    const isAmber = (p.rating || 4.2) < 4.0;
+
+                    return `
+                        <div class="m-prod-card" onclick="openMobilePdp(${p.id})">
+                            <div class="m-prod-imgbox">
+                                <img src="${p.image}" alt="${p.title}" loading="lazy">
+                                <span class="m-rating-badge ${isAmber ? 'amber' : ''}">★ ${Number(p.rating || 4.2).toFixed(1)}</span>
+                            </div>
+                            <div class="m-prod-title-row">
+                                <span class="m-prod-name">${p.title}</span>
+                                <button type="button" class="m-heart-btn ${isLiked ? 'liked' : ''}" onclick="event.stopPropagation();toggleWishlist(${p.id});this.classList.toggle('liked');this.textContent = this.classList.contains('liked') ? '❤️' : '♡';" style="background:none;border:none;font-size:18px;cursor:pointer;padding:0;">
+                                    ${isLiked ? '❤️' : '♡'}
+                                </button>
+                            </div>
+                            <div class="m-prod-price-row">
+                                <b>₹${p.price}</b>
+                                <del>₹${p.mrp}</del>
+                                <span class="m-disc">${p.discount_percent}% off</span>
+                            </div>
+                            <div class="m-best-price-row">
+                                <span class="m-bp-icon">%</span>
+                                <span>Best Price ₹ ${bestPrice}</span>
+                            </div>
+                            <div class="m-color-dots">
+                                <span class="m-cdot active" style="background:#1F2937;"></span>
+                                <span class="m-cdot" style="background:#9CA3AF;"></span>
+                                <span class="m-cdot" style="background:#1E3A8A;"></span>
+                                <span class="m-cdot" style="background:#78350F;"></span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }, 180);
+        }
+
+        function renderOffersLayerProducts() {
+            const container = document.getElementById('mOfferLayerProducts');
+            if (!container) return;
+            const prods = Object.values(CATALOG).slice(0, 3);
+            container.innerHTML = prods.map(p => `
+                <div onclick="openMobilePdp(${p.id})" style="border-radius:8px;overflow:hidden;height:130px;cursor:pointer;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.08);">
+                    <img src="${p.image}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+            `).join('');
+        }
+
+        function switchMobileCatTab(tab, el) {
+            document.querySelectorAll('#mScreen-categories button').forEach(b => {
+                b.style.fontWeight = '500';
+                b.style.color = '#4B5563';
+                b.style.borderBottomColor = 'transparent';
+            });
+            el.style.fontWeight = '800';
+            el.style.color = '#111';
+            el.style.borderBottomColor = '#111';
+            showMobileSpinner(220);
+        }
+
+        function handleMobileSearch(term) {
+            if (!term) return;
+            switchMobileTab('home');
+            showMobileSpinner(250);
+
+            const grid = document.getElementById('mProdGrid2');
+            if (!grid) return;
+
+            const q = term.toLowerCase().trim();
+            const matched = Object.values(CATALOG).filter(p =>
+                p.title.toLowerCase().includes(q) ||
+                p.brand.toLowerCase().includes(q) ||
+                (p.description && p.description.toLowerCase().includes(q))
+            );
+
+            if (matched.length === 0) {
+                grid.innerHTML = `<div style="grid-column:span 2;text-align:center;padding:32px 14px;color:#6B7280;">No products found for "${term}". Showing popular items:</div>`;
+                setTimeout(() => renderMobileProducts(currentMobileGender), 400);
+            } else {
+                grid.innerHTML = matched.map(p => {
+                    const bestPrice = Math.max(199, Math.round(p.price * 0.89));
+                    return `
+                        <div class="m-prod-card" onclick="openMobilePdp(${p.id})">
+                            <div class="m-prod-imgbox">
+                                <img src="${p.image}" alt="${p.title}" loading="lazy">
+                                <span class="m-rating-badge">★ ${Number(p.rating || 4.2).toFixed(1)}</span>
+                            </div>
+                            <div class="m-prod-title-row">
+                                <span class="m-prod-name">${p.title}</span>
+                                <button type="button" onclick="event.stopPropagation();toggleWishlist(${p.id})" style="background:none;border:none;font-size:18px;">♡</button>
+                            </div>
+                            <div class="m-prod-price-row">
+                                <b>₹${p.price}</b> <del>₹${p.mrp}</del> <span class="m-disc">${p.discount_percent}% off</span>
+                            </div>
+                            <div class="m-best-price-row">
+                                <span class="m-bp-icon">%</span>
+                                <span>Best Price ₹ ${bestPrice}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // Google Phone Number Selector Bottom Sheet (Video 01:05 - 01:10)
+        function openGooglePhoneSheet() {
+            document.getElementById('mGooglePhoneSheet')?.classList.add('open');
+        }
+
+        function closeGooglePhoneSheet() {
+            document.getElementById('mGooglePhoneSheet')?.classList.remove('open');
+        }
+
+        function selectGooglePhone(phone) {
+            closeGooglePhoneSheet();
+            const cleanPhone = phone.replace(/\D/g, '');
+            document.getElementById('mSignInPhone').value = cleanPhone.slice(-10);
+            document.getElementById('mNextSignBtn').style.background = '#84CC16';
+            document.getElementById('mNextSignBtn').style.color = '#111827';
+
+            loggedInUser = { name: 'Simran VIP', phone: cleanPhone };
+            localStorage.setItem('lr_user', JSON.stringify(loggedInUser));
+            syncUserHeader();
+
+            document.getElementById('mDrawerWelcome').textContent = 'HI, SIMRAN VIP';
+            document.getElementById('mDrawerSignBtn').textContent = `${phone} ✓`;
+
+            showToast(`✅ Verified with Google SIM: ${phone}`);
+            setTimeout(() => switchMobileTab('home'), 300);
+        }
+
+        function handleMobileAppSignIn(e) {
+            e.preventDefault();
+            const phone = document.getElementById('mSignInPhone').value.trim();
+            if (phone.length < 10) {
+                showToast('⚠️ Please enter a 10-digit mobile number');
+                return;
+            }
+
+            loggedInUser = { name: 'LimeRoad Shopper', phone };
+            localStorage.setItem('lr_user', JSON.stringify(loggedInUser));
+            syncUserHeader();
+
+            document.getElementById('mDrawerWelcome').textContent = `HI, +91 ${phone}`;
+            document.getElementById('mDrawerSignBtn').textContent = 'Verified Account ✓';
+            showToast(`✅ Welcome to LimeRoad! Signed in with +91 ${phone}`);
+            switchMobileTab('home');
+        }
+
+        function quickTruecallerLogin() {
+            selectGooglePhone('+919382559266');
+            showToast('✅ Signed in via Truecaller One Tap!');
+        }
+
+        // Exact Mobile Product Detail Screen (Video 02:09 - 02:26)
+        function openMobilePdp(productId) {
+            previousMobileScrollPos = window.scrollY || window.pageYOffset;
+            const p = CATALOG[productId];
+            if (!p) return;
+
+            const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ['26', '28', '30', '32', '34', '36', '38'];
+            activePdpSize = sizes[0];
+            activePdpColor = (Array.isArray(p.colors) && p.colors[0]) ? p.colors[0] : 'Black';
+            const goldPrice = Math.max(199, Math.round(p.price * 0.89));
+            const allProds = Object.values(CATALOG);
+
+            const pairHtml = allProds.slice(0, 4).map(item => `
+                <div onclick="openMobilePdp(${item.id})" style="width:68px;height:84px;border-radius:6px;overflow:hidden;border:1px solid #E5E7EB;flex-shrink:0;cursor:pointer;">
+                    <img src="${item.image}" alt="" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+            `).join('');
+
+            const similarHtml = allProds.slice(0, 4).map(item => `
+                <div class="m-prod-card" onclick="openMobilePdp(${item.id})">
+                    <div class="m-prod-imgbox" style="height:210px;">
+                        <img src="${item.image}" alt="">
+                        <span class="m-rating-badge">★ ${Number(item.rating || 4.2).toFixed(1)}</span>
+                    </div>
+                    <div class="m-prod-price-row" style="margin-top:6px;">
+                        <b>₹${item.price}</b> <del>₹${item.mrp}</del> <span class="m-disc">${item.discount_percent}% off</span>
+                    </div>
+                </div>
+            `).join('');
+
+            // Skeleton display for 200ms before PDP resolves (Video 02:09)
+            document.getElementById('mPdpContainer').innerHTML = `
+                <div style="padding:16px;">
+                    <div class="m-skeleton-box" style="height:420px;border-radius:12px;"></div>
+                    <div class="m-skeleton-line" style="height:20px;margin-top:14px;"></div>
+                    <div class="m-skeleton-line short" style="height:16px;"></div>
+                </div>
+            `;
+            switchMobileTab('pdp');
+
+            setTimeout(() => {
+                document.getElementById('mPdpContainer').innerHTML = `
+                    <!-- Sticky Topbar -->
+                    <div class="m-topbar">
+                        <div class="m-topbar-left" style="min-width:0;flex:1;">
+                            <button type="button" class="m-MenuBtn" onclick="returnFromPdp()" style="font-size:24px;line-height:1;padding:2px 8px;">‹</button>
+                            <b style="font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.title}</b>
+                        </div>
+                        <div class="m-topbar-right">
+                            <button type="button" class="m-icon-btn" onclick="switchMobileTab('categories')">🔍</button>
+                            <button type="button" class="m-icon-btn" onclick="openWishlistSheet()">♡</button>
+                            <button type="button" class="m-icon-btn" onclick="openCartSheet()">🛍️</button>
+                        </div>
+                    </div>
+
+                    <!-- Hero Product Photo with Carousel Dots & [View Similar] Button (Video 02:09 - 02:11) -->
+                    <div style="position:relative;width:100%;height:430px;background:#F3F4F6;">
+                        <img src="${p.image}" alt="${p.title}" style="width:100%;height:100%;object-fit:cover;">
+                        <div style="position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;">
+                            <span style="width:7px;height:7px;border-radius:50%;background:#84CC16;"></span>
+                            <span style="width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.65);"></span>
+                            <span style="width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.65);"></span>
+                        </div>
+                        <button type="button" onclick="document.getElementById('mSimilarSec')?.scrollIntoView({behavior:'smooth'})"
+                                style="position:absolute;bottom:12px;right:12px;background:rgba(255,255,255,0.95);border:1px solid #D1D5DB;border-radius:18px;padding:5px 12px;font-size:11.5px;font-weight:700;display:flex;align-items:center;gap:5px;box-shadow:0 2px 6px rgba(0,0,0,0.12);cursor:pointer;">
+                            ❐ View Similar
+                        </button>
+                    </div>
+
+                    <!-- Floating Blue Call For Help / কল করুন Button (Video 02:11 - 02:25) -->
+                    <div class="m-call-help-btn" onclick="showToast('📞 Connecting to LimeRoad Fashion Concierge: +91 124-6633000')">
+                        <span style="background:#fff;border:1px solid #E5E7EB;padding:5px 10px;border-radius:14px;font-size:11px;font-weight:700;color:#1D4ED8;box-shadow:0 2px 8px rgba(0,0,0,0.1);">Call for help</span>
+                        <span style="width:42px;height:42px;border-radius:50%;background:#2563EB;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 12px rgba(37,99,235,0.4);">📞</span>
+                    </div>
+
+                    <!-- Brand & Title + Heart & Share (Video 02:11) -->
+                    <div style="padding:12px 14px;border-bottom:1px solid #F3F4F6;">
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                            <div style="font-size:14px;color:#374151;line-height:1.35;">
+                                <b style="color:#111;">${p.brand}</b> &nbsp;•&nbsp; ${p.title}
+                            </div>
+                            <div style="display:flex;gap:14px;flex-shrink:0;">
+                                <button type="button" onclick="toggleWishlist(${p.id})" style="background:none;border:none;font-size:20px;cursor:pointer;">♡</button>
+                                <button type="button" onclick="shareOnWhatsApp('Shop ${p.title} on LimeRoad!')" style="background:none;border:none;font-size:19px;cursor:pointer;">⊶</button>
+                            </div>
+                        </div>
+
+                        <!-- Pair With Row (Video 02:11 - 02:12) -->
+                        <div style="margin-top:12px;">
+                            <b style="font-size:13px;color:#111;display:block;margin-bottom:8px;">Pair With</b>
+                            <div style="display:flex;gap:8px;overflow-x:auto;">${pairHtml}</div>
+                        </div>
+
+                        <!-- Price & Gold Price Pill (Video 02:12) -->
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid #F3F4F6;">
+                            <div>
+                                <div style="font-size:18px;font-weight:900;color:#111;">₹ ${p.price} <span style="font-size:13px;color:#9CA3AF;font-weight:400;">ⓘ</span></div>
+                                <div style="font-size:11px;color:#6B7280;">MRP inclusive of all taxes</div>
+                            </div>
+                            <div style="background:#FEF9C3;color:#A16207;padding:6px 12px;border-radius:6px;font-size:12.5px;font-weight:800;">
+                                Get Gold Price ₹${goldPrice}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Applicable Offers Horizontal Cards (Video 02:12 - 02:13) -->
+                    <div style="padding:14px;border-bottom:6px solid #F3F4F6;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                            <b style="font-size:14px;color:#111;">Applicable Offers</b>
+                            <span style="font-size:12px;color:#6B7280;text-decoration:underline;cursor:pointer;" onclick="showToast('Extra 15% off on Prepaid Orders')">View Details</span>
+                        </div>
+                        <div style="display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;">
+                            <div style="min-width:210px;border:1px solid #E5E7EB;border-radius:8px;padding:10px 12px;background:linear-gradient(90deg,#EFF6FF 24%,#FFFFFF 24%);display:flex;align-items:center;gap:12px;">
+                                <b style="font-family:Georgia,serif;font-size:20px;color:#93C5FD;">LR</b>
+                                <div style="flex:1;">
+                                    <b style="font-size:13px;display:block;">₹ 200 OFF</b>
+                                    <span style="font-size:11px;font-weight:700;color:#374151;">PREPAID15</span>
+                                    <p style="font-size:10px;color:#6B7280;margin:2px 0 6px;">Extra 15% off on orders above ₹999.</p>
+                                    <button type="button" onclick="appliedCoupon='PREPAID15';showToast('🎉 Copied PREPAID15')" style="width:100%;padding:4px;border:1px solid #D1D5DB;background:#fff;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;">Copy</button>
+                                </div>
+                            </div>
+                            <div style="min-width:210px;border:1px solid #E5E7EB;border-radius:8px;padding:10px 12px;background:linear-gradient(90deg,#EFF6FF 24%,#FFFFFF 24%);display:flex;align-items:center;gap:12px;">
+                                <b style="font-family:Georgia,serif;font-size:20px;color:#93C5FD;">LR</b>
+                                <div style="flex:1;">
+                                    <b style="font-size:13px;display:block;">₹ 135 OFF</b>
+                                    <span style="font-size:11px;font-weight:700;color:#374151;">LRNEW200</span>
+                                    <p style="font-size:10px;color:#6B7280;margin:2px 0 6px;">Extra discount on orders above ₹599.</p>
+                                    <button type="button" onclick="appliedCoupon='LRNEW200';showToast('🎉 Copied LRNEW200')" style="width:100%;padding:4px;border:1px solid #D1D5DB;background:#fff;border-radius:4px;font-size:11px;font-weight:700;cursor:pointer;">Copy</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Select Size (Video 02:13) -->
+                    <div style="padding:14px;border-bottom:6px solid #F3F4F6;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                            <b style="font-size:14px;color:#111;">Select Size</b>
+                            <span style="font-size:12px;color:#6B7280;text-decoration:underline;cursor:pointer;" onclick="showToast('Size Guide: Standard Indian Sizing')">Size Guide</span>
+                        </div>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;" id="mPdpSizeList">
+                            ${sizes.map((s, i) => `
+                                <button type="button" onclick="activePdpSize='${s}';document.querySelectorAll('#mPdpSizeList button').forEach(b=>b.style.borderColor='#D1D5DB');this.style.borderColor='#84CC16';"
+                                        style="min-width:52px;height:36px;border-radius:8px;border:1.5px solid ${i===0?'#84CC16':'#D1D5DB'};background:#fff;font-size:13px;font-weight:600;color:#374151;cursor:pointer;">
+                                    ${s}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Check Delivery Date & 3 Trust Badges (Video 02:13 - 02:14) -->
+                    <div style="padding:14px;border-bottom:6px solid #F3F4F6;">
+                        <b style="font-size:14px;color:#111;display:block;margin-bottom:10px;">Check Delivery Date</b>
+                        <div style="display:flex;border:1px solid #E5E7EB;border-radius:6px;overflow:hidden;margin-bottom:14px;">
+                            <input type="text" id="mPinInput" placeholder="eg: 400053" maxlength="6" style="flex:1;padding:10px 12px;border:none;outline:none;font-size:13px;">
+                            <button type="button" onclick="showToast('✅ Express Delivery available in 2-4 days!')" style="padding:0 16px;border:none;background:#F9FAFB;color:#374151;font-weight:700;font-size:13px;cursor:pointer;">Check</button>
+                        </div>
+                        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
+                            <div style="padding:8px 4px;border-right:1px solid #F3F4F6;">
+                                <div style="font-size:20px;">🚚</div>
+                                <span style="font-size:11px;color:#4B5563;display:block;margin-top:4px;">Free Delivery<br>available</span>
+                            </div>
+                            <div style="padding:8px 4px;border-right:1px solid #F3F4F6;">
+                                <div style="font-size:20px;">🪙</div>
+                                <span style="font-size:11px;color:#4B5563;display:block;margin-top:4px;">Cash on Delivery<br>available</span>
+                            </div>
+                            <div style="padding:8px 4px;">
+                                <div style="font-size:20px;">🔄</div>
+                                <span style="font-size:11px;color:#4B5563;display:block;margin-top:4px;">Easy Exchange/<br>Return within 7 Days</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Highlights Accordion (Video 02:14 - 02:15) -->
+                    <div style="padding:14px;border-bottom:6px solid #F3F4F6;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                            <b style="font-size:14px;color:#111;">📦 Product Highlights</b>
+                            <span>⌃</span>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px;">
+                            <div><span style="color:#9CA3AF;font-size:11.5px;display:block;">material</span><b>${p.specs?.material || 'Denim Cotton Stretch'}</b></div>
+                            <div><span style="color:#9CA3AF;font-size:11.5px;display:block;">length</span><b>${p.specs?.length || 'Ankle length'}</b></div>
+                            <div><span style="color:#9CA3AF;font-size:11.5px;display:block;">waist rise</span><b>${p.specs?.['waist rise'] || 'High Rise'}</b></div>
+                            <div><span style="color:#9CA3AF;font-size:11.5px;display:block;">fit</span><b>${p.specs?.fit || 'Skinny fit'}</b></div>
+                            <div><span style="color:#9CA3AF;font-size:11.5px;display:block;">color</span><b>${activePdpColor}</b></div>
+                            <div><span style="color:#9CA3AF;font-size:11.5px;display:block;">brand name</span><b>${p.brand}</b></div>
+                        </div>
+                    </div>
+
+                    <!-- Trending Similar Styles (Video 02:15 - 02:17) -->
+                    <div style="padding:14px;" id="mSimilarSec">
+                        <b style="font-size:14px;color:#111;display:block;margin-bottom:10px;">Trending Similar Styles</b>
+                        <div class="m-prod-grid-2" style="padding:0;">${similarHtml}</div>
+                    </div>
+
+                    <!-- Sticky Bottom Bar: Add to Cart + Buy Now (Video 02:11 - 02:25) -->
+                    <div class="m-pdp-sticky-bar" style="position:fixed;bottom:60px;left:0;right:0;background:#FFFFFF;padding:10px 14px;border-top:1px solid #E5E7EB;display:grid;grid-template-columns:1fr 1fr;gap:10px;z-index:440;">
+                        <button type="button" onclick="quickAddToCart(${p.id})"
+                                style="padding:12px;border-radius:6px;border:1px solid #9CA3AF;background:#FFFFFF;color:#111827;font-size:14px;font-weight:700;cursor:pointer;">
+                            Add to Cart
+                        </button>
+                        <button type="button" onclick="openMobileSizeSheet(${p.id})"
+                                style="padding:12px;border-radius:6px;border:none;background:#84CC16;color:#FFFFFF;font-size:14px;font-weight:700;cursor:pointer;">
+                            Buy Now
+                        </button>
+                    </div>
+
+                    <!-- Slide-Up Select Size Bottom Sheet on Buy Now (Video 02:23 - 02:24) -->
+                    <div id="mSizeBottomSheet" onclick="this.style.display='none'" style="position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:900;display:none;align-items:flex-end;">
+                        <div onclick="event.stopPropagation()" style="width:100%;background:#fff;border-radius:18px 18px 0 0;padding:20px 16px;animation:mSlideUpSheet 0.25s ease;">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                                <b style="font-size:15px;color:#111;">Select Size</b>
+                                <span style="font-size:12px;color:#6B7280;text-decoration:underline;">Size Guide</span>
+                            </div>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+                                ${sizes.map((s, i) => `
+                                    <button type="button" onclick="activePdpSize='${s}';this.parentElement.querySelectorAll('button').forEach(b=>b.style.borderColor='#D1D5DB');this.style.borderColor='#84CC16';"
+                                            style="min-width:52px;height:36px;border-radius:8px;border:1.5px solid ${i===0?'#84CC16':'#D1D5DB'};background:#fff;font-size:13px;font-weight:600;cursor:pointer;">
+                                        ${s}
+                                    </button>
+                                `).join('')}
+                            </div>
+                            <div style="margin-bottom:16px;">
+                                <span style="font-size:11.5px;color:#6B7280;display:block;">Price</span>
+                                <b style="font-size:16px;color:#111;">₹${p.price}</b> <del style="font-size:13px;color:#9CA3AF;">₹${p.mrp}</del> <span style="font-size:13px;color:#65A30D;font-weight:700;">(${p.discount_percent}% Off)</span>
+                            </div>
+                            <button type="button" onclick="document.getElementById('mSizeBottomSheet').style.display='none';addPdpToCart(${p.id}, true);"
+                                    style="width:100%;padding:13px;border:none;border-radius:6px;background:#84CC16;color:#FFFFFF;font-size:15px;font-weight:700;cursor:pointer;">
+                                Buy Now
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }, 180);
+        }
+
+        function returnFromPdp() {
+            switchMobileTab('home');
+            window.scrollTo({ top: previousMobileScrollPos, behavior: 'auto' });
+        }
+
+        function openMobileSizeSheet(productId) {
+            const sheet = document.getElementById('mSizeBottomSheet');
+            if (sheet) sheet.style.display = 'flex';
+        }
+
+        // Hardware Back Button integration for Android APK WebView
+        window.handleAndroidBack = function() {
+            const sizeSheet = document.getElementById('mSizeBottomSheet');
+            if (sizeSheet && sizeSheet.style.display === 'flex') {
+                sizeSheet.style.display = 'none';
+                return "true";
+            }
+            const googleSheet = document.getElementById('mGooglePhoneSheet');
+            if (googleSheet && googleSheet.classList.contains('open')) {
+                closeGooglePhoneSheet();
+                return "true";
+            }
+            const drawer = document.getElementById('mDarkDrawer');
+            if (drawer && drawer.classList.contains('open')) {
+                toggleMobileDarkDrawer(false);
+                return "true";
+            }
+            const pdpScreen = document.getElementById('mScreen-pdp');
+            if (pdpScreen && pdpScreen.classList.contains('active')) {
+                returnFromPdp();
+                return "true";
+            }
+            const activeScreen = document.querySelector('.m-screen-view.active');
+            if (activeScreen && activeScreen.id !== 'mScreen-home') {
+                switchMobileTab('home');
+                return "true";
+            }
+            return "false";
+        };
+
+        // Initialize Home view matching Men (Default from Video 00:00)
+        switchMobileGender('men');
+
+        // Infinite Scroll with Shimmer Skeleton Loaders (Video 00:14, 00:20, 00:27)
+        let isFetchingMore = false;
+        window.addEventListener('scroll', () => {
+            const homeView = document.getElementById('mScreen-home');
+            if (!homeView || !homeView.classList.contains('active')) return;
+
+            const scrollY = window.scrollY || window.pageYOffset;
+            const docHeight = document.documentElement.scrollHeight;
+            const winHeight = window.innerHeight;
+
+            if (scrollY + winHeight >= docHeight - 200 && !isFetchingMore) {
+                isFetchingMore = true;
+                const grid = document.getElementById('mProdGrid2');
+                if (grid) {
+                    const skel = document.createElement('div');
+                    skel.id = 'tempSkel';
+                    skel.className = 'm-prod-grid-2';
+                    skel.style.padding = '0';
+                    skel.style.gridColumn = 'span 2';
+                    skel.innerHTML = `
+                        <div class="m-skeleton-card"><div class="m-skeleton-box"></div><div class="m-skeleton-line"></div></div>
+                        <div class="m-skeleton-card"><div class="m-skeleton-box"></div><div class="m-skeleton-line"></div></div>
+                    `;
+                    grid.appendChild(skel);
+
+                    setTimeout(() => {
+                        skel.remove();
+                        const allProds = Object.values(CATALOG);
+                        const moreCards = allProds.slice(0, 4).map(p => {
+                            const bestPrice = Math.max(199, Math.round(p.price * 0.89));
+                            return `
+                                <div class="m-prod-card" onclick="openMobilePdp(${p.id})">
+                                    <div class="m-prod-imgbox">
+                                        <img src="${p.image}" alt="${p.title}" loading="lazy">
+                                        <span class="m-rating-badge">★ ${Number(p.rating || 4.2).toFixed(1)}</span>
+                                    </div>
+                                    <div class="m-prod-title-row">
+                                        <span class="m-prod-name">${p.title}</span>
+                                        <button type="button" onclick="event.stopPropagation();toggleWishlist(${p.id})" style="background:none;border:none;font-size:18px;">♡</button>
+                                    </div>
+                                    <div class="m-prod-price-row">
+                                        <b>₹${p.price}</b> <del>₹${p.mrp}</del> <span class="m-disc">${p.discount_percent}% off</span>
+                                    </div>
+                                    <div class="m-best-price-row">
+                                        <span class="m-bp-icon">%</span>
+                                        <span>Best Price ₹ ${bestPrice}</span>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('');
+                        grid.insertAdjacentHTML('beforeend', moreCards);
+                        isFetchingMore = false;
+                    }, 500);
+                }
+            }
+        });
+
+        // Update Nav Cart Badge count
+        function syncMobileBadges() {
+            const totalQty = cart.reduce((s, i) => s + i.quantity, 0);
+            const badge = document.getElementById('mNavCartBadge');
+            if (badge) {
+                badge.textContent = totalQty;
+                badge.style.display = totalQty > 0 ? 'inline-block' : 'none';
+            }
+            const wishEl = document.getElementById('mWishBadge');
+            if (wishEl) {
+                wishEl.textContent = wishlist.length;
+            }
+        }
+        setInterval(syncMobileBadges, 800);
+
+        (function initMegaMenuHover() {
+            const megaItems = document.querySelectorAll('.lr-nav-item.has-mega');
+            const noMegaItems = document.querySelectorAll('.lr-nav-item.no-mega, .lr-brand-logo, .lr-header-right');
+            const dimmer = document.getElementById('megaPageDimmer');
+            let closeTimer = null;
+
+            function closeAllMegaMenus() {
+                clearTimeout(closeTimer);
+                megaItems.forEach(item => item.classList.remove('mega-open'));
+                dimmer?.classList.remove('active');
+            }
+
+            megaItems.forEach(item => {
+                item.addEventListener('mouseenter', () => {
+                    clearTimeout(closeTimer);
+                    megaItems.forEach(other => {
+                        if (other !== item) other.classList.remove('mega-open');
+                    });
+                    item.classList.add('mega-open');
+                    dimmer?.classList.add('active');
+                });
+
+                item.addEventListener('mouseleave', () => {
+                    closeTimer = setTimeout(() => {
+                        item.classList.remove('mega-open');
+                        if (!document.querySelector('.lr-nav-item.mega-open')) {
+                            dimmer?.classList.remove('active');
+                        }
+                    }, 60);
+                });
+            });
+
+            // Moving mouse onto the blank dimmed display or other header items closes Mega Menu immediately
+            dimmer?.addEventListener('mouseenter', closeAllMegaMenus);
+            dimmer?.addEventListener('mousemove', closeAllMegaMenus);
+            dimmer?.addEventListener('click', closeAllMegaMenus);
+            noMegaItems.forEach(el => el.addEventListener('mouseenter', closeAllMegaMenus));
+        })();
+    </script>
+</body>
+</html>
