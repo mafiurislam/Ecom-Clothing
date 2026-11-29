@@ -18,67 +18,67 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $settings = [
-            'site_name' => 'LimeRoad',
-            'site_sub_badge' => 'BY V-MART',
-            'site_tagline' => 'India\'s #1 Scrapbook & Fashion Discovery Destination',
+            'site_name' => 'এমডিএক্স ফ্যাশন',
+            'site_sub_badge' => 'একটি ভি-মার্ট রিটেইল শপ',
+            'site_tagline' => 'আপনার পছন্দের বিশ্বস্ত অনলাইন ফ্যাশন শপ',
             'primary_color' => '#D3145A',
             'accent_color' => '#84CC16',
             'bg_color' => '#EEEEEE',
             'promo_bar_enabled' => '0',
-            'promo_bar_text' => '15% OFF on prepaid orders | Code: PREPAID15',
+            'promo_bar_text' => 'প্রিপেইড অর্ডারে ১৫% ছাড় | কোড: PREPAID15',
             'promo_bar_code' => 'PREPAID15',
             'free_shipping_threshold' => '499',
             'delivery_charge' => '49',
             'support_phone' => '+91 98833 98842',
-            'support_email' => 'customercare@limeroad.com',
+            'support_email' => 'ska903138@gmail.com',
             'whatsapp_number' => '919883398842',
-            'footer_about' => 'LimeRoad is India\'s most loved fashion discovery & social scrapbook shopping destination for Women, Men, Kids & Home.',
-            'copyright_text' => '© 2026 LimeRoad.com (V-Mart Retail Ltd). All Rights Reserved.',
-            'apk_download_url' => '/download/LimeRoad.apk',
+            'footer_about' => 'এমডিএক্স ফ্যাশন হল ভারতের অন্যতম জনপ্রিয় ফ্যাশন ও স্ক্র্যাপবুক শপিং প্ল্যাটফর্ম। মহিলা, পুরুষ, বাচ্চা ও হোম ডেকরের সেরা কালেকশন।',
+            'copyright_text' => '© ২০২৬ এমডিএক্স ফ্যাশন। সর্বস্বত্ব সংরক্ষিত।',
+            'apk_download_url' => '/download/MDX_Fashion.apk',
         ];
 
         foreach ($settings as $key => $val) {
             SiteSetting::setKey($key, $val);
         }
 
-        // 1. Seed the Exact 14 Circular Bubble Categories from Screenshot 1 & 7 + Men/Kids/Home
+        // 1. Seed the Exact 14 Circular Bubble Categories from Screenshot 1 & 7 + Men/Kids/Home (Full Bengali)
         $categoriesData = [
-            ['name' => 'WINTER', 'slug' => 'women-winter', 'segment' => 'women', 'badge' => null, 'sort_order' => 1, 'image' => 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'SWEATSHIRTS', 'slug' => 'women-sweatshirts', 'segment' => 'women', 'badge' => null, 'sort_order' => 2, 'image' => 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'SAREES', 'slug' => 'women-sarees', 'segment' => 'women', 'badge' => null, 'sort_order' => 3, 'image' => 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'ETHNIC SETS', 'slug' => 'women-ethnic-sets', 'segment' => 'women', 'badge' => null, 'sort_order' => 4, 'image' => 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'DRESSES', 'slug' => 'women-dresses', 'segment' => 'women', 'badge' => null, 'sort_order' => 5, 'image' => 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'KURTAS', 'slug' => 'women-kurtas', 'segment' => 'women', 'badge' => null, 'sort_order' => 6, 'image' => 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'JACKETS', 'slug' => 'women-jackets', 'segment' => 'women', 'badge' => null, 'sort_order' => 7, 'image' => 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'TOPS', 'slug' => 'women-tops', 'segment' => 'women', 'badge' => null, 'sort_order' => 8, 'image' => 'https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'CO ORD SETS', 'slug' => 'women-coord-sets', 'segment' => 'women', 'badge' => null, 'sort_order' => 9, 'image' => 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'BOTTOMS', 'slug' => 'women-bottoms', 'segment' => 'women', 'badge' => null, 'sort_order' => 10, 'image' => 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'SUITS', 'slug' => 'women-suits', 'segment' => 'women', 'badge' => null, 'sort_order' => 11, 'image' => 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'LINGERIE', 'slug' => 'women-lingerie', 'segment' => 'women', 'badge' => null, 'sort_order' => 12, 'image' => 'https://images.unsplash.com/photo-1516762689617-e1cffcef479d?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'FOOTWEAR', 'slug' => 'women-footwear', 'segment' => 'women', 'badge' => null, 'sort_order' => 13, 'image' => 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'ACCESSORIES', 'slug' => 'women-accessories', 'segment' => 'women', 'badge' => null, 'sort_order' => 14, 'image' => 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'শীতকালীন', 'slug' => 'women-winter', 'segment' => 'women', 'badge' => null, 'sort_order' => 1, 'image' => 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'সোয়েটশার্ট', 'slug' => 'women-sweatshirts', 'segment' => 'women', 'badge' => null, 'sort_order' => 2, 'image' => 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'শাড়ি', 'slug' => 'women-sarees', 'segment' => 'women', 'badge' => null, 'sort_order' => 3, 'image' => 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'এথনিক সেট', 'slug' => 'women-ethnic-sets', 'segment' => 'women', 'badge' => null, 'sort_order' => 4, 'image' => 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'ড্রেস', 'slug' => 'women-dresses', 'segment' => 'women', 'badge' => null, 'sort_order' => 5, 'image' => 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'কুর্তি', 'slug' => 'women-kurtas', 'segment' => 'women', 'badge' => null, 'sort_order' => 6, 'image' => 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'জ্যাকেট', 'slug' => 'women-jackets', 'segment' => 'women', 'badge' => null, 'sort_order' => 7, 'image' => 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'টপস', 'slug' => 'women-tops', 'segment' => 'women', 'badge' => null, 'sort_order' => 8, 'image' => 'https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'কো-অর্ড সেট', 'slug' => 'women-coord-sets', 'segment' => 'women', 'badge' => null, 'sort_order' => 9, 'image' => 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'বটমওয়্যার', 'slug' => 'women-bottoms', 'segment' => 'women', 'badge' => null, 'sort_order' => 10, 'image' => 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'স্যুট', 'slug' => 'women-suits', 'segment' => 'women', 'badge' => null, 'sort_order' => 11, 'image' => 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'নাইটওয়্যার', 'slug' => 'women-lingerie', 'segment' => 'women', 'badge' => null, 'sort_order' => 12, 'image' => 'https://images.unsplash.com/photo-1516762689617-e1cffcef479d?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'জুতো', 'slug' => 'women-footwear', 'segment' => 'women', 'badge' => null, 'sort_order' => 13, 'image' => 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'অ্যাক্সেসরিজ', 'slug' => 'women-accessories', 'segment' => 'women', 'badge' => null, 'sort_order' => 14, 'image' => 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=240&q=80'],
 
             // MEN
-            ['name' => 'T-SHIRTS', 'slug' => 'men-tshirts', 'segment' => 'men', 'badge' => null, 'sort_order' => 15, 'image' => 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'SHIRTS', 'slug' => 'men-shirts', 'segment' => 'men', 'badge' => null, 'sort_order' => 16, 'image' => 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'JEANS', 'slug' => 'men-jeans', 'segment' => 'men', 'badge' => null, 'sort_order' => 17, 'image' => 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'KURTAS', 'slug' => 'men-kurtas', 'segment' => 'men', 'badge' => null, 'sort_order' => 18, 'image' => 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'TROUSERS', 'slug' => 'men-trousers', 'segment' => 'men', 'badge' => null, 'sort_order' => 19, 'image' => 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'FOOTWEAR', 'slug' => 'men-footwear', 'segment' => 'men', 'badge' => null, 'sort_order' => 20, 'image' => 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'WINTER', 'slug' => 'men-winter', 'segment' => 'men', 'badge' => null, 'sort_order' => 21, 'image' => 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'ACCESSORIES', 'slug' => 'men-watches', 'segment' => 'men', 'badge' => null, 'sort_order' => 22, 'image' => 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'টি-শার্ট', 'slug' => 'men-tshirts', 'segment' => 'men', 'badge' => null, 'sort_order' => 15, 'image' => 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'শার্ট', 'slug' => 'men-shirts', 'segment' => 'men', 'badge' => null, 'sort_order' => 16, 'image' => 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'জিন্স', 'slug' => 'men-jeans', 'segment' => 'men', 'badge' => null, 'sort_order' => 17, 'image' => 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'কুর্তা ও পাঞ্জাবি', 'slug' => 'men-kurtas', 'segment' => 'men', 'badge' => null, 'sort_order' => 18, 'image' => 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'ট্রাউজার', 'slug' => 'men-trousers', 'segment' => 'men', 'badge' => null, 'sort_order' => 19, 'image' => 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'পুরুষদের জুতো', 'slug' => 'men-footwear', 'segment' => 'men', 'badge' => null, 'sort_order' => 20, 'image' => 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'শীতকালীন পোশাক', 'slug' => 'men-winter', 'segment' => 'men', 'badge' => null, 'sort_order' => 21, 'image' => 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'ঘড়ি ও অ্যাক্সেসরিজ', 'slug' => 'men-watches', 'segment' => 'men', 'badge' => null, 'sort_order' => 22, 'image' => 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=240&q=80'],
 
             // KIDS
-            ['name' => 'GIRLS DRESSES', 'slug' => 'kids-girls-dresses', 'segment' => 'kids', 'badge' => null, 'sort_order' => 23, 'image' => 'https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'BOYS SETS', 'slug' => 'kids-boys-sets', 'segment' => 'kids', 'badge' => null, 'sort_order' => 24, 'image' => 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'KIDS ETHNIC', 'slug' => 'kids-ethnic', 'segment' => 'kids', 'badge' => null, 'sort_order' => 25, 'image' => 'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'KIDS FOOTWEAR', 'slug' => 'kids-footwear', 'segment' => 'kids', 'badge' => null, 'sort_order' => 26, 'image' => 'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'মেয়েদের ড্রেস', 'slug' => 'kids-girls-dresses', 'segment' => 'kids', 'badge' => null, 'sort_order' => 23, 'image' => 'https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'ছেলেদের পোশাক সেট', 'slug' => 'kids-boys-sets', 'segment' => 'kids', 'badge' => null, 'sort_order' => 24, 'image' => 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'বাচ্চাদের এথনিক', 'slug' => 'kids-ethnic', 'segment' => 'kids', 'badge' => null, 'sort_order' => 25, 'image' => 'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'বাচ্চাদের জুতো', 'slug' => 'kids-footwear', 'segment' => 'kids', 'badge' => null, 'sort_order' => 26, 'image' => 'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=240&q=80'],
 
             // HOME
-            ['name' => 'BEDSHEETS', 'slug' => 'home-bedsheets', 'segment' => 'home', 'badge' => null, 'sort_order' => 27, 'image' => 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'CUSHIONS', 'slug' => 'home-cushions', 'segment' => 'home', 'badge' => null, 'sort_order' => 28, 'image' => 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'DECOR', 'slug' => 'home-decor', 'segment' => 'home', 'badge' => null, 'sort_order' => 29, 'image' => 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'KITCHEN', 'slug' => 'home-kitchen', 'segment' => 'home', 'badge' => null, 'sort_order' => 30, 'image' => 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'বেডশিট', 'slug' => 'home-bedsheets', 'segment' => 'home', 'badge' => null, 'sort_order' => 27, 'image' => 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'কুশন কভার', 'slug' => 'home-cushions', 'segment' => 'home', 'badge' => null, 'sort_order' => 28, 'image' => 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'হোম ডেকর', 'slug' => 'home-decor', 'segment' => 'home', 'badge' => null, 'sort_order' => 29, 'image' => 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'রান্নাঘর সামগ্রী', 'slug' => 'home-kitchen', 'segment' => 'home', 'badge' => null, 'sort_order' => 30, 'image' => 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=240&q=80'],
         ];
 
         $catMap = [];

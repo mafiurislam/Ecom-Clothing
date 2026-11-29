@@ -11,37 +11,35 @@ class VideoProductsSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Ensure required video categories exist
+        // 1. Ensure required video categories exist (in Bengali)
         $categories = [
             // Men
-            ['name' => 'WINTER', 'slug' => 'men-winter', 'segment' => 'men', 'sort_order' => 1, 'image' => 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'SWEATSHIRTS', 'slug' => 'men-sweatshirts', 'segment' => 'men', 'sort_order' => 2, 'image' => 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'SHACKETS', 'slug' => 'men-shackets', 'segment' => 'men', 'sort_order' => 3, 'image' => 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'JEANS', 'slug' => 'men-jeans', 'segment' => 'men', 'sort_order' => 4, 'image' => 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'PULLOVERS', 'slug' => 'men-pullovers', 'segment' => 'men', 'sort_order' => 5, 'image' => 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'BOMBER JACKETS', 'slug' => 'men-bomber-jackets', 'segment' => 'men', 'sort_order' => 6, 'image' => 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'FORMAL TROUSERS', 'slug' => 'men-formal-trousers', 'segment' => 'men', 'sort_order' => 7, 'image' => 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'CASUAL JACKET', 'slug' => 'men-casual-jacket', 'segment' => 'men', 'sort_order' => 8, 'image' => 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'শীতকালীন পোশাক', 'slug' => 'men-winter', 'segment' => 'men', 'sort_order' => 21, 'image' => 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'সোয়েটশার্ট', 'slug' => 'men-sweatshirts', 'segment' => 'men', 'sort_order' => 2, 'image' => 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'শ্যাকেট', 'slug' => 'men-shackets', 'segment' => 'men', 'sort_order' => 3, 'image' => 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'জিন্স', 'slug' => 'men-jeans', 'segment' => 'men', 'sort_order' => 17, 'image' => 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'পুলওভার', 'slug' => 'men-pullovers', 'segment' => 'men', 'sort_order' => 5, 'image' => 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'বোম্বার জ্যাকেট', 'slug' => 'men-bomber-jackets', 'segment' => 'men', 'sort_order' => 6, 'image' => 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'ফরমাল ট্রাউজার', 'slug' => 'men-formal-trousers', 'segment' => 'men', 'sort_order' => 7, 'image' => 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'ক্যাজুয়াল জ্যাকেট', 'slug' => 'men-casual-jacket', 'segment' => 'men', 'sort_order' => 8, 'image' => 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=240&q=80'],
 
-            // Women
-            ['name' => 'WINTER', 'slug' => 'women-winter', 'segment' => 'women', 'sort_order' => 1, 'image' => 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'SWEATSHIRTS', 'slug' => 'women-sweatshirts', 'segment' => 'women', 'sort_order' => 2, 'image' => 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'SAREES', 'slug' => 'women-sarees', 'segment' => 'women', 'sort_order' => 3, 'image' => 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'ETHNIC SETS', 'slug' => 'women-ethnic-sets', 'segment' => 'women', 'sort_order' => 4, 'image' => 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'JEANS', 'slug' => 'women-jeans', 'segment' => 'women', 'sort_order' => 5, 'image' => 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'CARDIGANS', 'slug' => 'women-cardigans', 'segment' => 'women', 'sort_order' => 6, 'image' => 'https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=240&q=80'],
+            // Women (Keep exact 14 Women categories in Bengali without adding extra duplicate bubbles)
+            ['name' => 'শীতকালীন', 'slug' => 'women-winter', 'segment' => 'women', 'sort_order' => 1, 'image' => 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'সোয়েটশার্ট', 'slug' => 'women-sweatshirts', 'segment' => 'women', 'sort_order' => 2, 'image' => 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'শাড়ি', 'slug' => 'women-sarees', 'segment' => 'women', 'sort_order' => 3, 'image' => 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'এথনিক সেট', 'slug' => 'women-ethnic-sets', 'segment' => 'women', 'sort_order' => 4, 'image' => 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=240&q=80'],
 
             // Girls
-            ['name' => 'WINTERWEAR', 'slug' => 'girls-winterwear', 'segment' => 'girls', 'sort_order' => 1, 'image' => 'https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'TWIN SETS', 'slug' => 'girls-twin-sets', 'segment' => 'girls', 'sort_order' => 2, 'image' => 'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'ETHNIC WEAR', 'slug' => 'girls-ethnic-wear', 'segment' => 'girls', 'sort_order' => 3, 'image' => 'https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'FROCKS', 'slug' => 'girls-frocks', 'segment' => 'girls', 'sort_order' => 4, 'image' => 'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'মেয়েদের শীতের পোশাক', 'slug' => 'girls-winterwear', 'segment' => 'kids', 'sort_order' => 31, 'image' => 'https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'মেয়েদের টুইন সেট', 'slug' => 'girls-twin-sets', 'segment' => 'kids', 'sort_order' => 32, 'image' => 'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'মেয়েদের এথনিক', 'slug' => 'girls-ethnic-wear', 'segment' => 'kids', 'sort_order' => 33, 'image' => 'https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'ফ্রক ও পার্টি ড্রেস', 'slug' => 'girls-frocks', 'segment' => 'kids', 'sort_order' => 34, 'image' => 'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=240&q=80'],
 
             // Boys
-            ['name' => 'WINTERWEAR', 'slug' => 'boys-winterwear', 'segment' => 'boys', 'sort_order' => 1, 'image' => 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'SHIRTS', 'slug' => 'boys-shirts', 'segment' => 'boys', 'sort_order' => 2, 'image' => 'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'T SHIRTS', 'slug' => 'boys-t-shirts', 'segment' => 'boys', 'sort_order' => 3, 'image' => 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'TWIN SETS', 'slug' => 'boys-twin-sets', 'segment' => 'boys', 'sort_order' => 4, 'image' => 'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'ছেলেদের শীতের পোশাক', 'slug' => 'boys-winterwear', 'segment' => 'kids', 'sort_order' => 35, 'image' => 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'ছেলেদের শার্ট', 'slug' => 'boys-shirts', 'segment' => 'kids', 'sort_order' => 36, 'image' => 'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'ছেলেদের টি-শার্ট', 'slug' => 'boys-t-shirts', 'segment' => 'kids', 'sort_order' => 37, 'image' => 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'ছেলেদের টুইন সেট', 'slug' => 'boys-twin-sets', 'segment' => 'kids', 'sort_order' => 38, 'image' => 'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=240&q=80'],
         ];
 
         foreach ($categories as $cat) {
@@ -51,7 +49,7 @@ class VideoProductsSeeder extends Seeder
         $catMenTrousers = Category::where('slug', 'men-formal-trousers')->first()?->id ?? 1;
         $catMenSweatshirts = Category::where('slug', 'men-sweatshirts')->first()?->id ?? 1;
         $catMenWinter = Category::where('slug', 'men-winter')->first()?->id ?? 1;
-        $catWomenJeans = Category::where('slug', 'women-jeans')->first()?->id ?? 1;
+        $catWomenJeans = Category::where('slug', 'women-bottoms')->first()?->id ?? 1;
         $catWomenSweat = Category::where('slug', 'women-sweatshirts')->first()?->id ?? 1;
         $catBoys = Category::where('slug', 'boys-winterwear')->first()?->id ?? 1;
         $catGirls = Category::where('slug', 'girls-winterwear')->first()?->id ?? 1;

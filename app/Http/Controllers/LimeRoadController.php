@@ -57,13 +57,19 @@ class LimeRoadController extends Controller
         }
 
         $categorySlug = $request->query('category');
-        $search = trim((string) $request->query('q', ''));
+        $search = trim((string) ($request->query('q', '') ?: $request->query('search', '')));
         $sort = $request->query('sort', 'popular');
         $priceFilter = $request->query('price', '');
         $brandFilter = $request->query('brand', '');
         $feedTab = $request->query('feed', 'all'); // all, looks, products, under499
 
         $allCategories = Category::orderBy('sort_order')->get();
+        $intent = $search !== '' ? $this->resolveSearchIntent($search) : ['segment' => null, 'category_slugs' => []];
+
+        if ($search !== '' && !empty($intent['segment'])) {
+            $segment = $intent['segment'];
+        }
+
         $effectiveSegment = $segment === 'offers' ? 'all' : $segment;
         $categories = $effectiveSegment === 'all'
             ? $allCategories
@@ -78,9 +84,9 @@ class LimeRoadController extends Controller
 
         $productsQuery = Product::with(['category', 'reviews']);
 
-        if ($segment === 'offers') {
+        if ($segment === 'offers' && $search === '') {
             $productsQuery->where('discount_percent', '>=', 70);
-        } elseif ($effectiveSegment !== 'all' && !$categorySlug && !$search) {
+        } elseif ($effectiveSegment !== 'all' && !$categorySlug && $search === '') {
             $productsQuery->where('segment', $effectiveSegment);
         }
 
@@ -95,19 +101,11 @@ class LimeRoadController extends Controller
         }
 
         if ($search !== '') {
-            $searchTerms = $this->expandSearchTerms($search);
-            $productsQuery->where(function ($q) use ($searchTerms) {
-                foreach ($searchTerms as $term) {
-                    $q->orWhere('title', 'like', "%{$term}%")
-                      ->orWhere('brand', 'like', "%{$term}%")
-                      ->orWhere('description', 'like', "%{$term}%")
-                      ->orWhere('segment', 'like', "%{$term}%");
-                }
-            });
+            $this->applySmartSearchToQuery($productsQuery, $search, $intent);
         }
 
         if ($brandFilter !== '') {
-            $productsQuery->where('brand', $brandFilter);
+            $productsQuery->where('brand', 'like', "%{$brandFilter}%");
         }
 
         if ($priceFilter === 'under499' || $feedTab === 'under499') {
@@ -128,6 +126,16 @@ class LimeRoadController extends Controller
         };
 
         $products = $productsQuery->get();
+
+        // Only pad with fallback products if 0 results matched so category searches stay 100% pure!
+        if ($products->count() === 0) {
+            $fallbackSegment = in_array($effectiveSegment, ['women', 'men', 'kids', 'home']) ? $effectiveSegment : 'women';
+            $products = Product::with(['category', 'reviews'])
+                ->when($effectiveSegment !== 'all', fn($fq) => $fq->where('segment', $fallbackSegment))
+                ->orderByDesc('is_trending')
+                ->take(16)
+                ->get();
+        }
 
         $looksQuery = Look::query();
         if ($effectiveSegment !== 'all' && !$search) {
@@ -171,44 +179,300 @@ class LimeRoadController extends Controller
     }
 
     /**
-     * Live AJAX Search Endpoint: Returns matching keyword suggestions, brands & products
+     * Live AJAX Search Endpoint: Returns matching categories, keyword suggestions & products (supports 1-2 char prefix + category voice/text search)
      */
     public function liveSearch(Request $request)
     {
         $this->ensureDatabaseReady();
 
-        $q = trim((string) $request->query('q', ''));
+        $q = trim((string) ($request->query('q', '') ?: $request->query('search', '')));
         $seg = strtolower(trim((string) $request->query('segment', 'all')));
 
+        $intent = $q !== '' ? $this->resolveSearchIntent($q) : ['segment' => null, 'category_slugs' => []];
         $query = Product::with('category');
 
-        if (in_array($seg, ['women', 'men', 'kids', 'home'])) {
+        if (!empty($intent['segment'])) {
+            $query->where('segment', $intent['segment']);
+        } elseif (in_array($seg, ['women', 'men', 'kids', 'home'])) {
             $query->where('segment', $seg);
         } elseif (in_array($seg, ['boys', 'girls'])) {
             $query->where('segment', 'kids');
         }
 
         if ($q !== '') {
-            $query->where(function ($sub) use ($q) {
-                $sub->where('title', 'like', "%{$q}%")
-                    ->orWhere('brand', 'like', "%{$q}%")
-                    ->orWhere('description', 'like', "%{$q}%")
-                    ->orWhere('segment', 'like', "%{$q}%");
-            });
+            $this->applySmartSearchToQuery($query, $q, $intent);
         }
 
-        $products = $query->orderByDesc('is_trending')->take(24)->get();
+        $products = $query->orderByDesc('is_trending')->take(48)->get();
+
+        if ($products->count() === 0) {
+            $products = Product::with('category')->orderByDesc('is_trending')->take(16)->get();
+        }
+
+        // Also find matching categories for 1-2+ character prefix or category intent
+        $matchedCategories = Category::query()
+            ->when(!empty($intent['category_slugs']), fn($cq) => $cq->whereIn('slug', $intent['category_slugs']))
+            ->when(empty($intent['category_slugs']) && !empty($intent['segment']), fn($cq) => $cq->where('segment', $intent['segment']))
+            ->when(empty($intent['category_slugs']) && empty($intent['segment']) && $q !== '', function ($cq) use ($q) {
+                $terms = $this->expandSearchTerms($q);
+                $cq->where(function ($sub) use ($terms) {
+                    foreach ($terms as $t) {
+                        $sub->orWhere('name', 'like', "%{$t}%")
+                            ->orWhere('slug', 'like', "%{$t}%");
+                    }
+                });
+            })
+            ->orderBy('sort_order')
+            ->take(10)
+            ->get();
 
         return response()->json([
             'success' => true,
             'query' => $q,
+            'intent' => $intent,
+            'categories' => $matchedCategories,
             'count' => $products->count(),
             'products' => $products,
         ]);
     }
 
     /**
-     * Expand Bengali voice/text keywords into synonyms & English database terms
+     * Resolve exact Category or Segment intent when user speaks/types a category name
+     * e.g. "শুজ / জুতো / shoes", "ওম্যান / মহিলা / women", "বয়েজ / ছেলে / boys", "কিডস / বাচ্চাদের / kids", etc.
+     */
+    protected function resolveSearchIntent(string $rawSearch): array
+    {
+        $lower = mb_strtolower(trim($rawSearch), 'UTF-8');
+        if ($lower === '') {
+            return ['segment' => null, 'category_slugs' => []];
+        }
+
+        $segment = null;
+        $categorySlugs = [];
+
+        // 1. Direct Category Name / Voice Command Mappings
+        $categoryKeywordRules = [
+            // Shoes / Footwear ("শুজ", "জুতো", "shoes", "footwear")
+            [
+                'keywords' => ['শুজ', 'সুজ', 'শ্যুজ', 'জুতো', 'জুতা', 'ফুটওয়্যার', 'ফুটওয়্যার', 'স্যান্ডেল', 'স্নিকার্স', 'হিল', 'বুট', 'shoe', 'shoes', 'footwear', 'sandal', 'sandals', 'sneaker', 'sneakers', 'heels', 'boots'],
+                'slugs' => ['women-footwear', 'men-footwear', 'kids-footwear'],
+            ],
+            // Boys ("বয়েজ", "ছেলে", "ছেলেদের", "boys")
+            [
+                'keywords' => ['বয়েজ', 'বয়েজ', 'বয়', 'বয়', 'ছেলে', 'ছেলেদের', 'boy', 'boys'],
+                'slugs' => ['kids-boys-sets', 'boys-winterwear', 'boys-shirts', 'boys-t-shirts', 'boys-twin-sets', 'kids-ethnic', 'kids-footwear'],
+                'segment' => 'kids',
+            ],
+            // Girls ("গার্লস", "মেয়ে", "ফ্রক", "girls")
+            [
+                'keywords' => ['গার্লস', 'গার্ল', 'মেয়ে', 'ফ্রক', 'girl', 'girls', 'frock', 'frocks'],
+                'slugs' => ['kids-girls-dresses', 'girls-winterwear', 'girls-twin-sets', 'girls-ethnic-wear', 'girls-frocks', 'kids-ethnic', 'kids-footwear'],
+                'segment' => 'kids',
+            ],
+            // Sarees ("শাড়ি", "শাড়ি", "saree")
+            [
+                'keywords' => ['শাড়ি', 'শাড়ি', 'সাড়ি', 'সারি', 'বেনারসি', 'কাঞ্জিভরম', 'saree', 'sarees', 'sari'],
+                'slugs' => ['women-sarees'],
+                'segment' => 'women',
+            ],
+            // Kurtis & Kurtas ("কুর্তি", "কুর্তা", "পাঞ্জাবি", "kurti", "kurta")
+            [
+                'keywords' => ['কুর্তি', 'কুর্তা', 'কামিজ', 'পাঞ্জাবি', 'আনারকলি', 'kurti', 'kurtis', 'kurta', 'kurtas'],
+                'slugs' => ['women-kurtas', 'women-ethnic-sets', 'men-kurtas'],
+            ],
+            // T-Shirts ("টি-শার্ট", "টিশার্ট", "t-shirt")
+            [
+                'keywords' => ['টি-শার্ট', 'টিশার্ট', 'টি শার্ট', 'পোলো', 't-shirt', 't-shirts', 'tshirt', 'tshirts', 'tee', 'tees', 'polo'],
+                'slugs' => ['men-tshirts', 'boys-t-shirts'],
+            ],
+            // Shirts ("শার্ট", "সার্ট", "shirt") — only if not t-shirt
+            [
+                'keywords' => ['শার্ট', 'সার্ট', 'শ্যাকেট', 'shirt', 'shirts', 'shacket', 'shackets'],
+                'exclude' => ['টি-শার্ট', 'টিশার্ট', 'টি শার্ট', 't-shirt', 't-shirts', 'tshirt', 'tshirts', 'সোয়েটশার্ট', 'sweatshirt'],
+                'slugs' => ['men-shirts', 'men-shackets', 'boys-shirts'],
+            ],
+            // Jeans & Denim ("জিন্স", "ডেনিম", "jeans")
+            [
+                'keywords' => ['জিন্স', 'জিনস', 'ডেনিম', 'jeans', 'jean', 'denim'],
+                'slugs' => ['women-bottoms', 'men-jeans'],
+            ],
+            // Trousers & Bottoms ("ট্রাউজার", "প্যান্ট", "পালাজো", "বটমওয়্যার")
+            [
+                'keywords' => ['ট্রাউজার', 'প্যান্ট', 'প্যান্টস', 'পালাজো', 'বটম', 'বটমওয়্যার', 'trouser', 'trousers', 'pant', 'pants', 'palazzo', 'bottom', 'bottoms'],
+                'slugs' => ['women-bottoms', 'men-trousers', 'men-formal-trousers'],
+            ],
+            // Dresses & Gowns ("ড্রেস", "গাউন", "dress")
+            [
+                'keywords' => ['ড্রেস', 'গাউন', 'ম্যাক্সি', 'dress', 'dresses', 'gown', 'maxi'],
+                'slugs' => ['women-dresses', 'kids-girls-dresses', 'girls-frocks'],
+            ],
+            // Tops & Blouses ("টপ", "টপস", "ব্লাউজ", "top")
+            [
+                'keywords' => ['টপ', 'টপস', 'ব্লাউজ', 'টিউনিক', 'top', 'tops', 'blouse', 'tunic'],
+                'slugs' => ['women-tops'],
+                'segment' => 'women',
+            ],
+            // Sweatshirts & Hoodies ("সোয়েটশার্ট", "হুডি", "sweatshirt", "hoodie")
+            [
+                'keywords' => ['সোয়েটশার্ট', 'সোয়েটশার্ট', 'হুডি', 'sweatshirt', 'sweatshirts', 'hoodie', 'hoodies'],
+                'slugs' => ['women-sweatshirts', 'men-sweatshirts', 'boys-winterwear', 'girls-winterwear'],
+            ],
+            // Jackets & Blazers ("জ্যাকেট", "ব্লেজার", "কোট", "jacket")
+            [
+                'keywords' => ['জ্যাকেট', 'ব্লেজার', 'কোট', 'বোম্বার', 'jacket', 'jackets', 'blazer', 'blazers', 'bomber'],
+                'slugs' => ['women-jackets', 'men-bomber-jackets', 'men-casual-jacket', 'men-winter', 'women-winter'],
+            ],
+            // Winterwear & Sweaters ("শীতকালীন", "শীত", "উইন্টার", "সোয়েটার", "পুলওভার", "কার্ডিগান")
+            [
+                'keywords' => ['শীতকালীন', 'শীতের', 'শীত', 'উইন্টার', 'সোয়েটার', 'সোয়েটার', 'পুলওভার', 'কার্ডিগান', 'winter', 'winterwear', 'sweater', 'sweaters', 'pullover', 'pullovers', 'cardigan'],
+                'slugs' => ['women-winter', 'women-sweatshirts', 'women-jackets', 'men-winter', 'men-sweatshirts', 'men-pullovers', 'men-bomber-jackets', 'men-casual-jacket', 'girls-winterwear', 'boys-winterwear'],
+            ],
+            // Co-ord Sets & Twin Sets
+            [
+                'keywords' => ['কো-অর্ড', 'কো অর্ড', 'co-ord', 'coord'],
+                'slugs' => ['women-coord-sets'],
+                'segment' => 'women',
+            ],
+            [
+                'keywords' => ['টুইন সেট', 'টুইন', 'ডুঙ্গারি', 'twin set', 'twin sets', 'twinset'],
+                'slugs' => ['girls-twin-sets', 'boys-twin-sets', 'kids-boys-sets'],
+                'segment' => 'kids',
+            ],
+            // Suits & Ethnic Sets
+            [
+                'keywords' => ['স্যুট', 'সালোয়ার', 'এথনিক সেট', 'এথনিক', 'suit', 'suits', 'salwar', 'ethnic'],
+                'slugs' => ['women-suits', 'women-ethnic-sets', 'kids-ethnic', 'girls-ethnic-wear'],
+            ],
+            // Lingerie & Nightwear
+            [
+                'keywords' => ['নাইটওয়্যার', 'লঁজারি', 'স্লিপওয়্যার', 'lingerie', 'nightwear', 'sleepwear'],
+                'slugs' => ['women-lingerie'],
+                'segment' => 'women',
+            ],
+            // Accessories & Watches
+            [
+                'keywords' => ['অ্যাক্সেসরিজ', 'ঘড়ি', 'ব্যাগ', 'জুয়েলারি', 'গহনা', 'accessories', 'accessory', 'watch', 'watches', 'jewellery', 'bag', 'handbag'],
+                'slugs' => ['women-accessories', 'men-watches'],
+            ],
+            // Home Decor / Bedsheets / Cushions / Kitchen
+            [
+                'keywords' => ['বেডশিট', 'চাদর', 'bedsheet', 'bedsheets'],
+                'slugs' => ['home-bedsheets'],
+                'segment' => 'home',
+            ],
+            [
+                'keywords' => ['কুশন', 'পর্দা', 'cushion', 'cushions', 'curtain'],
+                'slugs' => ['home-cushions'],
+                'segment' => 'home',
+            ],
+            [
+                'keywords' => ['রান্নাঘর', 'কিচেন', 'ডিনার', 'kitchen'],
+                'slugs' => ['home-kitchen'],
+                'segment' => 'home',
+            ],
+            [
+                'keywords' => ['হোম ডেকর', 'ডেকর', 'শোপিস', 'decor', 'wall art'],
+                'slugs' => ['home-decor'],
+                'segment' => 'home',
+            ],
+        ];
+
+        foreach ($categoryKeywordRules as $rule) {
+            if (!empty($rule['exclude'])) {
+                foreach ($rule['exclude'] as $ex) {
+                    if (mb_strpos($lower, $ex) !== false) {
+                        continue 2;
+                    }
+                }
+            }
+            foreach ($rule['keywords'] as $kw) {
+                if ($lower === $kw || mb_strpos($lower, $kw) !== false) {
+                    $categorySlugs = array_values(array_unique(array_merge($categorySlugs, $rule['slugs'])));
+                    if (!empty($rule['segment']) && !$segment) {
+                        $segment = $rule['segment'];
+                    }
+                }
+            }
+        }
+
+        // 2. Direct Segment Voice/Text Command ("ওম্যান / মহিলা / women", "মেন / পুরুষ / men", "কিডস / বাচ্চাদের / kids", "হোম / home")
+        $segmentRules = [
+            'women' => ['ওম্যান', 'ওমেন', 'উইমেন', 'মহিলা', 'মহিলাদের', 'মেয়েদের', 'লেডিস', 'women', 'woman', 'womens', 'ladies', 'female'],
+            'men' => ['মেন', 'মেনস', 'ম্যান', 'পুরুষ', 'পুরুষদের', 'জেন্টস', 'men', 'man', 'mens', 'gents', 'male'],
+            'kids' => ['কিডস', 'কিড', 'বাচ্চা', 'বাচ্চাদের', 'শিশু', 'শিশুদের', 'ছোটদের', 'kids', 'kid', 'children', 'baby', 'infant'],
+            'home' => ['হোম', 'ঘর সাজানো', 'home'],
+        ];
+
+        foreach ($segmentRules as $segKey => $segKeywords) {
+            foreach ($segKeywords as $skw) {
+                if ($lower === $skw || preg_match('/(^|\s)' . preg_quote($skw, '/') . '($|\s)/u', $lower)) {
+                    $segment = $segKey;
+                    break 2;
+                }
+            }
+        }
+
+        // If user specifically asked for a segment AND also a category (e.g. "মহিলাদের জুতো" or "women shoes"), narrow category slugs to that segment!
+        if ($segment && !empty($categorySlugs)) {
+            $filteredSlugs = Category::whereIn('slug', $categorySlugs)->where('segment', $segment)->pluck('slug')->all();
+            if (!empty($filteredSlugs)) {
+                $categorySlugs = $filteredSlugs;
+            }
+        }
+
+        return [
+            'segment' => $segment,
+            'category_slugs' => $categorySlugs,
+        ];
+    }
+
+    /**
+     * Apply Category/Segment Intent OR 1-2+ Character Prefix & Full-Text Search to Eloquent Query
+     */
+    protected function applySmartSearchToQuery($productsQuery, string $search, array $intent): void
+    {
+        // Case A: Exact Category Slugs matched (e.g. "শুজ", "বয়েজ", "শাড়ি", "কুর্তি", "টি-শার্ট")
+        if (!empty($intent['category_slugs'])) {
+            $catIds = Category::whereIn('slug', $intent['category_slugs'])->pluck('id')->all();
+            if (!empty($catIds)) {
+                $productsQuery->whereIn('category_id', $catIds);
+                return;
+            }
+        }
+
+        // Case B: Pure Segment Search (e.g. "ওম্যান", "কিডস", "মেন", "পুরুষ", "মহিলা", "হোম")
+        $lower = mb_strtolower(trim($search), 'UTF-8');
+        $pureSegmentWords = [
+            'ওম্যান', 'ওমেন', 'উইমেন', 'মহিলা', 'মহিলাদের', 'মেয়েদের', 'লেডিস', 'women', 'woman', 'womens', 'ladies',
+            'মেন', 'মেনস', 'ম্যান', 'পুরুষ', 'পুরুষদের', 'জেন্টস', 'men', 'man', 'mens', 'gents',
+            'কিডস', 'কিড', 'বাচ্চা', 'বাচ্চাদের', 'শিশু', 'শিশুদের', 'ছোটদের', 'kids', 'kid', 'children', 'baby',
+            'হোম', 'ঘর সাজানো', 'home',
+        ];
+        if (!empty($intent['segment']) && in_array($lower, $pureSegmentWords, true)) {
+            $productsQuery->where('segment', $intent['segment']);
+            return;
+        }
+
+        // Case C: 1-2+ Character Prefix or General Product/Brand/Category Query
+        $searchTerms = $this->expandSearchTerms($search);
+        $productsQuery->where(function ($q) use ($searchTerms) {
+            foreach ($searchTerms as $term) {
+                $q->orWhere('title', 'like', "%{$term}%")
+                  ->orWhere('brand', 'like', "%{$term}%")
+                  ->orWhere('description', 'like', "%{$term}%")
+                  ->orWhere('segment', 'like', "%{$term}%")
+                  ->orWhere('colors', 'like', "%{$term}%")
+                  ->orWhere('specs', 'like', "%{$term}%")
+                  ->orWhereHas('category', function ($cq) use ($term) {
+                      $cq->where('name', 'like', "%{$term}%")
+                         ->orWhere('slug', 'like', "%{$term}%");
+                  });
+            }
+        });
+    }
+
+    /**
+     * Expand Bengali voice/text keywords & 1-2 character prefixes into synonyms & English database terms
      */
     protected function expandSearchTerms(string $search): array
     {
@@ -220,72 +484,105 @@ class LimeRoadController extends Controller
         $terms = [$search];
         $lower = mb_strtolower($search, 'UTF-8');
 
-        // Bengali and common phonetic mappings to English database terms
+        // Bengali, Banglish, and 1-2 character prefix mappings to English & Bengali database terms
         $map = [
-            'জিন্স' => ['jeans', 'denim', 'skinny', 'palazzo', 'bottoms', 'pants'],
-            'জিনস' => ['jeans', 'denim', 'pants'],
-            'ডেনিম' => ['denim', 'jeans'],
+            'শুজ' => ['footwear', 'shoes', 'জুতো', 'জুতা', 'স্নিকার্স', 'স্যান্ডেল'],
+            'সুজ' => ['footwear', 'shoes', 'জুতো', 'জুতা'],
+            'শ্যুজ' => ['footwear', 'shoes', 'জুতো'],
+            'জুতো' => ['footwear', 'shoes', 'sandals', 'sneakers', 'জুতো', 'শুজ'],
+            'জুতা' => ['footwear', 'shoes', 'sandals', 'জুতো', 'শুজ'],
+            'ফুটওয়্যার' => ['footwear', 'shoes', 'জুতো'],
+            'ফুটওয়্যার' => ['footwear', 'shoes', 'জুতো'],
+            'স্যান্ডেল' => ['sandals', 'footwear', 'shoes', 'জুতো'],
+            'স্নিকার্স' => ['sneakers', 'shoes', 'footwear', 'জুতো'],
+            'ওম্যান' => ['women', 'womens', 'ladies', 'মহিলা'],
+            'ওমেন' => ['women', 'womens', 'মহিলা'],
+            'উইমেন' => ['women', 'womens', 'মহিলা'],
+            'মহিলা' => ['women', 'womens', 'মহিলা'],
+            'মহিলাদের' => ['women', 'womens', 'মহিলা'],
+            'মেয়েদের' => ['women', 'girls', 'মহিলা', 'মেয়েদের'],
+            'লেডিস' => ['women', 'womens', 'ladies', 'মহিলা'],
+            'বয়েজ' => ['boys', 'kids-boys', 'ছেলেদের', 'ছেলে'],
+            'বয়েজ' => ['boys', 'kids-boys', 'ছেলেদের', 'ছেলে'],
+            'বয়' => ['boys', 'ছেলেদের'],
+            'ছেলে' => ['boys', 'ছেলেদের'],
+            'ছেলেদের' => ['boys', 'ছেলেদের'],
+            'গার্লস' => ['girls', 'frocks', 'মেয়েদের'],
+            'গার্ল' => ['girls', 'frocks', 'মেয়েদের'],
+            'মেয়ে' => ['girls', 'frocks', 'মেয়েদের'],
+            'কিডস' => ['kids', 'boys', 'girls', 'বাচ্চাদের'],
+            'কিড' => ['kids', 'boys', 'girls', 'বাচ্চাদের'],
+            'বাচ্চাদের' => ['kids', 'boys', 'girls', 'বাচ্চাদের'],
+            'বাচ্চা' => ['kids', 'boys', 'girls', 'বাচ্চাদের'],
+            'শিশু' => ['kids', 'infant', 'বাচ্চাদের'],
+            'ছোটদের' => ['kids', 'boys', 'girls', 'বাচ্চাদের'],
+            'মেন' => ['men', 'mens', 'পুরুষ'],
+            'মেনস' => ['men', 'mens', 'পুরুষ'],
+            'ম্যান' => ['men', 'mens', 'পুরুষ'],
+            'পুরুষ' => ['men', 'mens', 'পুরুষ'],
+            'পুরুষদের' => ['men', 'mens', 'পুরুষদের'],
+            'জিন্স' => ['jeans', 'denim', 'skinny', 'palazzo', 'bottoms', 'pants', 'জিন্স'],
+            'জিনস' => ['jeans', 'denim', 'pants', 'জিন্স'],
+            'ডেনিম' => ['denim', 'jeans', 'জিন্স'],
             'প্যান্ট' => ['pants', 'pant', 'trouser', 'trousers', 'palazzo', 'bottoms', 'jeans'],
             'প্যান্টস' => ['pants', 'trousers', 'bottoms', 'jeans'],
-            'ট্রাউজার' => ['trouser', 'trousers', 'formal trousers', 'pants'],
+            'ট্রাউজার' => ['trouser', 'trousers', 'formal trousers', 'pants', 'ট্রাউজার'],
             'পালাজো' => ['palazzo', 'pants', 'bottoms'],
-            'শাড়ি' => ['saree', 'sarees', 'silk', 'kanjivaram', 'banarasi', 'georgette'],
-            'শাড়ি' => ['saree', 'sarees', 'silk', 'kanjivaram', 'banarasi', 'georgette'],
-            'সাড়ি' => ['saree', 'sarees'],
-            'কুর্তি' => ['kurti', 'kurtas', 'kurta', 'anarkali', 'tunic', 'ethnic'],
-            'কুর্তা' => ['kurta', 'kurtas', 'kurti', 'ethnic'],
+            'শাড়ি' => ['saree', 'sarees', 'silk', 'kanjivaram', 'banarasi', 'georgette', 'শাড়ি'],
+            'শাড়ি' => ['saree', 'sarees', 'silk', 'kanjivaram', 'banarasi', 'georgette', 'শাড়ি'],
+            'সাড়ি' => ['saree', 'sarees', 'শাড়ি'],
+            'সারি' => ['saree', 'sarees', 'শাড়ি'],
+            'কুর্তি' => ['kurti', 'kurtas', 'kurta', 'anarkali', 'tunic', 'ethnic', 'কুর্তি'],
+            'কুর্তা' => ['kurta', 'kurtas', 'kurti', 'ethnic', 'কুর্তা'],
             'কামিজ' => ['kurti', 'kurta', 'ethnic sets'],
-            'শার্ট' => ['shirt', 'shirts', 'casual shirt', 'shackets'],
-            'সার্ট' => ['shirt', 'shirts'],
-            'টি শার্ট' => ['t-shirt', 't-shirts', 'tshirt', 'polo', 'tee'],
-            'টিশার্ট' => ['t-shirt', 't-shirts', 'tshirt'],
-            'টি-শার্ট' => ['t-shirt', 't-shirts', 'tshirt'],
-            'পোশাক' => ['dress', 'dresses', 'frocks', 'gown', 'ethnic', 'twin sets'],
+            'পাঞ্জাবি' => ['kurta', 'kurtas', 'পাঞ্জাবি'],
+            'শার্ট' => ['shirt', 'shirts', 'casual shirt', 'shackets', 'শার্ট'],
+            'সার্ট' => ['shirt', 'shirts', 'শার্ট'],
+            'টি শার্ট' => ['t-shirt', 't-shirts', 'tshirt', 'polo', 'tee', 'টি-শার্ট'],
+            'টিশার্ট' => ['t-shirt', 't-shirts', 'tshirt', 'টি-শার্ট'],
+            'টি-শার্ট' => ['t-shirt', 't-shirts', 'tshirt', 'টি-শার্ট'],
+            'পোশাক' => ['dress', 'dresses', 'frocks', 'gown', 'ethnic', 'twin sets', 'পোশাক'],
             'জামা' => ['dress', 'frock', 'shirt', 'kurti'],
             'কাপড়' => ['dress', 'saree', 'kurti', 'shirt'],
-            'ড্রেস' => ['dress', 'dresses', 'frocks', 'gown'],
-            'ফ্রক' => ['frock', 'frocks', 'dress'],
-            'টপ' => ['top', 'tops', 'blouse', 'peplum', 'tunic'],
-            'টপস' => ['top', 'tops', 'blouse', 'peplum'],
+            'ড্রেস' => ['dress', 'dresses', 'frocks', 'gown', 'ড্রেস'],
+            'ফ্রক' => ['frock', 'frocks', 'dress', 'ফ্রক'],
+            'টপ' => ['top', 'tops', 'blouse', 'peplum', 'tunic', 'টপস'],
+            'টপস' => ['top', 'tops', 'blouse', 'peplum', 'টপস'],
             'ব্লাউজ' => ['blouse', 'top', 'peplum'],
-            'জ্যাকেট' => ['jacket', 'jackets', 'bomber'],
+            'জ্যাকেট' => ['jacket', 'jackets', 'bomber', 'জ্যাকেট'],
             'সোয়েটার' => ['sweater', 'pullovers', 'sweatshirts', 'cardigans'],
             'সোয়েটার' => ['sweater', 'pullovers', 'sweatshirts', 'cardigans'],
+            'সোয়েটশার্ট' => ['sweatshirt', 'sweatshirts', 'সোয়েটশার্ট'],
             'হুডি' => ['sweatshirt', 'sweatshirts', 'hoodie'],
-            'উইন্টার' => ['winter', 'winterwear', 'sweatshirts', 'jackets'],
-            'শীত' => ['winter', 'winterwear', 'sweatshirts', 'jackets'],
-            'শীতের পোশাক' => ['winter', 'winterwear', 'sweatshirts', 'jackets'],
-            'ছেলেদের' => ['men', 'mens', 'boys'],
-            'পুরুষদের' => ['men', 'mens'],
-            'পুরুষ' => ['men', 'mens'],
-            'ছেলে' => ['men', 'boys'],
-            'মেনস' => ['men', 'mens'],
-            'মেয়েদের' => ['women', 'womens', 'girls'],
-            'মহিলাদের' => ['women', 'womens'],
-            'মহিলা' => ['women', 'womens'],
-            'লেডিস' => ['women', 'womens', 'ladies'],
-            'ওম্যান' => ['women', 'womens'],
-            'বাচ্চাদের' => ['kids', 'boys', 'girls', 'child', 'infant', 'baby'],
-            'বাচ্চা' => ['kids', 'boys', 'girls'],
-            'শিশু' => ['kids', 'infant'],
-            'কিডস' => ['kids', 'boys', 'girls'],
-            'জুতো' => ['footwear', 'shoes', 'sandals', 'sneakers'],
-            'জুতা' => ['footwear', 'shoes', 'sandals'],
-            'বেডশিট' => ['bedsheets', 'home'],
-            'চাদর' => ['bedsheets', 'home'],
-            'কুশন' => ['cushions', 'home'],
-            'হোম' => ['home', 'decor', 'kitchen', 'bedsheets'],
-            'কালো' => ['black'],
-            'সাদা' => ['white', 'ivory'],
-            'নীল' => ['blue', 'ice blue', 'navy'],
-            'লাল' => ['red', 'maroon'],
-            'হলুদ' => ['yellow', 'sunshine'],
-            'গোলাপি' => ['pink', 'blush'],
-            'সবুজ' => ['green', 'olive'],
+            'উইন্টার' => ['winter', 'winterwear', 'sweatshirts', 'jackets', 'শীতকালীন'],
+            'শীত' => ['winter', 'winterwear', 'sweatshirts', 'jackets', 'শীতকালীন'],
+            'শীতকালীন' => ['winter', 'winterwear', 'sweatshirts', 'jackets', 'শীতকালীন'],
+            'শীতের পোশাক' => ['winter', 'winterwear', 'sweatshirts', 'jackets', 'শীতকালীন'],
+            'বেডশিট' => ['bedsheets', 'home', 'বেডশিট'],
+            'চাদর' => ['bedsheets', 'home', 'বেডশিট'],
+            'কুশন' => ['cushions', 'home', 'কুশন'],
+            'হোম' => ['home', 'decor', 'kitchen', 'bedsheets', 'হোম ডেকর'],
+            'ঘড়ি' => ['watch', 'watches', 'ঘড়ি'],
+            'অ্যাক্সেসরিজ' => ['accessories', 'watches', 'অ্যাক্সেসরিজ'],
+            'কালো' => ['black', 'কালো'],
+            'সাদা' => ['white', 'ivory', 'সাদা'],
+            'নীল' => ['blue', 'ice blue', 'navy', 'নীল'],
+            'লাল' => ['red', 'maroon', 'লাল'],
+            'হলুদ' => ['yellow', 'sunshine', 'হলুদ'],
+            'গোলাপি' => ['pink', 'blush', 'গোলাপি'],
+            'সবুজ' => ['green', 'olive', 'সবুজ'],
         ];
 
+        $qLen = mb_strlen($lower, 'UTF-8');
+
         foreach ($map as $key => $synonyms) {
-            if (mb_strpos($lower, $key) !== false || $lower === $key) {
+            // Exact or substring match, OR 1-2 character prefix match against dictionary keys!
+            if (
+                $lower === $key
+                || mb_strpos($lower, $key) !== false
+                || ($qLen >= 1 && mb_strpos($key, $lower) === 0)
+            ) {
+                $terms[] = $key;
                 foreach ($synonyms as $syn) {
                     $terms[] = $syn;
                 }
@@ -295,11 +592,14 @@ class LimeRoadController extends Controller
         // Also add individual words if multi-word query
         $words = preg_split('/[\s,\-\+]+/u', $lower, -1, PREG_SPLIT_NO_EMPTY);
         foreach ($words as $w) {
-            if (mb_strlen($w) >= 2) {
+            if (mb_strlen($w, 'UTF-8') >= 1) {
                 $terms[] = $w;
-                if (isset($map[$w])) {
-                    foreach ($map[$w] as $syn) {
-                        $terms[] = $syn;
+                foreach ($map as $key => $synonyms) {
+                    if ($w === $key || mb_strpos($key, $w) === 0) {
+                        $terms[] = $key;
+                        foreach ($synonyms as $syn) {
+                            $terms[] = $syn;
+                        }
                     }
                 }
             }

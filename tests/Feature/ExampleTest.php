@@ -15,10 +15,10 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/');
         $response->assertStatus(200);
-        $response->assertSee('LimeRoad', false);
-        $response->assertSee('Ankita Manot', false);
-        $response->assertSee('LIMEROAD EXCLUSIVE STOR', false);
-        $response->assertSee('Allow Limeroad to record audio?', false);
+        $response->assertSee('MDX Fashion', false);
+        $response->assertSee('অঙ্কিতা মানোত', false);
+        $response->assertSee('এমডিএক্স এক্সক্লুসিভ স্টোর', false);
+        $response->assertSee('এমডিএক্স ফ্যাশনকে অডিও রেকর্ড করার অনুমতি দেবেন?', false);
         $response->assertSee('mGTab-my', false);
         $response->assertSee('mScreen-search-results', false);
 
@@ -26,29 +26,62 @@ class ExampleTest extends TestCase
             $this->get('/?segment=' . $segment)->assertStatus(200);
         }
 
-        // Verify live search API works for 1-2 character and full queries
-        $this->getJson('/api/search?q=bo')->assertStatus(200)->assertJson(['success' => true]);
+        // Verify category voice/text searches ("শুজ", "ওম্যান", "বয়েজ", "কিডস") return exact category/segment products
+        $shoesRes = $this->getJson('/api/search?q=শুজ')->assertStatus(200)->assertJson(['success' => true]);
+        $shoesProds = $shoesRes->json('products');
+        $this->assertNotEmpty($shoesProds);
+        foreach ($shoesProds as $sp) {
+            $this->assertStringContainsString('footwear', $sp['category']['slug']);
+        }
 
-        $this->get('/admin')->assertStatus(200)->assertSee('LimeRoad Control Center');
+        $womenRes = $this->getJson('/api/search?q=ওম্যান')->assertStatus(200)->assertJson(['success' => true]);
+        $womenProds = $womenRes->json('products');
+        $this->assertNotEmpty($womenProds);
+        foreach ($womenProds as $wp) {
+            $this->assertEquals('women', $wp['segment']);
+        }
+
+        $boysRes = $this->getJson('/api/search?q=বয়েজ')->assertStatus(200)->assertJson(['success' => true]);
+        $boysProds = $boysRes->json('products');
+        $this->assertNotEmpty($boysProds);
+        foreach ($boysProds as $bp) {
+            $this->assertEquals('kids', $bp['segment']);
+        }
+
+        $kidsRes = $this->getJson('/api/search?q=কিডস')->assertStatus(200)->assertJson(['success' => true]);
+        $kidsProds = $kidsRes->json('products');
+        $this->assertNotEmpty($kidsProds);
+        foreach ($kidsProds as $kp) {
+            $this->assertEquals('kids', $kp['segment']);
+        }
+
+        // Verify 1-2 character prefix search works for Bengali & English queries
+        foreach (['শু', 'শা', 'কু', 'ব', 'কি', 'ও', 'bo', 'sh', 'sa', 'ku'] as $prefix) {
+            $pRes = $this->getJson('/api/search?q=' . urlencode($prefix))->assertStatus(200)->assertJson(['success' => true]);
+            $this->assertNotEmpty($pRes->json('products'), "Prefix {$prefix} should return matching products");
+        }
+
+        // Verify admin login page renders
+        $this->get('/admin/login')->assertStatus(200);
     }
 
     public function test_admin_crud_and_storefront_checkout_work_end_to_end(): void
     {
         $this->get('/'); // Triggers auto-seeder
 
-        $this->post('/admin/settings', [
-            'site_name' => 'LimeRoad',
-            'promo_bar_text' => '15% OFF on prepaid orders',
+        $this->withSession(['is_admin_authenticated' => true])->post('/admin/settings', [
+            'site_name' => 'MDX Fashion',
+            'promo_bar_text' => 'অনলাইন পেমেন্টে অতিরিক্ত ১৫% ছাড়',
         ])->assertRedirect();
 
-        $this->post('/admin/categories', [
+        $this->withSession(['is_admin_authenticated' => true])->post('/admin/categories', [
             'name' => 'LEHENGAS',
             'segment' => 'women',
             'image' => 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=300',
         ])->assertRedirect();
         $category = Category::where('name', 'LEHENGAS')->firstOrFail();
 
-        $this->post('/admin/products', [
+        $this->withSession(['is_admin_authenticated' => true])->post('/admin/products', [
             'title' => 'Designer Bridal Velvet Lehenga',
             'brand' => 'SOCH',
             'category_id' => $category->id,

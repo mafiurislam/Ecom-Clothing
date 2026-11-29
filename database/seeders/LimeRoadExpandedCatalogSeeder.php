@@ -17,7 +17,7 @@ class LimeRoadExpandedCatalogSeeder extends Seeder
         $womenTops = $cats['women-tops']?->id ?? 8;
         $womenDresses = $cats['women-dresses']?->id ?? 5;
         $womenBottoms = $cats['women-bottoms']?->id ?? 10;
-        $womenJeans = $cats['women-jeans']?->id ?? 37;
+        $womenJeans = $cats['women-bottoms']?->id ?? 10;
         $womenCoord = $cats['women-coord-sets']?->id ?? 9;
         $womenKurtas = $cats['women-kurtas']?->id ?? 6;
         $womenEthnic = $cats['women-ethnic-sets']?->id ?? 4;
@@ -1762,6 +1762,171 @@ class LimeRoadExpandedCatalogSeeder extends Seeder
                 ['slug' => $ld['slug']],
                 $ld
             );
+        }
+
+        // 10. Guarantee EVERY Category has at least 8 Rich Bengali + English Products with Category-Accurate 4-Photo Collage Galleries
+        $categoryPhotoPools = [
+            'footwear' => [
+                'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?auto=format&fit=crop&w=600&q=80',
+            ],
+            'sarees' => [
+                'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80',
+            ],
+            'accessories' => [
+                'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80',
+            ],
+            'boys' => [
+                'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80',
+            ],
+            'girls' => [
+                'https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80',
+            ],
+        ];
+
+        $galleryPools = [
+            'women' => [
+                'https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=80',
+            ],
+            'men' => [
+                'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80',
+            ],
+            'kids' => [
+                'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=600&q=80',
+            ],
+            'home' => [
+                'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=600&q=80',
+            ],
+        ];
+
+        $bengaliStylePrefixes = [
+            'প্রিমিয়াম ডিজাইনার',
+            'এক্সক্লুসিভ ফেস্টিভ',
+            'ট্রেন্ডি কটন ও কমফোর্ট',
+            'রয়্যাল কালেকশন',
+            'কমফোর্ট ফিট ক্যাজুয়াল',
+            'সিগনেচার পার্টি স্টাইল',
+            'মডার্ন ক্লাসিক',
+            'লাক্সারি স্পেশাল',
+        ];
+        $brandList = ['V-Mart', 'SOCH', 'Aurelia', 'Miss Chase', 'Oxolloxo', 'Highlander', 'Crimsoune Club', 'Vaamsi'];
+        $badgesList = ['+27', '+24', '+29', '+20', '+12', '+21', '+19', '+25'];
+
+        foreach (Category::all() as $cat) {
+            $existingCount = Product::where('category_id', $cat->id)->count();
+            $seg = in_array($cat->segment, ['women', 'men', 'kids', 'home']) ? $cat->segment : 'kids';
+
+            // Pick category-specific photo pool so shoes have shoe photos, sarees have saree photos, etc.
+            if (str_contains($cat->slug, 'footwear')) {
+                $pool = $categoryPhotoPools['footwear'];
+            } elseif (str_contains($cat->slug, 'sarees')) {
+                $pool = $categoryPhotoPools['sarees'];
+            } elseif (str_contains($cat->slug, 'accessories') || str_contains($cat->slug, 'watches')) {
+                $pool = $categoryPhotoPools['accessories'];
+            } elseif (str_contains($cat->slug, 'boys')) {
+                $pool = $categoryPhotoPools['boys'];
+            } elseif (str_contains($cat->slug, 'girls')) {
+                $pool = $categoryPhotoPools['girls'];
+            } else {
+                $pool = $galleryPools[$seg] ?? $galleryPools['women'];
+            }
+            $poolCount = count($pool);
+
+            // Build rich Bengali + Banglish + English keywords for this specific category & segment
+            $extraKeywords = match (true) {
+                str_contains($cat->slug, 'footwear') => 'শুজ জুতো জুতা ফুটওয়্যার স্নিকার্স স্যান্ডেল Shoes Footwear Sneakers Sandals',
+                str_contains($cat->slug, 'boys') => 'বয়েজ ছেলে ছেলেদের কিডস বাচ্চাদের Boys Kids',
+                str_contains($cat->slug, 'girls') => 'গার্লস মেয়ে মেয়েদের কিডস বাচ্চাদের ফ্রক Girls Kids Frocks',
+                $seg === 'kids' => 'কিডস বাচ্চাদের শিশু ছোটদের বয়েজ গার্লস Kids Boys Girls',
+                $seg === 'women' => 'ওম্যান মহিলা মহিলাদের মেয়েদের লেডিস Women Ladies',
+                $seg === 'men' => 'মেন পুরুষ পুরুষদের মেনস Men Mens',
+                $seg === 'home' => 'হোম ডেকর বেডশিট কুশন রান্নাঘর Home Decor',
+                default => '',
+            };
+
+            for ($i = $existingCount + 1; $i <= 8; $i++) {
+                $prefix = $bengaliStylePrefixes[($i - 1) % count($bengaliStylePrefixes)];
+                $brand = $brandList[($cat->id + $i) % count($brandList)];
+                $img0 = $pool[($cat->id + $i) % $poolCount];
+                $img1 = $pool[($cat->id + $i + 1) % $poolCount];
+                $img2 = $pool[($cat->id + $i + 2) % $poolCount];
+                $img3 = $pool[($cat->id + $i + 3) % $poolCount];
+                $price = 349 + (($i * 70) % 650);
+                $mrp = $price + 750 + (($i * 100) % 900);
+                $disc = (int) round((($mrp - $price) / $mrp) * 100);
+                $slugKeywords = str_replace('-', ' ', $cat->slug);
+
+                Product::updateOrCreate(
+                    ['slug' => "{$cat->slug}-collection-item-{$i}"],
+                    [
+                        'category_id' => $cat->id,
+                        'title' => "{$prefix} {$cat->name} কালেকশন ({$brand} #{$i})",
+                        'brand' => $brand,
+                        'segment' => $seg,
+                        'price' => $price,
+                        'mrp' => $mrp,
+                        'discount_percent' => $disc,
+                        'image' => $img0,
+                        'gallery' => [$img0, $img1, $img2, $img3],
+                        'sizes' => str_contains($cat->slug, 'footwear')
+                            ? ['6', '7', '8', '9', '10']
+                            : ($seg === 'kids' ? ['2-3 Yrs', '4-5 Yrs', '6-7 Yrs', '8-9 Yrs'] : ['S', 'M', 'L', 'XL', 'XXL']),
+                        'colors' => ['নীল (Blue)', 'গোলাপি (Pink)', 'কালো (Black)', 'সাদা (White)'],
+                        'specs' => [
+                            'কাপড়ের উপাদান' => str_contains($cat->slug, 'footwear') ? 'প্রিমিয়াম সিন্থেটিক ও মেমোরি ফোম সোল' : '১০০% প্রিমিয়াম কটন ও সিল্ক ব্লেন্ড',
+                            'ফিট' => 'রেগুলার কমফোর্ট ফিট',
+                            'ক্যাটাগরি' => "{$cat->name} ({$slugKeywords} {$extraKeywords})",
+                        ],
+                        'description' => "{$prefix} {$cat->name} ({$slugKeywords} {$extraKeywords}) — আরামদায়ক ও আকর্ষণীয় ফ্যাশন কালেকশন। ক্যাশ অন ডেলিভারি ও ৭ দিনে সহজ রিটার্ন সুবিধা।",
+                        'rating' => 4.2 + (($i % 8) * 0.1),
+                        'reviews_count' => 180 + ($i * 45),
+                        'likes_count' => 850 + ($i * 190),
+                        'stock' => 75,
+                        'badge' => $badgesList[($cat->id + $i) % count($badgesList)],
+                        'is_trending' => true,
+                    ]
+                );
+            }
         }
     }
 }
