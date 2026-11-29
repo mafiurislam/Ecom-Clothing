@@ -411,6 +411,53 @@ class LimeRoadController extends Controller
     }
 
     // =========================================================================
+    // ADMIN AUTHENTICATION (Protected by admin12345 / admin123)
+    // =========================================================================
+
+    public function adminLoginForm(Request $request)
+    {
+        if ($request->session()->get('admin_logged_in') === true) {
+            return redirect()->route('admin.dashboard');
+        }
+        $this->ensureDatabaseReady();
+        $settings = SiteSetting::getAllKeyed();
+        return view('limeroad.admin_login', compact('settings'));
+    }
+
+    public function adminLogin(Request $request)
+    {
+        $request->validate([
+            'username' => 'required|string',
+            'password' => 'required|string',
+        ]);
+
+        $username = trim($request->input('username'));
+        $password = (string)$request->input('password');
+
+        if ($username === 'admin12345' && $password === 'admin123') {
+            $request->session()->put('admin_logged_in', true);
+            $request->session()->put('admin_user', 'admin12345');
+            $request->session()->put('admin_login_time', now()->toDateTimeString());
+            $request->session()->regenerate();
+
+            return redirect()->route('admin.dashboard')->with('status', 'স্বাগতম! আপনি সফলভাবে অ্যাডমিন প্যানেলে লগইন করেছেন।');
+        }
+
+        return back()
+            ->withErrors(['login' => 'ভুল ইউজারনেম অথবা পাসওয়ার্ড! অনুগ্রহ করে সঠিক ইউজারনেম ও পাসওয়ার্ড দিন।'])
+            ->withInput($request->except('password'));
+    }
+
+    public function adminLogout(Request $request)
+    {
+        $request->session()->forget(['admin_logged_in', 'admin_user', 'admin_login_time']);
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('admin.login')->with('status', 'সফলভাবে অ্যাডমিন প্যানেল থেকে লগআউট করা হয়েছে।');
+    }
+
+    // =========================================================================
     // PREMIUM FULL-FEATURED E-COMMERCE ADMIN DASHBOARD & DYNAMIC CRUD METHODS
     // =========================================================================
 

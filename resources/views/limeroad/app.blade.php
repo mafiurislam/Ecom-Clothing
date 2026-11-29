@@ -2348,7 +2348,6 @@
 
                         <ul class="pp-links">
                             <li><button type="button" onclick="openWishlistSheet()">❤️ পছন্দের তালিকা (<span id="wishlistBadge">0</span>)</button></li>
-                            <li><a href="{{ route('admin.dashboard') }}" style="color:var(--lr-pink);font-weight:700;">⚙️ অ্যাডমিন ড্যাশবোর্ড</a></li>
                         </ul>
                     </div>
                 </div>
@@ -2661,12 +2660,9 @@
                         <span style="color:#22C55E;font-weight:700;">💬 হোয়াটসঅ্যাপ:</span> 
                         <a href="https://wa.me/919883398842?text=নমস্কার,%20MDX%20Fashion%20থেকে%20কেনাকাটার%20জন্য%20যোগাযোগ%20করছি" target="_blank" style="color:#22C55E;text-decoration:none;font-weight:700;">৯৮৮৩৩ ৯৮৮৪২</a>
                     </div>
-                    <div style="margin-bottom:8px;">
+                    <div>
                         <span style="color:#93C5FD;font-weight:700;">✉️ ইমেল:</span> 
                         <a href="mailto:ska903138@gmail.com" style="color:#93C5FD;text-decoration:none;">ska903138@gmail.com</a>
-                    </div>
-                    <div style="margin-top:14px;">
-                        <a href="{{ route('admin.dashboard') }}" style="color:#D4AF37;font-size:12px;font-weight:700;text-decoration:none;">⚙️ অ্যাডমিন লগইন</a>
                     </div>
                 </div>
             </div>
@@ -2751,9 +2747,6 @@
                     <button type="button" class="m-dd-item" onclick="showToast('✓ ৭ দিনে সহজ রিটার্ন ও এক্সচেঞ্জ সুবিধা')">
                         <span class="m-dd-item-left"><span class="m-dd-circle-icon">🔄</span><span>রিটার্ন পলিসি (৭ দিন)</span></span><span>❯</span>
                     </button>
-                    <a href="{{ route('admin.dashboard') }}" class="m-dd-item" style="color:#D4AF37;">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">⚙️</span><span>অ্যাডমিন ড্যাশবোর্ড</span></span><span>❯</span>
-                    </a>
                     <div style="padding:16px;font-size:12px;color:#9CA3AF;text-align:center;">© ২০২৬ MDX Fashion. সর্বস্বত্ব সংরক্ষিত।</div>
                 </div>
             </div>
@@ -3392,7 +3385,6 @@
                         <div style="font-size:15px;font-weight:700;" id="ordersUserHeader">MDX প্রিয় গ্রাহক</div>
                         <div style="font-size:12px;opacity:0.95;margin-top:2px;">পয়েন্ট ব্যালেন্স: <b id="lrCreditsDisplay">২৫০ পয়েন্ট</b></div>
                     </div>
-                    <a href="{{ route('admin.dashboard') }}" style="background:#D4AF37;color:#111827;text-decoration:none;padding:7px 12px;border-radius:5px;font-size:11.5px;font-weight:700;">⚙️ অ্যাডমিন</a>
                 </div>
 
                 <h5 style="font-size:13px;font-weight:800;margin-bottom:10px;">সাম্প্রতিক অর্ডারসমূহ ({{ $recentOrders->count() }})</h5>

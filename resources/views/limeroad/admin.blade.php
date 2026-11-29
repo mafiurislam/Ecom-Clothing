@@ -298,9 +298,76 @@
         }
         @media (max-width: 1024px) {
             .grid-2, .grid-equal { grid-template-columns: 1fr; }
-            .admin-sidebar { transform: translateX(-100%); }
+            .admin-sidebar {
+                transform: translateX(-100%);
+                z-index: 999;
+                width: 290px;
+            }
             .admin-sidebar.open { transform: translateX(0); }
             .admin-main { margin-left: 0; }
+            .admin-mobile-toggle { display: flex !important; }
+            .sidebar-close-btn { display: flex !important; }
+            .admin-topbar { padding: 0 16px; height: 62px; }
+            .admin-content { padding: 16px 12px 40px; }
+            .hide-mobile { display: none !important; }
+            .topbar-title h2 { font-size: 14.5px; }
+            .topbar-title p { display: none; }
+        }
+
+        .admin-mobile-toggle {
+            display: none;
+            background: #F1F5F9;
+            border: 1px solid #CBD5E1;
+            color: #0F172A;
+            width: 40px;
+            height: 40px;
+            border-radius: 9px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        .sidebar-close-btn {
+            display: none;
+            background: rgba(255,255,255,0.12);
+            border: none;
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .admin-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            z-index: 990;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            backdrop-filter: blur(2px);
+        }
+        .admin-backdrop.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .btn-logout {
+            background: #FEE2E2;
+            color: #DC2626;
+            border: 1px solid #FCA5A5;
+        }
+        .btn-logout:hover {
+            background: #FCA5A5;
+            color: #991B1B;
+        }
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         /* Forms */
@@ -420,76 +487,102 @@
          ===================================================== -->
     <aside class="admin-sidebar" id="adminSidebar">
         <div class="sidebar-brand">
-            <a href="{{ route('admin.dashboard') }}" class="sb-logo">
-                <span>LIME<span class="pink">ROAD</span></span>
-                <span class="sb-badge">ADMIN PRO</span>
-            </a>
+            <div style="display:flex;align-items:center;gap:10px;">
+                <img src="{{ asset('images/logo.png') }}" alt="MDX" style="width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37;box-shadow:0 2px 8px rgba(212,175,55,0.3);">
+                <div>
+                    <div style="font-size:16px;font-weight:900;letter-spacing:0.5px;color:#fff;">MDX <span style="color:#D4AF37;">FASHION</span></div>
+                    <div style="font-size:10.5px;color:#94A3B8;font-weight:700;">অ্যাডমিন কন্ট্রোল সেন্টার</div>
+                </div>
+            </div>
+            <button type="button" class="sidebar-close-btn" onclick="closeAdminSidebar()" aria-label="মেনু বন্ধ করুন">✕</button>
         </div>
 
         <div class="sidebar-menu">
-            <div class="menu-section-label">Core Analytics</div>
+            <div class="menu-section-label">ড্যাশবোর্ড ও রিপোর্ট</div>
             <button type="button" class="menu-btn {{ $activeTab === 'overview' ? 'active' : '' }}" onclick="switchTab('overview', this)">
-                <span class="menu-btn-left"><span class="menu-icon">📊</span><span>Dashboard Overview</span></span>
+                <span class="menu-btn-left"><span class="menu-icon">📊</span><span>ড্যাশবোর্ড ওভারভিউ</span></span>
             </button>
 
-            <div class="menu-section-label">Website Customization</div>
-            <button type="button" class="menu-btn {{ $activeTab === 'settings' ? 'active' : '' }}" onclick="switchTab('settings', this)">
-                <span class="menu-btn-left"><span class="menu-icon">🎨</span><span>Theme & CMS Settings</span></span>
-            </button>
-            <button type="button" class="menu-btn {{ $activeTab === 'banners' ? 'active' : '' }}" onclick="switchTab('banners', this)">
-                <span class="menu-btn-left"><span class="menu-icon">🖼️</span><span>Hero Banners</span></span>
-                <span class="menu-count">{{ $banners->count() }}</span>
+            <div class="menu-section-label">অর্ডার ও সেলস</div>
+            <button type="button" class="menu-btn {{ $activeTab === 'orders' ? 'active' : '' }}" onclick="switchTab('orders', this)">
+                <span class="menu-btn-left"><span class="menu-icon">📦</span><span>অর্ডার ম্যানেজমেন্ট</span></span>
+                <span class="menu-count">{{ $orders->count() }}</span>
             </button>
 
-            <div class="menu-section-label">Catalog & Social CRUD</div>
-            <button type="button" class="menu-btn {{ $activeTab === 'categories' ? 'active' : '' }}" onclick="switchTab('categories', this)">
-                <span class="menu-btn-left"><span class="menu-icon">🗂️</span><span>Categories & Menu</span></span>
-                <span class="menu-count">{{ $categories->count() }}</span>
-            </button>
+            <div class="menu-section-label">প্রোডাক্ট ও ক্যাটালগ CRUD</div>
             <button type="button" class="menu-btn {{ $activeTab === 'products' ? 'active' : '' }}" onclick="switchTab('products', this)">
-                <span class="menu-btn-left"><span class="menu-icon">🛍️</span><span>Products & Inventory</span></span>
+                <span class="menu-btn-left"><span class="menu-icon">🛍️</span><span>প্রোডাক্ট ও ইনভেন্টরি</span></span>
                 <span class="menu-count">{{ $products->count() }}</span>
             </button>
+            <button type="button" class="menu-btn {{ $activeTab === 'categories' ? 'active' : '' }}" onclick="switchTab('categories', this)">
+                <span class="menu-btn-left"><span class="menu-icon">🗂️</span><span>ক্যাটাগরি সমূহ</span></span>
+                <span class="menu-count">{{ $categories->count() }}</span>
+            </button>
+            <button type="button" class="menu-btn {{ $activeTab === 'banners' ? 'active' : '' }}" onclick="switchTab('banners', this)">
+                <span class="menu-btn-left"><span class="menu-icon">🖼️</span><span>হিরো ব্যানার ও স্লাইডার</span></span>
+                <span class="menu-count">{{ $banners->count() }}</span>
+            </button>
             <button type="button" class="menu-btn {{ $activeTab === 'looks' ? 'active' : '' }}" onclick="switchTab('looks', this)">
-                <span class="menu-btn-left"><span class="menu-icon">✨</span><span>Scrapbook Looks</span></span>
+                <span class="menu-btn-left"><span class="menu-icon">✨</span><span>স্ক্র্যাপবুক লুকস</span></span>
                 <span class="menu-count">{{ $looks->count() }}</span>
             </button>
 
-            <div class="menu-section-label">Sales & Marketing</div>
-            <button type="button" class="menu-btn {{ $activeTab === 'orders' ? 'active' : '' }}" onclick="switchTab('orders', this)">
-                <span class="menu-btn-left"><span class="menu-icon">📦</span><span>Order Management</span></span>
-                <span class="menu-count">{{ $orders->count() }}</span>
-            </button>
+            <div class="menu-section-label">মার্কেটিং ও গ্রাহক</div>
             <button type="button" class="menu-btn {{ $activeTab === 'coupons' ? 'active' : '' }}" onclick="switchTab('coupons', this)">
-                <span class="menu-btn-left"><span class="menu-icon">🎟️</span><span>Coupons & Offers</span></span>
+                <span class="menu-btn-left"><span class="menu-icon">🎟️</span><span>কুপন ও স্পেশাল ছাড়</span></span>
                 <span class="menu-count">{{ $coupons->count() }}</span>
             </button>
             <button type="button" class="menu-btn {{ $activeTab === 'reviews' ? 'active' : '' }}" onclick="switchTab('reviews', this)">
-                <span class="menu-btn-left"><span class="menu-icon">⭐</span><span>Customer Reviews</span></span>
+                <span class="menu-btn-left"><span class="menu-icon">⭐</span><span>কাস্টমার রিভিউ</span></span>
                 <span class="menu-count">{{ $reviews->count() }}</span>
+            </button>
+
+            <div class="menu-section-label">সাইট কনফিগারেশন</div>
+            <button type="button" class="menu-btn {{ $activeTab === 'settings' ? 'active' : '' }}" onclick="switchTab('settings', this)">
+                <span class="menu-btn-left"><span class="menu-icon">🎨</span><span>ওয়েবসাইট ও CMS সেটিংস</span></span>
             </button>
         </div>
 
         <div class="sidebar-footer">
-            <a href="{{ route('home') }}" target="_blank" class="view-store-btn">
-                🌐 Open Live Website ↗
+            <a href="{{ route('home') }}" target="_blank" class="view-store-btn" style="margin-bottom:8px;">
+                🌐 মূল ওয়েবসাইট দেখুন ↗
             </a>
+            <form action="{{ route('admin.logout') }}" method="POST" onsubmit="return confirm('আপনি কি নিশ্চিত যে অ্যাডমিন প্যানেল থেকে লগআউট করতে চান?')">
+                @csrf
+                <button type="submit" style="width:100%;border:1px solid rgba(239,68,68,0.4);background:rgba(239,68,68,0.18);color:#FCA5A5;padding:10px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:0.2s;">
+                    🚪 অ্যাডমিন লগআউট
+                </button>
+            </form>
         </div>
     </aside>
+
+    <!-- Mobile Sidebar Dimmer Backdrop -->
+    <div class="admin-backdrop" id="adminBackdrop" onclick="closeAdminSidebar()"></div>
 
     <!-- =====================================================
          MAIN CONTENT AREA
          ===================================================== -->
     <div class="admin-main">
         <header class="admin-topbar">
-            <div class="topbar-title">
-                <h2 id="topbarHeading">📊 LimeRoad E-Commerce Control Center</h2>
-                <p>Full Dynamic CRUD • SQLite Database • Instant Live Storefront Sync</p>
+            <div style="display:flex;align-items:center;">
+                <button type="button" class="admin-mobile-toggle" onclick="toggleAdminSidebar()" aria-label="মেনু খুলুন">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                </button>
+                <div class="topbar-title">
+                    <h2 id="topbarHeading">📊 MDX Fashion কন্ট্রোল সেন্টার</h2>
+                    <p>ফুল ডায়নামিক ম্যানেজমেন্ট • SQLite ডাটাবেস • ইনস্ট্যান্ট লাইভ সিঙ্ক</p>
+                </div>
             </div>
             <div class="topbar-actions">
-                <button type="button" class="btn btn-pink" onclick="switchTab('products')">+ Add Product</button>
-                <button type="button" class="btn btn-dark" onclick="switchTab('banners')">+ Add Banner</button>
-                <a href="{{ route('home') }}" class="btn" style="background:#F1F5F9;color:#0F172A;">← Back to Store</a>
+                <button type="button" class="btn btn-pink hide-mobile" onclick="switchTab('products')">+ প্রোডাক্ট যোগ</button>
+                <button type="button" class="btn btn-dark hide-mobile" onclick="switchTab('banners')">+ ব্যানার যোগ</button>
+                <a href="{{ route('home') }}" target="_blank" class="btn" style="background:#F1F5F9;color:#0F172A;font-weight:700;">🌐 <span class="hide-mobile">লাইভ সাইট</span></a>
+                <form action="{{ route('admin.logout') }}" method="POST" style="display:inline;" onsubmit="return confirm('আপনি কি নিশ্চিত যে অ্যাডমিন প্যানেল থেকে লগআউট করতে চান?')">
+                    @csrf
+                    <button type="submit" class="btn btn-logout" title="লগআউট">
+                        <span>🚪</span> <span class="hide-mobile">লগআউট</span>
+                    </button>
+                </form>
             </div>
         </header>
 
@@ -1308,6 +1401,32 @@
     <script>
         const CATEGORIES_LIST = @json($categories);
 
+        const TAB_TITLES = {
+            overview: '📊 ড্যাশবোর্ড ওভারভিউ',
+            orders: '📦 অর্ডার ম্যানেজমেন্ট',
+            products: '🛍️ প্রোডাক্ট ও ইনভেন্টরি',
+            categories: '🗂️ ক্যাটাগরি সমূহ',
+            banners: '🖼️ হিরো ব্যানার ও স্লাইডার',
+            looks: '✨ স্ক্র্যাপবুক লুকস',
+            coupons: '🎟️ কুপন ও স্পেশাল ছাড়',
+            reviews: '⭐ কাস্টমার রিভিউ',
+            settings: '🎨 ওয়েবসাইট ও CMS সেটিংস'
+        };
+
+        function toggleAdminSidebar() {
+            const sb = document.getElementById('adminSidebar');
+            const bd = document.getElementById('adminBackdrop');
+            if (sb) sb.classList.toggle('open');
+            if (bd) bd.classList.toggle('active');
+        }
+
+        function closeAdminSidebar() {
+            const sb = document.getElementById('adminSidebar');
+            const bd = document.getElementById('adminBackdrop');
+            if (sb) sb.classList.remove('open');
+            if (bd) bd.classList.remove('active');
+        }
+
         function switchTab(tabId, btnEl) {
             document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
             const target = document.getElementById('tab-' + tabId);
@@ -1320,6 +1439,14 @@
                 const match = document.querySelector(`.sidebar-menu .menu-btn[onclick*="'${tabId}'"]`);
                 if (match) match.classList.add('active');
             }
+
+            const heading = document.getElementById('topbarHeading');
+            if (heading && TAB_TITLES[tabId]) {
+                heading.innerText = TAB_TITLES[tabId];
+            }
+
+            closeAdminSidebar();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function filterAdminTable(query, tableId) {
