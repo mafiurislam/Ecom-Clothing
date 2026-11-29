@@ -2056,25 +2056,32 @@
             line-height: 1.2;
         }
 
+        /* Pulsing Green Microphone Circle for Voice Search */
+        @keyframes lrMicPulse {
+            0% { box-shadow: 0 0 0 0 rgba(132, 204, 22, 0.55); transform: scale(1); }
+            70% { box-shadow: 0 0 0 18px rgba(132, 204, 22, 0); transform: scale(1.06); }
+            100% { box-shadow: 0 0 0 0 rgba(132, 204, 22, 0); transform: scale(1); }
+        }
+
     </style>
 </head>
 <body>
     <div id="lrToast" class="lr-toast"></div>
 
     <!-- =====================================================
-         1. MDX FASHION STICKY HEADER
+         1. LIMEROAD STICKY HEADER (1:1 Match with Screenshot 1 & 4)
          ===================================================== -->
     <header class="lr-top-header">
         <div class="lr-header-container">
             <div class="lr-header-left">
-                <a href="{{ route('home') }}" class="lr-brand-logo" style="display:flex;align-items:center;text-decoration:none;" title="MDX Fashion">
-                    <img src="{{ asset('images/logo.png') }}" alt="MDX Fashion" style="height:56px;width:56px;object-fit:cover;border-radius:50%;border:2px solid #D4AF37;box-shadow:0 2px 8px rgba(0,0,0,0.12);transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+                <a href="{{ route('home') }}" class="lr-brand-logo" style="font-family:Georgia, 'Times New Roman', serif;font-style:italic;font-weight:900;font-size:28px;color:#111111;letter-spacing:-0.5px;text-decoration:none;" title="LimeRoad">
+                    LimeRoad
                 </a>
 
                 <nav class="lr-primary-nav" id="primaryMegaNav">
                     <!-- WOMEN -->
                     <div class="lr-nav-item has-mega">
-                        <a href="{{ route('home', ['segment' => 'women']) }}" class="lr-nav-link {{ $segment === 'women' ? 'active' : '' }}">মহিলা</a>
+                        <a href="{{ route('home', ['segment' => 'women']) }}" class="lr-nav-link {{ $segment === 'women' ? 'active' : '' }}">WOMEN</a>
                         <div class="mega-dropdown-box">
                             <div class="mega-col">
                                 <a href="{{ route('home', ['segment' => 'women', 'category' => 'women-ethnic-sets']) }}" class="mega-pill-heading">Ethnic Wear</a>
@@ -2365,12 +2372,12 @@
 
                     <!-- OFFERS -->
                     <div class="lr-nav-item no-mega">
-                        <a href="{{ route('home', ['segment' => 'offers']) }}" class="lr-nav-link offers-color {{ $segment === 'offers' ? 'active' : '' }}">সেরা অফার</a>
+                        <a href="{{ route('home', ['segment' => 'offers']) }}" class="lr-nav-link offers-color {{ $segment === 'offers' ? 'active' : '' }}">OFFERS</a>
                     </div>
 
-                    <!-- ALL / STORE -->
+                    <!-- VMART -->
                     <div class="lr-nav-item no-mega">
-                        <a href="{{ route('home', ['segment' => 'all']) }}" class="lr-nav-link vmart-color {{ $segment === 'all' ? 'active' : '' }}">সকল কালেকশন</a>
+                        <a href="{{ route('home', ['segment' => 'all']) }}" class="lr-nav-link vmart-color {{ $segment === 'all' ? 'active' : '' }}">VMART</a>
                     </div>
                 </nav>
             </div>
@@ -2380,50 +2387,49 @@
 
                 <button type="button" class="lr-util-item" onclick="openScrapbookModal()">
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="#212121"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z"/></svg>
-                    <span class="u-label">লুকস</span>
+                    <span class="u-label">SCRAPBOOK</span>
                 </button>
 
                 <button type="button" class="lr-util-item" onclick="toggleSearchBar()">
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="2.2"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.35" y2="16.35"/></svg>
-                    <span class="u-label">অনুসন্ধান</span>
+                    <span class="u-label">SEARCH</span>
                 </button>
 
                 <button type="button" class="lr-util-item" onclick="openCartSheet()">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="#212121"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
                     <span class="util-badge" id="cartBadge">0</span>
-                    <span class="u-label">ব্যাগ</span>
+                    <span class="u-label">CART</span>
                 </button>
 
-                <!-- PROFILE Popover -->
+                <!-- PROFILE Popover (1:1 Match with Screenshot 6) -->
                 <div class="profile-popover-wrap" id="profileWrap">
                     <button type="button" class="lr-util-item" onclick="document.getElementById('profileWrap').classList.toggle('open')">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="#212121"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-                        <span class="u-label">প্রোফাইল</span>
+                        <span class="u-label">PROFILE</span>
                     </button>
 
                     <div class="profile-popover">
-                        <div class="pp-welcome" id="userWelcomeTitle">স্বাগতম!</div>
-                        <div class="pp-sub" id="userWelcomeSub">অ্যাকাউন্ট ও অর্ডার দেখতে</div>
-                        <button type="button" class="pp-login-btn" id="userLoginBtn" onclick="openLoginModal()">লগইন করুন</button>
+                        <div class="pp-welcome" id="userWelcomeTitle">WELCOME!</div>
+                        <div class="pp-sub" id="userWelcomeSub">To view account details</div>
+                        <button type="button" class="pp-login-btn" id="userLoginBtn" onclick="openLoginModal()">LOGIN</button>
 
                         <div class="pp-divider"></div>
                         <ul class="pp-links">
-                            <li><button type="button" onclick="openProfileOrdersSheet()">আমার অর্ডারসমূহ</button></li>
-                            <li><button type="button" onclick="openProfileOrdersSheet()">রিটার্ন ও পরিবর্তন</button></li>
-                            <li><button type="button" onclick="openProfileOrdersSheet()">এমডিএক্স পয়েন্ট ও অফার</button></li>
+                            <li><button type="button" onclick="openProfileOrdersSheet()">ORDERS</button></li>
+                            <li><button type="button" onclick="openProfileOrdersSheet()">RETURN REPLACEMENT</button></li>
+                            <li><button type="button" onclick="openProfileOrdersSheet()">LR CREDITS</button></li>
                         </ul>
 
                         <div class="pp-divider"></div>
-                        <div style="background:#F9FAFB;padding:10px 12px;border-radius:6px;margin:4px 0 10px;font-size:11.5px;border:1px solid #E5E7EB;">
-                            <div style="font-weight:700;color:#111827;margin-bottom:4px;">গ্রাহক সহায়তা ও হেল্পলাইন:</div>
-                            <div style="color:#374151;margin-bottom:3px;">📞 ফোন: <b>+৯১ ৯৮৮৩৩ ৯৮৮৪২</b></div>
-                            <div style="color:#16A34A;margin-bottom:3px;">💬 হোয়াটসঅ্যাপ: <b>৯৮৮৩৩ ৯৮৮৪২</b></div>
-                            <div style="color:#4B5563;">✉️ ইমেল: <b>ska903138@gmail.com</b></div>
+                        <ul class="pp-links">
+                            <li><button type="button" onclick="showToast('📞 Customer Support: +91 98833 98842')">CUSTOMER SUPPORT</button></li>
+                            <li><button type="button" onclick="openWishlistSheet()">FAQ & HELP (<span id="wishlistBadge">0</span>)</button></li>
+                        </ul>
+
+                        <div class="pp-divider"></div>
+                        <div style="padding-top:4px;">
+                            <button type="button" onclick="showToast('🌐 Language switched')" style="background:#757575;color:#FFFFFF;border:none;border-radius:14px;padding:4px 14px;font-size:12px;font-weight:700;cursor:pointer;">हिन्दी</button>
                         </div>
-
-                        <ul class="pp-links">
-                            <li><button type="button" onclick="openWishlistSheet()">❤️ পছন্দের তালিকা (<span id="wishlistBadge">0</span>)</button></li>
-                        </ul>
                     </div>
                 </div>
             </div>
@@ -2437,34 +2443,34 @@
     <div class="search-modal-bar" id="searchModalBar">
         <form action="{{ route('home') }}" method="GET" style="width:100%;max-width:760px;display:flex;gap:10px;align-items:center;">
             <input type="hidden" name="segment" value="{{ $segment }}">
-            <input type="text" name="q" id="topSearchInput" value="{{ $search }}" placeholder="পোশাক, শাড়ি, কুর্তি, জিন্স, জামা বা ব্র্যান্ড খুঁজুন..." class="form-input" style="margin:0;height:42px;font-size:14px;flex:1;">
-            <button type="button" onclick="startVoiceSearch('desktop')" title="ভয়েস দিয়ে অনুসন্ধান করুন" style="background:#F0FDF4;border:1.5px solid #BBF7D0;border-radius:6px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;color:#059669;cursor:pointer;flex-shrink:0;transition:all 0.2s;">
+            <input type="text" name="q" id="topSearchInput" value="{{ $search }}" placeholder="Search for Products, Brands and More..." class="form-input" style="margin:0;height:42px;font-size:14px;flex:1;">
+            <button type="button" onclick="openVoiceSearchFlow()" title="Voice Search" style="background:#F7FEE7;border:1.5px solid #84CC16;border-radius:6px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;color:#65A30D;cursor:pointer;flex-shrink:0;transition:all 0.2s;">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
             </button>
-            <button type="submit" class="btn-fill-pink" style="flex:0 0 110px;height:42px;padding:0;">অনুসন্ধান</button>
+            <button type="submit" class="btn-fill-pink" style="flex:0 0 110px;height:42px;padding:0;">SEARCH</button>
             <button type="button" onclick="toggleSearchBar()" style="border:none;background:#F3F4F6;width:42px;height:42px;border-radius:5px;cursor:pointer;font-size:16px;">✕</button>
         </form>
     </div>
 
     <!-- =====================================================
          2. SUB-TABS (WOMEN | MEN | GIRLS | BOYS) + MY FEED
-            & 14 CIRCULAR BUBBLES + SCROLLBAR
+            & 14 CIRCULAR BUBBLES + SCROLLBAR (1:1 Screenshot 1 & 7)
          ===================================================== -->
     <section class="lr-subnav-section">
         <div class="sub-gender-tabs">
-            <a href="{{ route('home', ['segment' => 'women']) }}" class="sub-gender-tab {{ $segment === 'women' ? 'active' : '' }}">মহিলা</a>
-            <a href="{{ route('home', ['segment' => 'men']) }}" class="sub-gender-tab {{ $segment === 'men' ? 'active' : '' }}">পুরুষ</a>
-            <a href="{{ route('home', ['segment' => 'kids', 'category' => 'kids-girls-dresses']) }}" class="sub-gender-tab {{ ($activeCategory && $activeCategory->slug === 'kids-girls-dresses') ? 'active' : '' }}">মেয়েদের কালেকশন</a>
-            <a href="{{ route('home', ['segment' => 'kids', 'category' => 'kids-boys-sets']) }}" class="sub-gender-tab {{ ($activeCategory && $activeCategory->slug === 'kids-boys-sets') ? 'active' : '' }}">ছেলেদের কালেকশন</a>
+            <a href="{{ route('home', ['segment' => 'women']) }}" class="sub-gender-tab {{ $segment === 'women' ? 'active' : '' }}">WOMEN</a>
+            <a href="{{ route('home', ['segment' => 'men']) }}" class="sub-gender-tab {{ $segment === 'men' ? 'active' : '' }}">MEN</a>
+            <a href="{{ route('home', ['segment' => 'kids', 'category' => 'kids-girls-dresses']) }}" class="sub-gender-tab {{ ($activeCategory && $activeCategory->slug === 'kids-girls-dresses') ? 'active' : '' }}">GIRLS</a>
+            <a href="{{ route('home', ['segment' => 'kids', 'category' => 'kids-boys-sets']) }}" class="sub-gender-tab {{ ($activeCategory && $activeCategory->slug === 'kids-boys-sets') ? 'active' : '' }}">BOYS</a>
         </div>
 
         <div class="bubbles-row-wrap">
             <div class="my-feed-bubble-group">
                 <a href="{{ route('home', ['segment' => $segment]) }}" class="my-feed-item">
                     <div class="my-circle">
-                        <div class="my-circle-inner" style="font-size:11px;font-weight:900;">MDX</div>
+                        <div class="my-circle-inner">MY</div>
                     </div>
-                    <span class="bubble-label" style="margin-top:6px;">আমার ফিড</span>
+                    <span class="bubble-label" style="margin-top:6px;">MY FEED</span>
                 </a>
                 <div class="my-vertical-divider"></div>
             </div>
@@ -2484,7 +2490,7 @@
     </section>
 
     <!-- =====================================================
-         3. 2-UP PROMOTIONAL BANNERS STRIP
+         3. 2-UP PROMOTIONAL BANNERS STRIP (1:1 Screenshot 1 & 7)
          ===================================================== -->
     @if(!$activeCategory && !$search && $banners->count() > 0)
     <section class="banners-strip-wrap">
@@ -2493,12 +2499,12 @@
             <div class="promo-banner-card" onclick="window.location.href='{{ route('home', ['segment' => 'women', 'category' => $bFirst->link_category ?? 'women-bottoms']) }}'">
                 <img src="{{ $bFirst->image }}" alt="{{ $bFirst->title }}" class="banner-bg-img">
                 <div class="banner-left-overlay">
-                    <div class="b-pink-title">বটমওয়্যার কালেকশন</div>
-                    <div class="b-white-title">প্রতিটি দিনের সেরা লুক</div>
-                    <div class="b-sub">{{ $bFirst->subtitle ?: 'জিন্স | ট্রাউজার | স্কার্ট | শর্টস ও আরও অনেক' }}</div>
+                    <div class="b-pink-title">Bottomwear</div>
+                    <div class="b-white-title">For Every Mood</div>
+                    <div class="b-sub">{{ $bFirst->subtitle ?: 'Jeans | Trousers | Skirts | Shorts & more' }}</div>
                     <div class="banner-pink-box">
-                        <b>১৫% ছাড়</b>
-                        <span>কুপন কোড: MDX15</span>
+                        <b>15% OFF</b>
+                        <span>on prepaid orders</span>
                     </div>
                 </div>
                 <div class="banner-dots">
@@ -2515,13 +2521,13 @@
             <div class="promo-banner-card" style="background:#ECEFF1;" onclick="window.location.href='{{ route('home', ['segment' => 'women', 'category' => $bSecond->link_category ?? 'women-tops']) }}'">
                 <img src="{{ $bSecond->image }}" alt="{{ $bSecond->title }}" class="banner-bg-img" style="width:68%;">
                 <div style="position:absolute;top:0;right:0;bottom:0;width:38%;background:rgba(245,245,245,0.96);padding:14px 12px;display:flex;flex-direction:column;justify-content:center;text-align:right;">
-                    <div style="font-size:22px;font-weight:900;color:#BC7A6B;line-height:0.95;">MDX</div>
-                    <div style="font-size:22px;font-weight:900;color:#4E241E;line-height:1;">TRENDS</div>
-                    <div style="font-size:11px;font-weight:700;color:#212121;margin-top:2px;">দৈনন্দিন সেরা স্টাইল</div>
+                    <div style="font-size:24px;font-weight:900;color:#BC7A6B;line-height:0.95;">MOVE</div>
+                    <div style="font-size:24px;font-weight:900;color:#4E241E;line-height:1;">MORE</div>
+                    <div style="font-size:11.5px;font-weight:700;color:#212121;margin-top:2px;">Sweat Better</div>
                     <div style="width:34px;height:3px;background:#212121;margin:7px 0 7px auto;"></div>
-                    <div style="font-size:9.5px;color:#555;line-height:1.3;">সহজ ক্যাশ অন ডেলিভারি<br>ও ফ্রি রিটার্ন</div>
-                    <div style="font-size:8.5px;color:#777;margin-top:7px;">শুরু মাত্র</div>
-                    <div style="font-size:20px;font-weight:900;color:#000;line-height:1;">₹২৪৯</div>
+                    <div style="font-size:9px;color:#555;line-height:1.3;">Sportswear for Your<br>Everyday Hustle</div>
+                    <div style="font-size:8.5px;color:#777;margin-top:7px;">Starting From</div>
+                    <div style="font-size:20px;font-weight:900;color:#000;line-height:1;">₹249</div>
                 </div>
             </div>
         </div>
@@ -2586,16 +2592,11 @@
                                 <button type="button" class="story-icon-btn" id="lookLikeBtn-{{ $look->id }}" onclick="toggleLikeItem('look', {{ $look->id }})" title="Like Story">
                                     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#D3145A" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                                 </button>
-                                <button type="button" class="story-icon-btn" onclick="shareOnWhatsApp('MDX Fashion কালেকশন: {{ addslashes($look->curator_name) }}')" title="Share Story">
+                                <button type="button" class="story-icon-btn" onclick="shareOnWhatsApp('LimeRoad Exclusive Story by {{ addslashes($look->curator_name) }}')" title="Share Story">
                                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="1.9"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
                                 </button>
                             </div>
                         </div>
-
-                        <button type="button" class="m-wa-order-btn" onclick="event.stopPropagation(); orderProductOnWhatsApp({{ $mainProd->id ?? 1 }})" style="margin: 6px 12px 12px; width: calc(100% - 24px); border-radius: 6px; padding: 7px 10px; font-size: 12px;">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.22-.19-.47-.32z"/></svg>
-                            <span>হোয়াটসঅ্যাপে অর্ডার করুন</span>
-                        </button>
                     </article>
                 @endforeach
             @endif
@@ -2619,7 +2620,7 @@
                         <span class="story-author-text">By <b>Ankita Manot</b></span>
                     </div>
 
-                    <div class="story-collage-box" onclick="handleDesktopProductClick({{ $product->id }})">
+                    <div class="story-collage-box" onclick="openProductDetail({{ $product->id }})">
                         <div class="story-main-photo">
                             <img src="{{ $galleryImgs[0] }}" alt="{{ $product->title }}" loading="lazy">
                         </div>
@@ -2638,21 +2639,16 @@
                     </div>
 
                     <div class="story-card-footer">
-                        <span class="story-footer-title">MDX EXCLUSIVE STORE</span>
+                        <span class="story-footer-title">LIMEROAD EXCLUSIVE STOR</span>
                         <div class="story-footer-icons">
                             <button type="button" class="story-icon-btn" id="wishBtn-{{ $product->id }}" onclick="toggleWishlist({{ $product->id }})" title="Like">
                                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#D3145A" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                             </button>
-                            <button type="button" class="story-icon-btn" onclick="shareOnWhatsApp('MDX Fashion: {{ addslashes($product->brand . ' ' . $product->title) }} at ₹{{ $product->price }}')" title="Share">
+                            <button type="button" class="story-icon-btn" onclick="shareOnWhatsApp('Check out {{ addslashes($product->brand . ' ' . $product->title) }} at ₹{{ $product->price }} on LimeRoad!')" title="Share">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="1.9"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
                             </button>
                         </div>
                     </div>
-
-                    <button type="button" class="m-wa-order-btn" onclick="event.stopPropagation(); orderProductOnWhatsApp({{ $product->id }})" style="margin: 6px 12px 12px; width: calc(100% - 24px); border-radius: 6px; padding: 7px 10px; font-size: 12px;">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.22-.19-.47-.32z"/></svg>
-                        <span>হোয়াটসঅ্যাপে ছবিসহ অর্ডার করুন</span>
-                    </button>
                 </article>
 
                 @if($loop->iteration % 8 === 0 && $banners->count() > 0)
@@ -2757,81 +2753,85 @@
     </button>
 
     <!-- =====================================================================
-         MDX FASHION MOBILE APP INTERFACE (MATCHING EXACT VIDEO 1:1)
+         LIMEROAD MOBILE APP INTERFACE (MATCHING BOTH APK VIDEOS 1:1)
          ===================================================================== -->
     <div class="mobile-app-root" id="mobileAppRoot">
 
-        <!-- Center Circular Lime-Green Loading Spinner -->
+        <!-- Center Circular Lime-Green Loading Spinner (#84CC16) -->
         <div class="m-center-spinner-overlay" id="mCenterSpinner">
             <div class="m-lime-spinner"></div>
         </div>
 
-        <!-- 1. DARK CHARCOAL LEFT HAMBURGER DRAWER -->
+        <!-- 1. DARK CHARCOAL LEFT HAMBURGER DRAWER (Video 1 00:54 - 01:02) -->
         <div class="m-dark-drawer-backdrop" id="mDarkDrawer" onclick="toggleMobileDarkDrawer(false)">
             <div class="m-dark-drawer" onclick="event.stopPropagation()">
                 <div class="m-dd-header">
                     <div style="display:flex;align-items:center;gap:12px;">
-                        <img src="{{ asset('images/logo.png') }}" alt="MDX" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:1.5px solid #D4AF37;">
+                        <div class="m-dd-avatar">👤</div>
                         <div>
-                            <div style="font-size:14px;font-weight:800;letter-spacing:0.4px;" id="mDrawerWelcome">স্বাগতম, প্রিয় গ্রাহক</div>
-                            <button type="button" onclick="toggleMobileDarkDrawer(false);switchMobileTab('signin')" style="background:none;border:none;color:#D4AF37;font-size:12px;font-weight:700;padding:0;cursor:pointer;display:flex;align-items:center;gap:3px;" id="mDrawerSignBtn">
-                                লগইন বা রেজিস্টার করুন <span style="font-size:12px;">❯</span>
+                            <div style="font-size:14px;font-weight:800;letter-spacing:0.4px;" id="mDrawerWelcome">WELCOME GUEST</div>
+                            <button type="button" onclick="toggleMobileDarkDrawer(false);switchMobileTab('signin')" style="background:none;border:none;color:#A3E635;font-size:12px;font-weight:700;padding:0;cursor:pointer;display:flex;align-items:center;gap:3px;" id="mDrawerSignBtn">
+                                SIGN IN / SIGN UP <span style="font-size:12px;">❯</span>
                             </button>
                         </div>
                     </div>
                     <button type="button" onclick="toggleMobileDarkDrawer(false)" style="background:none;border:none;color:#9CA3AF;font-size:22px;cursor:pointer;line-height:1;padding:4px;">✕</button>
                 </div>
 
-                <div style="background:#1F2937;margin:12px;padding:12px;border-radius:8px;border:1px solid #374151;">
-                    <div style="font-size:11.5px;font-weight:800;color:#D4AF37;margin-bottom:6px;">MDX হেল্পলাইন ও সহায়তা:</div>
-                    <a href="tel:9883398842" style="display:flex;align-items:center;gap:8px;color:#F3F4F6;font-size:12px;text-decoration:none;margin-bottom:6px;">
-                        📞 <span>ফোন: <b>+৯১ ৯৮৮৩৩ ৯৮৮৪২</b></span>
-                    </a>
-                    <a href="https://wa.me/919883398842?text=নমস্কার,%20MDX%20Fashion%20থেকে%20কেনাকাটার%20জন্য%20যোগাযোগ%20করছি" target="_blank" style="display:flex;align-items:center;gap:8px;color:#22C55E;font-size:12px;text-decoration:none;margin-bottom:6px;">
-                        💬 <span>হোয়াটসঅ্যাপ: <b>৯৮৮৩৩ ৯৮৮৪২</b></span>
-                    </a>
-                    <a href="mailto:ska903138@gmail.com" style="display:flex;align-items:center;gap:8px;color:#93C5FD;font-size:11.5px;text-decoration:none;">
-                        ✉️ <span>ইমেল: <b>ska903138@gmail.com</b></span>
-                    </a>
+                <!-- QR Code Promo Banner inside Dark Drawer (Video 00:55) -->
+                <div class="m-dd-qr-box">
+                    <div style="width:42px;height:42px;background:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#111;font-weight:900;font-size:10px;border:1px solid #E5E7EB;">QR</div>
+                    <div style="flex:1;">
+                        <b style="font-size:12px;color:#111;display:block;">Got a QR Code?</b>
+                        <span style="font-size:10.5px;color:#4B5563;">Scan now to see the product</span>
+                    </div>
+                    <button type="button" class="m-dd-scan-btn" onclick="showToast('📷 QR Scanner Active')">SCAN</button>
                 </div>
-
-
 
                 <div style="padding-bottom:24px;">
                     <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);openProfileOrdersSheet()">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon" style="color:#D4AF37;font-weight:800;">📦</span><span>আমার অর্ডারসমূহ ও ট্র্যাক</span></span><span>❯</span>
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon" style="color:#84CC16;font-weight:800;">INR</span><span>Track Order</span></span><span>❯</span>
                     </button>
                     <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);switchMobileTab('offers')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🎁</span><span>সেরা অফার ও ছাড়</span></span><span>❯</span>
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🎁</span><span>Win Rs 50</span></span><span>❯</span>
                     </button>
                     <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);switchMobileGender('women')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">👗</span><span>মহিলাদের ফ্যাশন শপ</span></span><span>❯</span>
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">👩</span><span>Women</span></span><span>❯</span>
                     </button>
                     <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);switchMobileGender('men')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">👔</span><span>পুরুষদের ফ্যাশন শপ</span></span><span>❯</span>
-                    </button>
-                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);switchMobileGender('girls')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">👧</span><span>মেয়েদের পোশাক</span></span><span>❯</span>
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">👨</span><span>Men</span></span><span>❯</span>
                     </button>
                     <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);switchMobileGender('boys')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🧒</span><span>ছেলেদের পোশাক</span></span><span>❯</span>
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🧒</span><span>Kids</span></span><span>❯</span>
                     </button>
-                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);showToast('🏠 হোম ও ঘর সাজানোর কালেকশন')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🏠</span><span>হোম ও ঘর সাজানো</span></span><span>❯</span>
+                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);showToast('🏠 Home Decor Collection')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🏠</span><span>Home</span></span><span>❯</span>
                     </button>
-                    <button type="button" class="m-dd-item" onclick="shareOnWhatsApp('MDX Fashion থেকে কেনাকাটা করুন! ক্যাশ অন ডেলিভারি ও ফ্রি রিটার্ন!')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">⊶</span><span>অ্যাপ বন্ধুদের শেয়ার করুন</span></span><span>❯</span>
+                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);switchMobileTab('offers')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">%</span><span>Offer Zone</span></span><span>❯</span>
                     </button>
-                    <button type="button" class="m-dd-item" onclick="showToast('✓ ৭ দিনে সহজ রিটার্ন ও এক্সচেঞ্জ সুবিধা')">
-                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🔄</span><span>রিটার্ন পলিসি (৭ দিন)</span></span><span>❯</span>
+                    <button type="button" class="m-dd-item" onclick="showToast('🌐 Language: English')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">अ</span><span>Language (English)</span></span><span>❯</span>
                     </button>
-                    <div style="padding:16px;font-size:12px;color:#9CA3AF;text-align:center;">© ২০২৬ MDX Fashion. সর্বস্বত্ব সংরক্ষিত।</div>
+                    <button type="button" class="m-dd-item" onclick="shareOnWhatsApp('Download LimeRoad Fashion App!')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">⊶</span><span>Share App</span></span><span>❯</span>
+                    </button>
+                    <button type="button" class="m-dd-item" onclick="toggleMobileDarkDrawer(false);openCartSheet()">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🏷️</span><span>Coupons</span></span><span>❯</span>
+                    </button>
+                    <button type="button" class="m-dd-item" onclick="showToast('✓ 7 Days Easy Returns & Free Exchanges')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🔄</span><span>Return Policy</span></span><span>❯</span>
+                    </button>
+                    <button type="button" class="m-dd-item" onclick="showToast('🔔 Push Notifications Enabled')">
+                        <span class="m-dd-item-left"><span class="m-dd-circle-icon">🔔</span><span>Notification Preferences</span></span><span>❯</span>
+                    </button>
+                    <div style="padding:16px;font-size:13px;color:#D1D5DB;">Version : 1551</div>
                 </div>
             </div>
         </div>
 
         <!-- =====================================================
-             SCREEN A: MOBILE HOME SCREEN
+             SCREEN A: MOBILE HOME SCREEN (Video 1 & Video 2 00:00 - 01:28)
              ===================================================== -->
         <div id="mScreen-home" class="m-screen-view active">
             <!-- Top App Bar -->
@@ -2840,127 +2840,144 @@
                     <button type="button" class="m-MenuBtn" onclick="toggleMobileDarkDrawer(true)" aria-label="Menu">
                         <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
                     </button>
-                    <a href="javascript:void(0)" onclick="switchMobileTab('home');switchMobileGender('men')" class="m-logo-stack" style="display:flex;align-items:center;text-decoration:none;" title="MDX Fashion">
-                        <img src="{{ asset('images/logo.png') }}" alt="MDX Fashion" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37;box-shadow:0 2px 6px rgba(0,0,0,0.12);">
+                    <a href="javascript:void(0)" onclick="switchMobileTab('home');switchMobileGender('men')" class="m-logo-stack" style="text-decoration:none;">
+                        <span class="m-logo-main">LimeRoad</span>
+                        <span class="m-logo-sub">BY V-MART</span>
                     </a>
                 </div>
                 <div class="m-topbar-right">
-                    <button type="button" class="m-icon-btn" onclick="openNotificationsModal()" title="বিজ্ঞপ্তি ও অফার">
+                    <button type="button" class="m-icon-btn" onclick="openNotificationsModal()" title="Notifications">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                        <span class="m-wish-badge" style="background:#EF4444;width:8px;height:8px;min-width:8px;padding:0;top:2px;right:2px;"></span>
+                        <span class="m-notif-dot"></span>
                     </button>
-                    <button type="button" class="m-icon-btn" onclick="openWishlistSheet()" title="পছন্দের তালিকা">
+                    <button type="button" class="m-icon-btn" onclick="openWishlistSheet()" title="Wishlist">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                         <span class="m-wish-badge" id="mWishBadge">0</span>
                     </button>
-                    <button type="button" class="m-icon-btn" onclick="openCartSheet()" title="ব্যাগ">
+                    <button type="button" class="m-icon-btn" onclick="openCartSheet()" title="Bag">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                        <span class="m-wish-badge" id="mTopCartBadge" style="background:#D4AF37;">0</span>
+                        <span class="m-wish-badge" id="mTopCartBadge" style="background:#84CC16;">0</span>
                     </button>
                 </div>
             </div>
 
-            <!-- Rounded Pill Search Bar with Voice Mic & Camera Scanner (LimeRoad App 1:1) -->
+            <!-- Rounded Pill Search Bar with Camera & Voice Mic (Video 2 00:31 & 00:58) -->
             <div class="m-search-wrap" style="display:flex;align-items:center;gap:8px;">
                 <div class="m-search-pill" style="flex:1;">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.35" y2="16.35"/></svg>
-                    <input type="text" id="mSearchInput" placeholder="পোশাক, শাড়ি, কুর্তি, জিন্স খুঁজুন..." oninput="handleMobileSearch(this.value)" autocomplete="off">
+                    <input type="text" id="mSearchInput" placeholder="Search for Products, Brands and More"
+                           onfocus="openMobileSearchScreen(this.value)"
+                           onclick="openMobileSearchScreen(this.value)"
+                           oninput="openMobileSearchScreen(this.value)"
+                           autocomplete="off">
                     <div style="display:flex;align-items:center;gap:6px;">
-                        <button type="button" id="mVoiceBtn" onclick="startVoiceSearch('mobile')" title="ভয়েস দিয়ে খুঁজুন" style="background:none;border:none;cursor:pointer;padding:4px;display:flex;align-items:center;color:#059669;transition:all 0.2s;">
-                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                        <button type="button" onclick="triggerCameraSearch()" title="Camera Visual Search" style="background:none;border:none;cursor:pointer;padding:2px;display:flex;align-items:center;color:#4B5563;">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
                         </button>
-                        <button type="button" onclick="triggerCameraSearch()" title="ক্যামেরা ও স্ক্যানার সার্চ" style="background:none;border:none;cursor:pointer;padding:4px;display:flex;align-items:center;color:#2563EB;">
-                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                        <div class="m-s-divider"></div>
+                        <button type="button" id="mVoiceBtn" onclick="openVoiceSearchFlow()" title="Voice Search" style="background:none;border:none;cursor:pointer;padding:2px;display:flex;align-items:center;color:#4B5563;">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
                         </button>
                         <input type="file" id="mCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleCameraSearchImage(event)">
                     </div>
                 </div>
             </div>
 
-            <!-- Gender Tabs Bar: Women | Men | Girls | Boys (ওম্যান | মেনস | গার্লস | বয়েজ) -->
-            <div class="m-gender-bar">
-                <button type="button" class="m-gender-pill" id="mGTab-women" onclick="switchMobileGender('women')">ওম্যান</button>
-                <button type="button" class="m-gender-pill active" id="mGTab-men" onclick="switchMobileGender('men')">মেনস</button>
-                <button type="button" class="m-gender-pill" id="mGTab-girls" onclick="switchMobileGender('girls')">গার্লস</button>
-                <button type="button" class="m-gender-pill" id="mGTab-boys" onclick="switchMobileGender('boys')">বয়েজ</button>
+            <!-- Left Circular Avatar (MY / My Feed) + Gender Tabs Bar: Women | Men | Girls | Boys (Video 2 00:00, 00:56 - 01:23) -->
+            <div class="m-gender-bar" style="align-items:center;">
+                <button type="button" id="mGTab-my" onclick="switchMobileGender('my')" title="My Feed"
+                        style="width:36px;height:36px;border-radius:50%;padding:2px;border:2px solid #84CC16;background:#FFFFFF;cursor:pointer;flex-shrink:0;position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,0.12);transition:all 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="MY" style="width:100%;height:100%;border-radius:50%;object-fit:cover;">
+                    <span style="position:absolute;bottom:-3px;right:-3px;background:#111827;color:#A3E635;font-size:7.5px;font-weight:900;padding:0.5px 3.5px;border-radius:6px;border:1px solid #fff;">MY</span>
+                </button>
+                <button type="button" class="m-gender-pill" id="mGTab-women" onclick="switchMobileGender('women')">Women</button>
+                <button type="button" class="m-gender-pill active" id="mGTab-men" onclick="switchMobileGender('men')">Men</button>
+                <button type="button" class="m-gender-pill" id="mGTab-girls" onclick="switchMobileGender('girls')">Girls</button>
+                <button type="button" class="m-gender-pill" id="mGTab-boys" onclick="switchMobileGender('boys')">Boys</button>
             </div>
 
-            <!-- Sub-Category Avatar Row (All, Winter, Sweatshirts, Shackets, Jeans) -->
+            <!-- Sub-Category Avatar Row (All, Winter, Sweatshirts, Shackets, Jeans / Shirts, T Shirts, Twin Sets) -->
             <div class="m-subcats-row" id="mSubcatsRow"></div>
 
-            <!-- Hero Editorial Banner + Lime Ticker (Video 00:01, 01:12, 01:27) -->
-            <div id="mHeroContainer"></div>
-            <div class="m-lime-ticker" id="mLimeTicker">FRESH LAYERS, JUST LANDED &nbsp;•&nbsp; NEW SEASON OFFERS &nbsp;•&nbsp; WARM LOOKS, COOLER PRICES</div>
+            <!-- Dynamic Sub-Category & "MY FEED" View Container (Video 2 00:19 - 00:30 & 00:56 - 01:23) -->
+            <div id="mDynamicViewContainer" style="display:none;"></div>
 
-            <!-- Growing Into New Looks Age Grid (Shown dynamically for Boys / Kids) -->
-            <div id="mAgeGridContainer" style="display:none;padding:16px 12px;text-align:center;background:#FAFDF3;">
-                <h3 style="font-family:Georgia,serif;font-size:20px;color:#111;">Growing Into New Looks</h3>
-                <p style="font-size:12px;color:#6B7280;margin:4px 0 12px;">(Newborn • Infant • Toddler • Kids)</p>
-                <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;">
-                    <div style="background:#FEF3C7;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-winterwear')">0-3 Months</div>
-                    <div style="background:#DBEAFE;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-winterwear')">3-6 Months</div>
-                    <div style="background:#D1FAE5;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-shirts')">6-9 Months</div>
-                    <div style="background:#FCE7F3;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-t-shirts')">9-12 Months</div>
-                    <div style="background:#FFEDD5;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-twin-sets')">12-18 Months</div>
-                    <div style="background:#EDE9FE;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-winterwear')">18-24 Months</div>
-                    <div style="background:#F3E8FF;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-winterwear')">2-4 Years</div>
-                    <div style="background:#FEE2E2;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-shirts')">4-6 Years</div>
-                    <div style="background:#ECFCCB;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-t-shirts')">6-8 Years</div>
-                    <div style="background:#E0F2FE;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-twin-sets')">8-10 Years</div>
-                    <div style="background:#CFFAFE;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-winterwear')">10-12 Years</div>
-                    <div style="background:#FEF9C3;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('kids-boys-winterwear')">12+ Years</div>
+            <!-- Default Gender Home View Container -->
+            <div id="mDefaultFeedContainer">
+                <!-- Hero Editorial Banner + Lime Ticker (Video 00:01, 01:12, 01:27) -->
+                <div id="mHeroContainer"></div>
+                <div class="m-lime-ticker" id="mLimeTicker">FRESH LAYERS, JUST LANDED &nbsp;•&nbsp; NEW SEASON OFFERS &nbsp;•&nbsp; WARM LOOKS, COOLER PRICES</div>
+
+                <!-- Growing Into New Looks Age Grid (Shown dynamically for Boys / Kids) -->
+                <div id="mAgeGridContainer" style="display:none;padding:16px 12px;text-align:center;background:#FAFDF3;">
+                    <h3 style="font-family:Georgia,serif;font-size:20px;color:#111;">Growing Into New Looks</h3>
+                    <p style="font-size:12px;color:#6B7280;margin:4px 0 12px;">(Newborn • Infant • Toddler • Kids)</p>
+                    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;">
+                        <div style="background:#FEF3C7;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('boys-winterwear', 'Winterwear')">0-3 Months</div>
+                        <div style="background:#DBEAFE;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('boys-winterwear', 'Winterwear')">3-6 Months</div>
+                        <div style="background:#D1FAE5;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('boys-shirts', 'Shirts')">6-9 Months</div>
+                        <div style="background:#FCE7F3;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('boys-t-shirts', 'T Shirts')">9-12 Months</div>
+                        <div style="background:#FFEDD5;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('boys-twin-sets', 'Twin Sets')">12-18 Months</div>
+                        <div style="background:#EDE9FE;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('boys-winterwear', 'Winterwear')">18-24 Months</div>
+                        <div style="background:#F3E8FF;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('boys-winterwear', 'Winterwear')">2-4 Years</div>
+                        <div style="background:#FEE2E2;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('boys-shirts', 'Shirts')">4-6 Years</div>
+                        <div style="background:#ECFCCB;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('boys-t-shirts', 'T Shirts')">6-8 Years</div>
+                        <div style="background:#E0F2FE;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('boys-twin-sets', 'Twin Sets')">8-10 Years</div>
+                        <div style="background:#CFFAFE;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('boys-winterwear', 'Winterwear')">10-12 Years</div>
+                        <div style="background:#FEF9C3;padding:10px 3px;border-radius:6px;font-size:9px;font-weight:800;color:#111;cursor:pointer;" onclick="filterSubcategory('boys-winterwear', 'Winterwear')">12+ Years</div>
+                    </div>
                 </div>
-            </div>
 
-            <!-- 3-Column Category Offer Grid (Video 00:06 & 01:28) -->
-            <div class="m-cat-grid-3" id="mCatGrid3"></div>
+                <!-- 3-Column Category Offer Grid (Video 00:06 & 01:28) -->
+                <div class="m-cat-grid-3" id="mCatGrid3"></div>
 
-            <!-- LimeRoad EXCLUSIVE Neon Banner + Editorial Banners (Video 00:06 - 00:08, 01:29) -->
-            <div class="m-exclusive-header">
-                <h3>LimeRoad</h3>
-                <div class="m-ex-sub">EXCLUSIVE</div>
-                <span class="m-ex-pill">SHOP THE COLLECTION</span>
-            </div>
-            <div id="mExclusiveSection"></div>
+                <!-- LimeRoad EXCLUSIVE Neon Banner + Editorial Banners (Video 00:06 - 00:08, 01:29) -->
+                <div class="m-exclusive-header">
+                    <h3>LimeRoad</h3>
+                    <div class="m-ex-sub">EXCLUSIVE</div>
+                    <span class="m-ex-pill">SHOP THE COLLECTION</span>
+                </div>
+                <div id="mExclusiveSection"></div>
 
-            <!-- Sticky 5-Square Sub-Category Strip on Scroll (Video 00:08 - 00:44) -->
-            <div class="m-sticky-catstrip" id="mStickyCatStrip"></div>
+                <!-- Sticky 5-Square Sub-Category Strip on Scroll (Video 00:08 - 00:44) -->
+                <div class="m-sticky-catstrip" id="mStickyCatStrip"></div>
 
-            <!-- Mobile 2-Column Product Grid with Shimmer Skeleton Loaders (Video 00:08 - 00:44) -->
-            <div class="m-prod-grid-2" id="mProdGrid2"></div>
+                <!-- Mobile 2-Column Product Grid with Shimmer Skeleton Loaders (Video 00:08 - 00:44) -->
+                <div class="m-prod-grid-2" id="mProdGrid2"></div>
 
-            <!-- Kriti Community Look Card (Video 01:58 - 02:01) -->
-            <div id="mKritiContainer">
-                <div class="m-kriti-look-card" onclick="openStoryCollectionModal(1, 'Cozy Mode | Sweatshirts', [1, 2, 3])">
-                    <div class="m-kriti-header">
-                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Kriti">
-                        <div>
-                            <b style="font-size:13.5px;color:#111;display:block;">Kriti</b>
-                            <span style="font-size:11px;color:#6B7280;">16,414 followers</span>
-                        </div>
-                    </div>
-                    <div class="m-kriti-collage">
-                        <div style="height:100%;overflow:hidden;">
-                            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80" alt="" style="width:100%;height:100%;object-fit:cover;">
-                        </div>
-                        <div style="display:grid;grid-template-rows:1fr 1fr;gap:6px;height:100%;">
-                            <div style="overflow:hidden;">
-                                <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=400&q=80" alt="" style="width:100%;height:100%;object-fit:cover;">
-                            </div>
-                            <div style="position:relative;overflow:hidden;">
-                                <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=400&q=80" alt="" style="width:100%;height:100%;object-fit:cover;">
-                                <span style="position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,0.65);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;">🖼️ 37</span>
+                <!-- Kriti Community Look Card (Video 01:58 - 02:01) -->
+                <div id="mKritiContainer">
+                    <div class="m-kriti-look-card" onclick="openStoryCollectionModal(1, 'Cozy Mode | Sweatshirts', [1, 2, 3])">
+                        <div class="m-kriti-header">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Kriti">
+                            <div>
+                                <b style="font-size:13.5px;color:#111;display:block;">Kriti</b>
+                                <span style="font-size:11px;color:#6B7280;">16,414 followers</span>
                             </div>
                         </div>
-                    </div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
-                        <b style="font-size:14px;color:#111;">Cozy Mode | Sweatshirts</b>
-                        <div style="display:flex;gap:12px;">
-                            <button type="button" onclick="event.stopPropagation();showToast('❤️ Added to Liked Stories!')" style="background:none;border:none;font-size:18px;">♡</button>
-                            <button type="button" onclick="event.stopPropagation();shareOnWhatsApp('Check out Kriti Cozy Mode Look on LimeRoad!')" style="background:none;border:none;font-size:17px;">⊶</button>
+                        <div class="m-kriti-collage">
+                            <div style="height:100%;overflow:hidden;">
+                                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80" alt="" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <div style="display:grid;grid-template-rows:1fr 1fr;gap:6px;height:100%;">
+                                <div style="overflow:hidden;">
+                                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=400&q=80" alt="" style="width:100%;height:100%;object-fit:cover;">
+                                </div>
+                                <div style="position:relative;overflow:hidden;">
+                                    <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=400&q=80" alt="" style="width:100%;height:100%;object-fit:cover;">
+                                    <span style="position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,0.65);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;">🖼️ 37</span>
+                                </div>
+                            </div>
                         </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+                            <b style="font-size:14px;color:#111;">Cozy Mode | Sweatshirts</b>
+                            <div style="display:flex;gap:12px;">
+                                <button type="button" onclick="event.stopPropagation();showToast('❤️ Added to Liked Stories!')" style="background:none;border:none;font-size:18px;">♡</button>
+                                <button type="button" onclick="event.stopPropagation();shareOnWhatsApp('Check out Kriti Cozy Mode Look on LimeRoad!')" style="background:none;border:none;font-size:17px;">⊶</button>
+                            </div>
+                        </div>
+                        <p style="font-size:11.5px;color:#6B7280;margin-top:3px;">Make a style statement with eye-catching typography prints, relaxed fits and a modern appeal.</p>
                     </div>
-                    <p style="font-size:11.5px;color:#6B7280;margin-top:3px;">Make a style statement with eye-catching typography prints, relaxed fits and a modern appeal.</p>
                 </div>
             </div>
         </div>
@@ -3050,11 +3067,15 @@
             <div class="m-search-wrap" style="padding-top:12px;">
                 <div class="m-search-pill">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.35" y2="16.35"/></svg>
-                    <input type="text" id="mCatSearchInput" placeholder="পোশাক, শাড়ি, কুর্তি, জিন্স খুঁজুন..." oninput="handleMobileSearch(this.value)" onkeydown="if(event.key==='Enter')handleMobileSearch(this.value)">
-                    <button type="button" onclick="triggerCameraSearch()" title="ক্যামেরা স্ক্যান" style="background:none;border:none;cursor:pointer;padding:2px;display:flex;align-items:center;">📷</button>
+                    <input type="text" id="mCatSearchInput" placeholder="Search for Products, Brands and More"
+                           onfocus="openMobileSearchScreen(this.value)"
+                           onclick="openMobileSearchScreen(this.value)"
+                           oninput="openMobileSearchScreen(this.value)"
+                           onkeydown="if(event.key==='Enter')openSearchResultsListing(this.value)">
+                    <button type="button" onclick="triggerCameraSearch()" title="Camera Visual Search" style="background:none;border:none;cursor:pointer;padding:2px;display:flex;align-items:center;">📷</button>
                     <div class="m-s-divider"></div>
-                    <button type="button" onclick="startVoiceSearch('categories')" title="ভয়েস দিয়ে খুঁজুন" style="background:none;border:none;cursor:pointer;padding:2px;display:flex;align-items:center;color:#059669;">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                    <button type="button" onclick="openVoiceSearchFlow()" title="Voice Search" style="background:none;border:none;cursor:pointer;padding:2px;display:flex;align-items:center;color:#4B5563;">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
                     </button>
                 </div>
             </div>
@@ -3277,6 +3298,45 @@
             <div id="mPdpContainer"></div>
         </div>
 
+        <!-- =====================================================
+             SCREEN G: LIVE SEARCH & INSTANT PRODUCT DISCOVERY (Video 2 00:31 - 00:46)
+             ===================================================== -->
+        <div id="mScreen-search" class="m-screen-view">
+            <div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #E5E7EB;background:#FFFFFF;position:sticky;top:0;z-index:250;">
+                <button type="button" onclick="switchMobileTab('home')" style="background:none;border:none;font-size:24px;color:#1F2937;cursor:pointer;line-height:1;padding:2px 6px;">‹</button>
+                <div style="flex:1;display:flex;align-items:center;background:#F3F4F6;border:1px solid #D1D5DB;border-radius:8px;padding:7px 10px;gap:8px;">
+                    <input type="text" id="mLiveSearchInput" placeholder="Search for Products, Brands and More"
+                           oninput="updateLiveSearchScreen(this.value)"
+                           onkeydown="if(event.key==='Enter')openSearchResultsListing(this.value)"
+                           style="flex:1;border:none;background:transparent;outline:none;font-size:13.5px;color:#111827;" autocomplete="off">
+                    <button type="button" id="mClearLiveSearchBtn" onclick="clearLiveSearchInput()" style="border:none;background:none;color:#6B7280;font-size:16px;cursor:pointer;">✕</button>
+                    <div class="m-s-divider"></div>
+                    <button type="button" onclick="openVoiceSearchFlow()" style="border:none;background:none;color:#374151;cursor:pointer;display:flex;align-items:center;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Gender Filter Pills inside Live Search -->
+            <div style="display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid #F3F4F6;overflow-x:auto;scrollbar-width:none;" id="mSearchGenderPills">
+                <button type="button" class="m-search-gpill active" onclick="setSearchGenderFilter('all', this)" style="padding:5px 14px;border-radius:16px;border:1px solid #111827;background:#111827;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">All</button>
+                <button type="button" class="m-search-gpill" onclick="setSearchGenderFilter('men', this)" style="padding:5px 14px;border-radius:16px;border:1px solid #D1D5DB;background:#fff;color:#374151;font-size:12px;font-weight:600;cursor:pointer;">Men</button>
+                <button type="button" class="m-search-gpill" onclick="setSearchGenderFilter('women', this)" style="padding:5px 14px;border-radius:16px;border:1px solid #D1D5DB;background:#fff;color:#374151;font-size:12px;font-weight:600;cursor:pointer;">Women</button>
+                <button type="button" class="m-search-gpill" onclick="setSearchGenderFilter('boys', this)" style="padding:5px 14px;border-radius:16px;border:1px solid #D1D5DB;background:#fff;color:#374151;font-size:12px;font-weight:600;cursor:pointer;">Boys</button>
+                <button type="button" class="m-search-gpill" onclick="setSearchGenderFilter('girls', this)" style="padding:5px 14px;border-radius:16px;border:1px solid #D1D5DB;background:#fff;color:#374151;font-size:12px;font-weight:600;cursor:pointer;">Girls</button>
+            </div>
+
+            <!-- Live Suggestions List + Brands + Instant Matching Product Grid -->
+            <div id="mLiveSearchBody" style="padding-bottom:75px;"></div>
+        </div>
+
+        <!-- =====================================================
+             SCREEN H: SEARCH RESULTS LISTING PAGE ("T-SHIRTS FOR BOYS" — Video 2 00:46 - 00:50)
+             ===================================================== -->
+        <div id="mScreen-search-results" class="m-screen-view">
+            <div id="mSearchResultsContainer"></div>
+        </div>
+
         <!-- Floating Bottom-Right GREEN FRIDAY Mini PiP Promo Card (Video 00:00 - 02:08) -->
         <div class="m-pip-promo" id="mPipPromo" onclick="switchMobileTab('offers')">
             <button type="button" class="m-pip-close" onclick="event.stopPropagation();document.getElementById('mPipPromo').style.display='none'">✕</button>
@@ -3287,38 +3347,38 @@
             </div>
         </div>
 
-        <!-- Sticky 5-Tab Mobile App Bottom Navigation Bar: হোম | স্টোর | ক্যাটাগরি | অফার | ব্যাগ -->
+        <!-- Sticky 5-Tab Mobile App Bottom Navigation Bar: Home | Store | Categories | Offers | Bag -->
         <nav class="m-bottom-tabs">
             <button type="button" class="m-btab active" id="mTabBtn-home" onclick="switchMobileTab('home')">
                 <span class="m-btab-icon-pill">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
                 </span>
-                <span>হোম</span>
+                <span>Home</span>
             </button>
             <button type="button" class="m-btab" id="mTabBtn-store" onclick="switchMobileTab('store')">
                 <span class="m-btab-icon-pill">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg>
                 </span>
-                <span>স্টোর</span>
+                <span>Store</span>
             </button>
             <button type="button" class="m-btab" id="mTabBtn-categories" onclick="switchMobileTab('categories')">
                 <span class="m-btab-icon-pill">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
                 </span>
-                <span>ক্যাটাগরি</span>
+                <span>Categories</span>
             </button>
             <button type="button" class="m-btab" id="mTabBtn-offers" onclick="switchMobileTab('offers')">
                 <span class="m-btab-icon-pill">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="9" y1="15" x2="15" y2="9"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg>
                 </span>
-                <span>অফার</span>
+                <span>Offers</span>
             </button>
             <button type="button" class="m-btab" id="mTabBtn-bag" onclick="openCartSheet()">
                 <span class="m-btab-icon-pill" style="position:relative;">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                     <span class="util-badge" id="mNavCartBadge" style="position:absolute;top:-4px;right:-4px;display:none;">0</span>
                 </span>
-                <span>ব্যাগ</span>
+                <span>Bag</span>
             </button>
         </nav>
     </div>
@@ -3584,7 +3644,65 @@
         </div>
     </div>
 
+    <!-- =====================================================
+         VOICE SEARCH 2-STEP MODALS (Video 00:58 - 01:08)
+         Step 1: "Allow Limeroad to record audio?"
+         Step 2: "Voice search — Listening..." with Green Pulsing Mic
+         ===================================================== -->
+    <div id="voicePermissionModal" onclick="closeVoiceModals()" style="position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;">
+        <div onclick="event.stopPropagation()" style="background:#262629;color:#FFFFFF;width:100%;max-width:340px;border-radius:20px;padding:24px 20px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,0.45);">
+            <div style="color:#60A5FA;margin-bottom:12px;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </div>
+            <div style="font-size:15.5px;font-weight:700;margin-bottom:18px;line-height:1.35;">
+                Allow Limeroad to record audio?
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+                <button type="button" onclick="grantVoicePermission(true)" style="width:100%;padding:12px;border:none;border-radius:12px;background:#1B3B7B;color:#93C5FD;font-size:14px;font-weight:700;cursor:pointer;">
+                    While using the app
+                </button>
+                <button type="button" onclick="grantVoicePermission(false)" style="width:100%;padding:12px;border:none;border-radius:12px;background:#1B3B7B;color:#93C5FD;font-size:14px;font-weight:700;cursor:pointer;">
+                    Only this time
+                </button>
+                <button type="button" onclick="closeVoiceModals()" style="width:100%;padding:12px;border:none;border-radius:12px;background:#1B3B7B;color:#93C5FD;font-size:14px;font-weight:700;cursor:pointer;">
+                    Don't allow
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="voiceListeningModal" onclick="closeVoiceModals()" style="position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:2010;display:none;align-items:center;justify-content:center;padding:18px;">
+        <div onclick="event.stopPropagation()" style="background:#FFFFFF;color:#111827;width:100%;max-width:350px;border-radius:16px;padding:20px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,0.35);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+                <b style="font-size:15px;color:#111;">Voice search</b>
+                <button type="button" onclick="closeVoiceModals()" style="border:none;background:none;font-size:20px;color:#4B5563;cursor:pointer;">✕</button>
+            </div>
+
+            <div style="width:72px;height:72px;border-radius:50%;border:2px solid #84CC16;background:#F7FEE7;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;animation:lrMicPulse 1.3s infinite;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#84CC16" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </div>
+
+            <div id="voiceTranscriptText" style="font-size:16px;font-weight:500;color:#111827;margin-bottom:16px;">
+                Listening...
+            </div>
+
+            <!-- Instant Voice Phrase Triggers (Works even if device mic is muted!) -->
+            <div style="border-top:1px solid #F3F4F6;padding-top:12px;">
+                <span style="font-size:11px;color:#9CA3AF;display:block;margin-bottom:8px;">Speak now or tap a voice command:</span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
+                    @foreach(['T-Shirts for Boys', 'Sarees', 'Kurtas', 'Jeans', 'Winter Jackets', 'Dresses'] as $vPhrase)
+                        <button type="button" onclick="simulateVoiceSpoken('{{ $vPhrase }}')"
+                                style="padding:5px 10px;border-radius:14px;border:1px solid #D9F99D;background:#F7FEE7;color:#365314;font-size:11.5px;font-weight:700;cursor:pointer;">
+                            🎙️ "{{ $vPhrase }}"
+                        </button>
+                    @endforeach
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script>
+        const ALL_CATEGORIES = @json($allCategories);
         const CATALOG = @json($allProductsCatalog->keyBy('id'));
         const COUPONS = @json($coupons->keyBy('code'));
         const CSRF_TOKEN = document.querySelector('meta[name="csrf-token"]').content;
@@ -4317,140 +4435,140 @@
         syncUserHeader();
         updateBadges();
 
-                // =====================================================================
-        // EXACT VIDEO 1:1 MOBILE APP CONTROLLER (MATCHING VIDEO 00:00 - 02:30)
+        // =====================================================================
+        // EXACT VIDEO 1:1 MOBILE APP CONTROLLER (MATCHING BOTH VIDEOS 1:1)
         // =====================================================================
 
         const GENDER_DATA = {
             men: {
-                ticker: "নতুন কালেকশন ও ট্রেন্ডি পোশাক &nbsp;•&nbsp; আকর্ষণীয় অফার &nbsp;•&nbsp; সেরা কোয়ালিটি ও ক্যাশ অন ডেলিভারি",
-                heroTag: "● উইন্টার ও প্রিমিয়াম ফ্যাশন '২৪",
-                heroTitle: "শীতের সেরা<br>স্টাইল কালেকশন।",
-                heroSub: "আপনার ফ্যাশন সাজান নতুন আঙ্গিকে",
-                heroBtn: "এখনই দেখুন →",
+                ticker: "FRESH LAYERS, JUST LANDED &nbsp;•&nbsp; NEW SEASON OFFERS &nbsp;•&nbsp; WARM LOOKS, COOLER PRICES",
+                heroTag: "● WINTERCOLLECTION '24",
+                heroTitle: "Winter moves<br>in style.",
+                heroSub: "Refresh your cold-weather rotation.",
+                heroBtn: "EXPLORE MORE →",
                 heroImg: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80",
                 subcats: [
-                    { label: "সবগুলো", img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=200", slug: "all" },
-                    { label: "উইন্টার", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200", slug: "men-winter" },
-                    { label: "সোয়েটশার্ট", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200", slug: "men-sweatshirts" },
-                    { label: "শ্যাকেট", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=200", slug: "men-shackets" },
-                    { label: "জিন্স", img: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=200", slug: "men-jeans" },
+                    { label: "All", img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=200", slug: "all" },
+                    { label: "Winter", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200", slug: "men-winter" },
+                    { label: "Sweatshirts", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200", slug: "men-sweatshirts" },
+                    { label: "Shackets", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=200", slug: "men-shackets" },
+                    { label: "Jeans", img: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=200", slug: "men-jeans" },
                 ],
                 offerTiles: [
-                    { name: "ডেনিম জ্যাকেট", offer: "₹৯৯৯ এর মধ্যে", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300" },
-                    { name: "সলিড সোয়েটশার্ট", offer: "কমপক্ষে ২০% ছাড়", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=300" },
-                    { name: "ক্যাজুয়াল জ্যাকেট", offer: "কমপক্ষে ৩০% ছাড়", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=300" },
-                    { name: "ক্যাজুয়াল ব্লেজার", offer: "সর্বোচ্চ ৬০% ছাড়", img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=300" },
-                    { name: "জিন্স প্যান্ট", offer: "₹৯৯৯ এর মধ্যে", img: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=300" },
-                    { name: "পুলওভার", offer: "কমপক্ষে ২০% ছাড়", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300" },
+                    { name: "Denim Jackets", offer: "UNDER ₹999", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300" },
+                    { name: "Solid Sweatshirts", offer: "MIN. 20% OFF", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=300" },
+                    { name: "Casual Jackets", offer: "MIN. 30% OFF", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=300" },
+                    { name: "Casual Blazers", offer: "UP TO 60% OFF", img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=300" },
+                    { name: "Jeans", offer: "UNDER ₹999", img: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=300" },
+                    { name: "Pullovers", offer: "MIN. 20% OFF", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300" },
                 ],
                 editorials: [
-                    { title: "আরবান ফ্যাশন", img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800" },
-                    { title: "স্ট্রিট ওয়্যার", img: "https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=800" },
-                    { title: "গ্রাফিক লুকস", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800" },
+                    { title: "URBAN EDGE", img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800" },
+                    { title: "STREET CORE", img: "https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?w=800" },
+                    { title: "GRAPHIC GAME", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800" },
                 ],
                 stickyStrip: [
-                    { label: "সোয়েটশার্ট", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200" },
-                    { label: "পুলওভার", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200" },
-                    { label: "বোম্বার জ্যাকেট", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200" },
-                    { label: "ফরমাল ট্রাউজার", img: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=200" },
-                    { label: "ক্যাজুয়াল জ্যাকেট", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=200" },
+                    { label: "Sweatshirts", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200" },
+                    { label: "Pullovers", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200" },
+                    { label: "Bomber Jackets", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200" },
+                    { label: "Formal Trousers", img: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=200" },
+                    { label: "Casual Jacket", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=200" },
                 ]
             },
             women: {
-                ticker: "নতুন ডিজাইন ও লেটেস্ট কালেকশন &nbsp;•&nbsp; আকর্ষণীয় অফার &nbsp;•&nbsp; শাড়ি, কুর্তি ও ওয়েস্টার্ন",
-                heroTag: "● মহিলাদের স্পেশাল কালেকশন",
-                heroTitle: "সেরা ট্রেন্ডের<br>মহিলাদের পোশাক।",
-                heroSub: "প্রতিদিনের ফ্যাশন ও বিশেষ অনুষ্ঠানের সাজ",
-                heroBtn: "এখনই দেখুন →",
+                ticker: "FRESH LAYERS, JUST LANDED &nbsp;•&nbsp; NEW SEASON OFFERS &nbsp;•&nbsp; WARM LOOKS, COOLER PRICES",
+                heroTag: "● WINTERCOLLECTION '24",
+                heroTitle: "Winter moves<br>in style.",
+                heroSub: "Refresh your cold-weather rotation.",
+                heroBtn: "EXPLORE MORE →",
                 heroImg: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80",
                 subcats: [
-                    { label: "সবগুলো", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=200", slug: "all" },
-                    { label: "উইন্টার", img: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=200", slug: "women-winter" },
-                    { label: "সোয়েটশার্ট", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200", slug: "women-sweatshirts" },
-                    { label: "শাড়ি কালেকশন", img: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=200", slug: "women-sarees" },
-                    { label: "এথনিক সেট", img: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=200", slug: "women-ethnic-sets" },
+                    { label: "All", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=200", slug: "all" },
+                    { label: "Winter", img: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=200", slug: "women-winter" },
+                    { label: "Sweatshirts", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200", slug: "women-sweatshirts" },
+                    { label: "Sarees", img: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=200", slug: "women-sarees" },
+                    { label: "Ethnic Sets", img: "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=200", slug: "women-ethnic-sets" },
                 ],
                 offerTiles: [
-                    { name: "লেডিস জ্যাকেট", offer: "সর্বোচ্চ ৪০% ছাড়", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300" },
-                    { name: "সোয়েটশার্ট", offer: "কমপক্ষে ৪০% ছাড়", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=300" },
-                    { name: "ব্লেজার", offer: "সর্বোচ্চ ৭০% ছাড়", img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=300" },
-                    { name: "টপস কালেকশন", offer: "₹৮৯৯ এর মধ্যে", img: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=300" },
-                    { name: "ওয়াইড লেগ জিন্স", offer: "সর্বোচ্চ ৭০% ছাড়", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=300" },
-                    { name: "কার্ডিগান", offer: "কমপক্ষে ৪০% ছাড়", img: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=300" },
+                    { name: "Casual Jackets", offer: "MIN. 40% OFF", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300" },
+                    { name: "Sweatshirts", offer: "MIN. 40% OFF", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=300" },
+                    { name: "Blazers", offer: "UP TO 70% OFF", img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=300" },
+                    { name: "Shackets", offer: "UNDER ₹899", img: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=300" },
+                    { name: "Wide Leg Jeans", offer: "UP TO 70% OFF", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=300" },
+                    { name: "Cardigans", offer: "MIN. 40% OFF", img: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=300" },
                 ],
                 editorials: [
-                    { title: "এম্বার হেইজ", img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800" },
-                    { title: "মডার্ন মোনোক্রোম", img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800" },
+                    { title: "AMBER HAZE", img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800" },
+                    { title: "MODERN MONOCHROME", img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800" },
                 ],
                 stickyStrip: [
-                    { label: "জিন্স", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=200" },
-                    { label: "সোয়েটশার্ট", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200" },
-                    { label: "জ্যাকেট", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200" },
-                    { label: "কার্ডিগান", img: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=200" },
-                    { label: "পুলওভার", img: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=200" },
+                    { label: "Jeans", img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=200" },
+                    { label: "Sweatshirts", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=200" },
+                    { label: "Jackets", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200" },
+                    { label: "Cardigans", img: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=200" },
+                    { label: "Pullovers", img: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=200" },
                 ]
             },
             girls: {
-                ticker: "ছোটদের সুন্দর পোশাক &nbsp;•&nbsp; প্রিমিয়াম কোয়ালিটি &nbsp;•&nbsp; কমফোর্টেবল ও আরামদায়ক",
-                heroTag: "● মেয়েদের ফ্যাশন কালেকশন",
-                heroTitle: "রঙিন পোশাকের<br>সেরা উৎসব।",
-                heroSub: "ছোট্ট সোনামণিদের জন্য সেরা আয়োজন",
-                heroBtn: "কালেকশন দেখুন →",
+                ticker: "LITTLE ESSENTIALS &nbsp;•&nbsp; BRIGHT LAYERS &nbsp;•&nbsp; FALL INTO AUTUMN",
+                heroTag: "● BRIGHT LAYERS",
+                heroTitle: "FALL INTO<br>AUTUMN",
+                heroSub: "FOR LITTLE ESSENTIALS",
+                heroBtn: "SHOP NOW →",
                 heroImg: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=800&q=80",
                 subcats: [
-                    { label: "সবগুলো", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=200", slug: "all" },
-                    { label: "উইন্টারওয়্যার", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200", slug: "girls-winterwear" },
-                    { label: "টুইন সেট", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=200", slug: "girls-twin-sets" },
-                    { label: "এথনিক ফ্রক", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=200", slug: "girls-ethnic-wear" },
-                    { label: "ফ্রক", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200", slug: "girls-frocks" },
+                    { label: "All", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=200", slug: "all" },
+                    { label: "Winterwear", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200", slug: "girls-winterwear" },
+                    { label: "Twin Sets", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=200", slug: "girls-twin-sets" },
+                    { label: "Ethnic Wear", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=200", slug: "girls-ethnic-wear" },
+                    { label: "Frocks", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200", slug: "girls-frocks" },
                 ],
                 offerTiles: [
-                    { name: "ফ্রকস", offer: "সর্বোচ্চ ৭৫% ছাড়", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=300" },
-                    { name: "উইন্টার জ্যাকেট", offer: "কমপক্ষে ৪০% ছাড়", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=300" },
-                    { name: "টুইন সেট", offer: "₹৬৯৯ এর মধ্যে", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=300" },
-                    { name: "এথনিক সেট", offer: "সর্বোচ্চ ৬৫% ছাড়", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=300" },
-                    { name: "সোয়েটার", offer: "₹৫৯৯ এর মধ্যে", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=300" },
-                    { name: "জুতো ও চটি", offer: "কমপক্ষে ৩০% ছাড়", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300" },
+                    { name: "Frocks", offer: "UP TO 75% OFF", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=300" },
+                    { name: "Winter Jackets", offer: "MIN. 40% OFF", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=300" },
+                    { name: "Twin Sets", offer: "UNDER ₹699", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=300" },
+                    { name: "Ethnic Sets", offer: "UP TO 65% OFF", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=300" },
+                    { name: "Sweaters", offer: "UNDER ₹599", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=300" },
+                    { name: "Footwear", offer: "MIN. 30% OFF", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300" },
                 ],
                 editorials: [],
                 stickyStrip: [
-                    { label: "ফ্রক", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=200" },
-                    { label: "টুইন সেট", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=200" },
-                    { label: "উইন্টারওয়্যার", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200" },
-                    { label: "সোয়েটার", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200" },
-                    { label: "এথনিক সেট", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=200" },
+                    { label: "Frocks", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=200" },
+                    { label: "Twin Sets", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=200" },
+                    { label: "Winterwear", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200" },
+                    { label: "Sweaters", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200" },
+                    { label: "Ethnic Sets", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=200" },
                 ]
             },
             boys: {
-                ticker: "ছেলেদের স্মার্ট পোশাক &nbsp;•&nbsp; প্রিমিয়াম কোয়ালিটি &nbsp;•&nbsp; আকর্ষণীয় ছাড়",
-                heroTag: "● ছেলেদের স্পেশাল কালেকশন",
-                heroTitle: "স্মার্ট পোশাকের<br>নতুন ট্রেন্ড।",
-                heroSub: "প্রতিটি দিনের জন্য সেরা ও আরামদায়ক ফ্যাশন",
-                heroBtn: "কালেকশন দেখুন →",
+                ticker: "LITTLE ESSENTIALS &nbsp;•&nbsp; BRIGHT LAYERS &nbsp;•&nbsp; FALL INTO AUTUMN",
+                heroTag: "● BRIGHT LAYERS",
+                heroTitle: "FALL INTO<br>AUTUMN",
+                heroSub: "FOR LITTLE ESSENTIALS",
+                heroBtn: "SHOP NOW →",
                 heroImg: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=800&q=80",
                 subcats: [
-                    { label: "সবগুলো", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200", slug: "all" },
-                    { label: "উইন্টারওয়্যার", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200", slug: "boys-winterwear" },
-                    { label: "শার্ট কালেকশন", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=200", slug: "boys-shirts" },
-                    { label: "টি-শার্ট", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200", slug: "boys-t-shirts" },
-                    { label: "টুইন সেট", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200", slug: "boys-twin-sets" },
+                    { label: "All", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200", slug: "all" },
+                    { label: "Winterwear", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200", slug: "boys-winterwear" },
+                    { label: "Shirts", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=200", slug: "boys-shirts" },
+                    { label: "T Shirts", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200", slug: "boys-t-shirts" },
+                    { label: "Twin Sets", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200", slug: "boys-twin-sets" },
                 ],
                 offerTiles: [
-                    { name: "সোয়েটশার্ট", offer: "₹৪৯৯ এর মধ্যে", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=300" },
-                    { name: "রেগুলার জ্যাকেট", offer: "₹৬৯৯ এর মধ্যে", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=300" },
-                    { name: "টুইন সেট ও ডাংগারি", offer: "সর্বোচ্চ ৭৫% ছাড়", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=300" },
-                    { name: "শ্যাকেট", offer: "সর্বোচ্চ ৮০% ছাড়", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=300" },
-                    { name: "জগার সেট", offer: "সর্বোচ্চ ৮০% ছাড়", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=300" },
-                    { name: "সোয়েটার", offer: "সর্বোচ্চ ৭৫% ছাড়", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=300" },
+                    { name: "Sweatshirts", offer: "UNDER ₹499", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=300" },
+                    { name: "Regular Jackets", offer: "UNDER ₹699", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=300" },
+                    { name: "Twinset & Dungarees", offer: "UP TO 75% OFF", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=300" },
+                    { name: "Shackets", offer: "UP TO 80% OFF", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=300" },
+                    { name: "Jogger Set", offer: "UP TO 80% OFF", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=300" },
+                    { name: "Sweaters", offer: "UP TO 75% OFF", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=300" },
                 ],
                 editorials: [],
                 stickyStrip: [
-                    { label: "সোয়েটশার্ট", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200" },
-                    { label: "জ্যাকেট", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200" },
-                    { label: "জগার", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200" },
-                    { label: "শ্যাকেট", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200" },
-                    { label: "টুইন সেট", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=200" },
+                    { label: "Sweatshirts", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200" },
+                    { label: "Jackets", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200" },
+                    { label: "Joggers", img: "https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200" },
+                    { label: "Shackets", img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200" },
+                    { label: "Twin Sets", img: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=200" },
                 ]
             }
         };
@@ -4464,6 +4582,7 @@
         }
 
         function switchMobileTab(tabName) {
+            showMobileSpinner(260);
             document.querySelectorAll('.m-screen-view').forEach(s => s.classList.remove('active'));
             const target = document.getElementById('mScreen-' + tabName);
             if (target) target.classList.add('active');
@@ -4487,17 +4606,43 @@
             }
         }
 
-        // Gender Switcher matching Video 00:00, 00:48, 00:52, 00:54, 01:24
+        // Gender & "MY FEED" Switcher matching Video 1 & Video 2 (00:00, 00:56 - 01:23)
         function switchMobileGender(gender) {
             currentMobileGender = gender;
             currentSubcatFilter = 'all';
 
-            // Active pill state
+            // Active pill & MY avatar state
             document.querySelectorAll('.m-gender-pill').forEach(b => b.classList.remove('active'));
-            document.getElementById('mGTab-' + gender)?.classList.add('active');
+            const myBtn = document.getElementById('mGTab-my');
+            if (myBtn) {
+                myBtn.style.borderColor = gender === 'my' ? '#111827' : '#84CC16';
+                myBtn.style.boxShadow = gender === 'my' ? '0 0 0 2.5px #84CC16' : '0 1px 4px rgba(0,0,0,0.12)';
+            }
+            if (gender !== 'my') {
+                document.getElementById('mGTab-' + gender)?.classList.add('active');
+            }
 
-            // Show center circular lime spinner
-            showMobileSpinner(320);
+            // Show center circular lime-green loading spinner (#84CC16)
+            showMobileSpinner(340);
+
+            const dynContainer = document.getElementById('mDynamicViewContainer');
+            const defContainer = document.getElementById('mDefaultFeedContainer');
+            const subcatsRow = document.getElementById('mSubcatsRow');
+
+            // If user tapped the left circular avatar ("MY / My Feed" — Video 2 00:56 - 01:23)
+            if (gender === 'my') {
+                if (subcatsRow) subcatsRow.style.display = 'none';
+                if (defContainer) defContainer.style.display = 'none';
+                if (dynContainer) {
+                    dynContainer.style.display = 'block';
+                    renderDynamicSubcatOrMyFeedView('my-feed', 'MY FEED');
+                }
+                return;
+            }
+
+            if (subcatsRow) subcatsRow.style.display = 'flex';
+            if (dynContainer) dynContainer.style.display = 'none';
+            if (defContainer) defContainer.style.display = 'block';
 
             // Render subcategories, hero, ticker, offer grid, exclusives, sticky strip & products
             renderMobileSubcats(gender);
@@ -4520,7 +4665,7 @@
             if (!container) return;
 
             container.innerHTML = data.subcats.map((sc, idx) => `
-                <div class="m-subcat-item ${idx === 0 ? 'active' : ''}" onclick="selectSubcatChip(this, '${sc.slug}')">
+                <div class="m-subcat-item ${idx === 0 ? 'active' : ''}" onclick="selectSubcatChip(this, '${sc.slug}', '${sc.label}')">
                     <div class="m-subcat-thumb">
                         <img src="${sc.img}" alt="${sc.label}" loading="lazy">
                     </div>
@@ -4529,16 +4674,251 @@
             `).join('');
         }
 
-        function selectSubcatChip(el, slug) {
+        function selectSubcatChip(el, slug, label = '') {
             document.querySelectorAll('#mSubcatsRow .m-subcat-item').forEach(i => i.classList.remove('active'));
             el.classList.add('active');
-            filterSubcategory(slug);
+            filterSubcategory(slug, label);
         }
 
-        function filterSubcategory(slug) {
+        function filterSubcategory(slug, label = '') {
             currentSubcatFilter = slug;
-            showMobileSpinner(280);
-            renderMobileProducts(currentMobileGender, slug);
+            showMobileSpinner(340);
+
+            const dynContainer = document.getElementById('mDynamicViewContainer');
+            const defContainer = document.getElementById('mDefaultFeedContainer');
+
+            if (slug === 'all') {
+                if (dynContainer) dynContainer.style.display = 'none';
+                if (defContainer) defContainer.style.display = 'block';
+                renderMobileProducts(currentMobileGender, 'all');
+            } else {
+                // Dedicated Sub-Category View matching Video 2 (00:19 - 00:30: Shirts, T Shirts, Winter, etc.)
+                if (defContainer) defContainer.style.display = 'none';
+                if (dynContainer) {
+                    dynContainer.style.display = 'block';
+                    renderDynamicSubcatOrMyFeedView(slug, label || slug.replace(/-/g, ' ').toUpperCase());
+                }
+            }
+        }
+
+        // Renders exact "Pick Your Style" + "SIMPLY DESI" + "MADE FOR THE MOMENT" + "It's Going Viral!" view (Video 2 00:19-00:30 & 00:56-01:23)
+        function renderDynamicSubcatOrMyFeedView(slug, titleLabel) {
+            const dynContainer = document.getElementById('mDynamicViewContainer');
+            if (!dynContainer) return;
+
+            // Shimmer skeleton first during green spinner animation
+            dynContainer.innerHTML = `
+                <div style="padding:14px 12px;">
+                    <div class="m-skeleton-box" style="height:180px;border-radius:10px;margin-bottom:12px;"></div>
+                    <div class="m-prod-grid-2" style="padding:0;">
+                        <div class="m-skeleton-card"><div class="m-skeleton-box"></div><div class="m-skeleton-line"></div></div>
+                        <div class="m-skeleton-card"><div class="m-skeleton-box"></div><div class="m-skeleton-line"></div></div>
+                    </div>
+                </div>
+            `;
+
+            setTimeout(() => {
+                const allProds = Object.values(CATALOG);
+                let matchingProds = allProds.filter(p => {
+                    if (slug === 'my-feed') return true;
+                    const q = slug.replace(/^(boys|girls|men|women)-/, '').replace(/-/g, ' ').toLowerCase();
+                    const text = `${p.title} ${p.brand} ${p.description} ${p.segment}`.toLowerCase();
+                    return text.includes(q) || text.includes(q.replace(/s$/, ''));
+                });
+                if (matchingProds.length < 6) {
+                    matchingProds = matchingProds.concat(allProds);
+                }
+
+                const styleTiles = slug === 'my-feed' ? [
+                    { name: 'Formal Wear', img: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=300', q: 'Formal' },
+                    { name: 'Ethnic Wear', img: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=300', q: 'Kurta' },
+                    { name: 'Casual Wear', img: 'https://images.unsplash.com/photo-1564257631407-4deb1f99d992?w=300', q: 'Top' },
+                    { name: 'Festive Edit', img: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=300', q: 'Saree' },
+                    { name: 'Winter Layers', img: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=300', q: 'Jacket' },
+                    { name: 'Party Wear', img: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=300', q: 'Dress' },
+                ] : [
+                    { name: 'Casual Shirts', img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=300', q: 'Shirts' },
+                    { name: 'Printed Tees', img: 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=300', q: 'T-Shirts' },
+                    { name: 'Party Wear', img: 'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=300', q: 'Boys' },
+                    { name: 'Cotton Checks', img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300', q: 'Polo' },
+                    { name: 'Denim & Solid', img: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=300', q: 'Jeans' },
+                    { name: 'Winter Hoodies', img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=300', q: 'Sweatshirt' },
+                ];
+
+                const miniCards = allProds.slice(0, 3);
+
+                dynContainer.innerHTML = `
+                    <!-- 1. Pick Your Style 2x3 Grid (Video 2 00:20, 00:57) -->
+                    <div style="padding:12px 12px 6px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                            <b style="font-size:15px;color:#111827;">Pick Your Style</b>
+                            <span style="font-size:11px;font-weight:700;color:#84CC16;text-transform:uppercase;">${titleLabel}</span>
+                        </div>
+                        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+                            ${styleTiles.map(st => `
+                                <div onclick="openSearchResultsListing('${st.q}')" style="background:#FFFFFF;border:1px solid #F3F4F6;border-radius:8px;overflow:hidden;text-align:center;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+                                    <div style="width:100%;height:104px;overflow:hidden;background:#F9FAFB;">
+                                        <img src="${st.img}" alt="${st.name}" style="width:100%;height:100%;object-fit:cover;">
+                                    </div>
+                                    <span style="font-size:11px;font-weight:600;color:#1F2937;padding:6px 4px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${st.name}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- 2. SIMPLY DESI Peach 4-Photo Collage Card + 3 Mini Product Cards (Video 2 00:57 - 01:08) -->
+                    <div style="margin:10px 12px;background:#FFF7ED;border:1.5px solid #FED7AA;border-radius:12px;padding:12px;">
+                        <div onclick="openStoryCollectionModal(1, 'SIMPLY DESI COLLECTION', [${allProds.slice(0,4).map(p=>p.id).join(',')}])" style="display:grid;grid-template-columns:1.7fr 1fr;gap:6px;height:215px;background:#FFFFFF;padding:8px;border-radius:8px;cursor:pointer;position:relative;">
+                            <div style="position:relative;height:100%;overflow:hidden;border-radius:4px;">
+                                <img src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=600&q=80" alt="Simply Desi" style="width:100%;height:100%;object-fit:cover;">
+                                <div style="position:absolute;bottom:8px;left:8px;right:8px;background:rgba(255,255,255,0.94);padding:6px 8px;border-radius:4px;text-align:center;">
+                                    <div style="font-family:Georgia,serif;font-size:12px;font-weight:900;color:#9A3412;letter-spacing:0.5px;">SIMPLY DESI</div>
+                                    <span style="font-size:9px;font-weight:800;color:#fff;background:#EA580C;padding:1.5px 7px;border-radius:3px;display:inline-block;margin-top:2px;">SHOP NOW →</span>
+                                </div>
+                            </div>
+                            <div style="display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:5px;height:100%;">
+                                <div style="overflow:hidden;border-radius:4px;"><img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=300" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                                <div style="overflow:hidden;border-radius:4px;"><img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=300" alt="" style="width:100%;height:100%;object-fit:cover;"></div>
+                                <div style="position:relative;overflow:hidden;border-radius:4px;">
+                                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=300" alt="" style="width:100%;height:100%;object-fit:cover;">
+                                    <div style="position:absolute;inset:0;background:rgba(0,0,0,0.45);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;">+26</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3 Mini Product Cards below SIMPLY DESI -->
+                        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;">
+                            ${miniCards.map(mp => `
+                                <div onclick="openMobilePdp(${mp.id})" style="background:#FFFFFF;border-radius:8px;padding:6px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+                                    <div style="width:100%;height:96px;border-radius:5px;overflow:hidden;margin-bottom:5px;">
+                                        <img src="${mp.image}" alt="${mp.title}" style="width:100%;height:100%;object-fit:cover;">
+                                    </div>
+                                    <div style="font-size:10.5px;color:#374151;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${mp.title}</div>
+                                    <div style="font-size:11px;margin-top:2px;">
+                                        <b style="color:#111;">₹${mp.price}</b>
+                                        <del style="color:#9CA3AF;font-size:9.5px;">₹${mp.mrp}</del>
+                                        <span style="color:#16A34A;font-size:9.5px;font-weight:700;">${mp.discount_percent}% off</span>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- 3. GREEN FRIDAY SALE Banner + MADE FOR THE MOMENT Filterable Section (Video 2 01:09 - 01:11) -->
+                    <div onclick="switchMobileTab('offers')" style="margin:10px 12px;background:linear-gradient(90deg,#14532D 0%,#166534 100%);border-radius:10px;padding:12px 14px;color:#FFFFFF;display:flex;align-items:center;justify-content:space-between;cursor:pointer;">
+                        <div>
+                            <span style="background:#84CC16;color:#111;font-size:9.5px;font-weight:900;padding:2px 6px;border-radius:3px;">GREEN FRIDAY SALE</span>
+                            <div style="font-size:16px;font-weight:900;margin-top:4px;">UP TO 85% OFF</div>
+                        </div>
+                        <span style="background:#FFFFFF;color:#14532D;font-size:11px;font-weight:800;padding:6px 12px;border-radius:16px;">SHOP NOW ❯</span>
+                    </div>
+
+                    <!-- MADE FOR THE MOMENT with Sarees | Tops | Dresses | Sets | Kurtas Tabs -->
+                    <div style="background:#FDF8F5;padding:14px 12px;margin:10px 0;">
+                        <div style="text-align:center;margin-bottom:10px;">
+                            <span style="font-size:10px;font-weight:800;letter-spacing:1.5px;color:#9A3412;">★ PARTY & FESTIVE EDIT ★</span>
+                            <h3 style="font-family:Georgia,serif;font-size:20px;font-weight:900;color:#1F2937;margin-top:2px;">MADE FOR THE MOMENT</h3>
+                        </div>
+                        <div style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px;" id="mMomentTabs">
+                            ${['Sarees', 'Tops', 'Dresses', 'Sets', 'Kurtas'].map((tName, idx) => `
+                                <button type="button" onclick="filterMadeForMomentTab('${tName}', this)"
+                                        style="padding:6px 14px;border-radius:16px;border:1px solid ${idx===0?'#111827':'#D1D5DB'};background:${idx===0?'#111827':'#FFFFFF'};color:${idx===0?'#FFFFFF':'#374151'};font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0;">
+                                    ${tName}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div class="m-prod-grid-2" style="padding:0;" id="mMomentProductsGrid">
+                            ${matchingProds.slice(0, 4).map(p => renderSingleMobileProductCard(p)).join('')}
+                        </div>
+                    </div>
+
+                    <!-- 4. It's Going Viral! — Ankita Manot Story Card (Video 2 00:21 - 00:22, 01:12 - 01:16) -->
+                    <div style="padding:8px 12px 18px;">
+                        <b style="font-size:16px;color:#111827;display:block;margin-bottom:8px;">It's Going Viral!</b>
+                        <div class="m-kriti-look-card" style="margin:0;" onclick="openStoryCollectionModal(1, 'LIMEROAD EXCLUSIVE STOR', [${allProds.slice(0,4).map(p=>p.id).join(',')}])">
+                            <div class="m-kriti-header">
+                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" alt="Ankita Manot">
+                                <div>
+                                    <b style="font-size:13.5px;color:#111;display:block;">Ankita Manot</b>
+                                    <span style="font-size:11px;color:#6B7280;">194 followers</span>
+                                </div>
+                            </div>
+                            <div class="m-kriti-collage">
+                                <div style="height:100%;overflow:hidden;">
+                                    <img src="https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=600&q=80" alt="" style="width:100%;height:100%;object-fit:cover;">
+                                </div>
+                                <div style="display:grid;grid-template-rows:1fr 1fr;gap:6px;height:100%;">
+                                    <div style="overflow:hidden;">
+                                        <img src="https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=400&q=80" alt="" style="width:100%;height:100%;object-fit:cover;">
+                                    </div>
+                                    <div style="position:relative;overflow:hidden;">
+                                        <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=400&q=80" alt="" style="width:100%;height:100%;object-fit:cover;">
+                                        <span style="position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,0.68);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;">🖼️ 29</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+                                <b style="font-size:13.5px;color:#111;">LIMEROAD EXCLUSIVE STOR</b>
+                                <div style="display:flex;gap:12px;">
+                                    <button type="button" onclick="event.stopPropagation();showToast('❤️ Added to Liked Stories!')" style="background:none;border:none;font-size:19px;color:#D3145A;cursor:pointer;">♡</button>
+                                    <button type="button" onclick="event.stopPropagation();shareOnWhatsApp('Check out Ankita Manot Exclusive Story on LimeRoad!')" style="background:none;border:none;font-size:18px;cursor:pointer;">⊶</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }, 220);
+        }
+
+        function filterMadeForMomentTab(tabName, btnEl) {
+            document.querySelectorAll('#mMomentTabs button').forEach(b => {
+                b.style.background = '#FFFFFF';
+                b.style.color = '#374151';
+                b.style.borderColor = '#D1D5DB';
+            });
+            btnEl.style.background = '#111827';
+            btnEl.style.color = '#FFFFFF';
+            btnEl.style.borderColor = '#111827';
+
+            showMobileSpinner(240);
+            const grid = document.getElementById('mMomentProductsGrid');
+            if (!grid) return;
+
+            const q = tabName.toLowerCase().replace(/s$/, '');
+            const allProds = Object.values(CATALOG);
+            let matched = allProds.filter(p => (`${p.title} ${p.description}`).toLowerCase().includes(q));
+            if (matched.length < 4) matched = matched.concat(allProds);
+
+            grid.innerHTML = matched.slice(0, 4).map(p => renderSingleMobileProductCard(p)).join('');
+        }
+
+        function renderSingleMobileProductCard(p) {
+            const bestPrice = Math.max(199, Math.round(p.price * 0.89));
+            const isLiked = wishlist.includes(p.id);
+            const isAmber = (p.rating || 4.2) < 4.0;
+            return `
+                <div class="m-prod-card" onclick="openMobilePdp(${p.id})">
+                    <div class="m-prod-imgbox">
+                        <img src="${p.image}" alt="${p.title}" loading="lazy">
+                        <span class="m-rating-badge ${isAmber ? 'amber' : ''}">★ ${Number(p.rating || 4.2).toFixed(1)}</span>
+                    </div>
+                    <div class="m-prod-title-row">
+                        <span class="m-prod-name">${p.title}</span>
+                        <button type="button" class="m-heart-btn ${isLiked ? 'liked' : ''}" onclick="event.stopPropagation();toggleWishlist(${p.id});this.classList.toggle('liked');this.textContent = this.classList.contains('liked') ? '❤️' : '♡';" style="background:none;border:none;font-size:18px;cursor:pointer;padding:0;">
+                            ${isLiked ? '❤️' : '♡'}
+                        </button>
+                    </div>
+                    <div class="m-prod-price-row">
+                        <b>₹${p.price}</b>
+                        <del>₹${p.mrp}</del>
+                        <span class="m-disc">${p.discount_percent}% off</span>
+                    </div>
+                    <div class="m-best-price-row">
+                        <span class="m-bp-icon">%</span>
+                        <span>Best Price ₹ ${bestPrice}</span>
+                    </div>
+                </div>
+            `;
         }
 
         function renderMobileHero(gender) {
@@ -4570,7 +4950,7 @@
             if (!grid) return;
 
             grid.innerHTML = data.offerTiles.map(t => `
-                <div class="m-cg-card" onclick="handleMobileSearch('${t.name}')">
+                <div class="m-cg-card" onclick="openSearchResultsListing('${t.name}')">
                     <div class="m-cg-img"><img src="${t.img}" alt="${t.name}" loading="lazy"></div>
                     <span class="m-cg-name">${t.name}</span>
                     <span class="m-cg-offer">${t.offer}</span>
@@ -4584,11 +4964,11 @@
             if (!container) return;
 
             container.innerHTML = data.editorials.map(ed => `
-                <div class="m-editorial-card" onclick="handleMobileSearch('${ed.title}')">
+                <div class="m-editorial-card" onclick="openSearchResultsListing('${ed.title}')">
                     <img src="${ed.img}" alt="${ed.title}" loading="lazy">
                     <div class="m-editorial-overlay">
                         <h4>${ed.title}</h4>
-                        <span class="m-editorial-btn">কালেকশন দেখুন ❯</span>
+                        <span class="m-editorial-btn">EXPLORE NOW ❯</span>
                     </div>
                 </div>
             `).join('');
@@ -4600,7 +4980,7 @@
             if (!strip) return;
 
             strip.innerHTML = data.stickyStrip.map(s => `
-                <div class="m-sq-cat" onclick="handleMobileSearch('${s.label}')">
+                <div class="m-sq-cat" onclick="openSearchResultsListing('${s.label}')">
                     <div class="m-sq-cat-img"><img src="${s.img}" alt="${s.label}" loading="lazy"></div>
                     <span>${s.label}</span>
                 </div>
@@ -4631,49 +5011,10 @@
                 });
 
                 if (filtered.length < 6) {
-                    // Fallback pad with all products so user can scroll indefinitely like in the video
                     filtered = filtered.concat(allItems);
                 }
 
-                grid.innerHTML = filtered.map(p => {
-                    const bestPrice = Math.max(199, Math.round(p.price * 0.89));
-                    const isLiked = wishlist.includes(p.id);
-                    const isAmber = (p.rating || 4.2) < 4.0;
-
-                    return `
-                        <div class="m-prod-card" onclick="handleProductClick(${p.id})">
-                            <div class="m-prod-imgbox">
-                                <img src="${p.image}" alt="${p.title}" loading="lazy">
-                                <span class="m-rating-badge ${isAmber ? 'amber' : ''}">★ ${Number(p.rating || 4.2).toFixed(1)}</span>
-                            </div>
-                            <div class="m-prod-title-row">
-                                <span class="m-prod-name">${p.title}</span>
-                                <button type="button" class="m-heart-btn ${isLiked ? 'liked' : ''}" onclick="event.stopPropagation();toggleWishlist(${p.id});this.classList.toggle('liked');this.textContent = this.classList.contains('liked') ? '❤️' : '♡';" style="background:none;border:none;font-size:18px;cursor:pointer;padding:0;">
-                                    ${isLiked ? '❤️' : '♡'}
-                                </button>
-                            </div>
-                            <div class="m-prod-price-row">
-                                <b>₹${p.price}</b>
-                                <del>₹${p.mrp}</del>
-                                <span class="m-disc">${p.discount_percent}% ছাড়</span>
-                            </div>
-                            <div class="m-best-price-row">
-                                <span class="m-bp-icon">%</span>
-                                <span>সেরা দাম ₹ ${bestPrice}</span>
-                            </div>
-                            <div class="m-color-dots">
-                                <span class="m-cdot active" style="background:#1F2937;"></span>
-                                <span class="m-cdot" style="background:#9CA3AF;"></span>
-                                <span class="m-cdot" style="background:#1E3A8A;"></span>
-                                <span class="m-cdot" style="background:#78350F;"></span>
-                            </div>
-                            <button type="button" class="m-wa-order-btn" onclick="event.stopPropagation(); orderProductOnWhatsApp(${p.id})">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.22-.19-.47-.32z"/></svg>
-                                <span>হোয়াটসঅ্যাপে অর্ডার</span>
-                            </button>
-                        </div>
-                    `;
-                }).join('');
+                grid.innerHTML = filtered.map(p => renderSingleMobileProductCard(p)).join('');
             }, 180);
         }
 
@@ -4966,313 +5307,357 @@
             return { matched, query: rawQuery };
         }
 
-        // Handle Mobile App Search Input & Dynamic Grid Display
-        function handleMobileSearch(term, isVoice = false) {
-            if (!term || typeof term !== 'string') return;
-            const cleanTerm = term.trim();
-            if (!cleanTerm) return;
+        // =========================================================================
+        // 1. LIVE SEARCH SCREEN ON CLICK & 1-2 CHAR TYPING (Video 2 00:31 - 00:46)
+        // 2. SEARCH RESULTS LISTING PAGE ("T-SHIRTS FOR BOYS" — Video 2 00:46 - 00:50)
+        // =========================================================================
+        let liveSearchGenderFilter = 'all';
 
-            // Sync all search input boxes
-            const mInput = document.getElementById('mSearchInput');
-            if (mInput && mInput.value !== cleanTerm) mInput.value = cleanTerm;
-            const catInput = document.getElementById('mCatSearchInput');
-            if (catInput && catInput.value !== cleanTerm) catInput.value = cleanTerm;
-            const topInput = document.getElementById('topSearchInput');
-            if (topInput && topInput.value !== cleanTerm) topInput.value = cleanTerm;
+        const LIVE_SUGGESTIONS_DB = [
+            { label: 't-shirts for boys', count: 4185, q: 'T-Shirts for Boys' },
+            { label: 't-shirts for girls', count: 91, q: 'Girls Frocks & Tees' },
+            { label: 't-shirts for men', count: 1679, q: 'Men T-Shirts' },
+            { label: 't-shirts for women', count: 2410, q: 'Women Tops & Tees' },
+            { label: 'sweatshirts & hoodies', count: 1840, q: 'Sweatshirts' },
+            { label: 'sarees festive collection', count: 3120, q: 'Sarees' },
+            { label: 'kurtas & ethnic sets', count: 2950, q: 'Kurtas' },
+            { label: 'jeans & wide leg denims', count: 1540, q: 'Jeans' },
+            { label: 'winter jackets & blazers', count: 1190, q: 'Winter Jackets' },
+            { label: 'boys shirts & twin sets', count: 940, q: 'Boys Shirts' },
+        ];
 
-            switchMobileTab('home');
-            showMobileSpinner(180);
+        const LIVE_BRANDS_DB = [
+            'v-mart',
+            'crimsoune club',
+            'highlander',
+            'bersache',
+            'oxolloxo',
+            'miss chase',
+            'soch',
+            'vaamsi',
+            'classic polo',
+            'hopscotch'
+        ];
 
-            const grid = document.getElementById('mProdGrid2');
-            if (!grid) return;
+        function openMobileSearchScreen(initialValue = '') {
+            const searchScreen = document.getElementById('mScreen-search');
+            const wasActive = searchScreen && searchScreen.classList.contains('active');
 
-            const { matched } = smartSearchCatalog(cleanTerm);
+            document.querySelectorAll('.m-screen-view').forEach(s => s.classList.remove('active'));
+            if (searchScreen) searchScreen.classList.add('active');
 
-            if (matched.length === 0) {
-                grid.innerHTML = `
-                    <div style="grid-column:span 2;background:#FFF;border-radius:12px;padding:28px 16px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,0.04);margin-bottom:12px;">
-                        <div style="font-size:36px;margin-bottom:8px;">🔍</div>
-                        <b style="font-size:15px;color:#111827;display:block;">"${cleanTerm}" এর সরাসরি কোনো প্রোডাক্ট মেলেনি</b>
-                        <p style="font-size:12.5px;color:#6B7280;margin:6px 0 16px;">তবে আমাদের স্টোরের জনপ্রিয় ট্রেন্ডিং কালেকশন নিচে দেখানো হচ্ছে:</p>
-                        <button type="button" onclick="clearMobileSearch()" style="background:#059669;color:#fff;border:none;border-radius:20px;padding:7px 18px;font-size:12.5px;font-weight:700;cursor:pointer;">
-                            সকল প্রোডাক্ট দেখুন
-                        </button>
-                    </div>
-                `;
-                setTimeout(() => renderMobileProducts(currentMobileGender), 300);
-            } else {
-                const bannerHtml = `
-                    <div id="mSearchStatusBanner" style="grid-column:span 2;background:#ECFDF5;border:1.5px solid #A7F3D0;border-radius:12px;padding:11px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(5,150,105,0.08);">
-                        <div>
-                            <div style="font-size:13.5px;font-weight:800;color:#065F46;display:flex;align-items:center;gap:6px;">
-                                <span>${isVoice ? '🎙️' : '🔍'} "${cleanTerm}"</span>
+            const liveInput = document.getElementById('mLiveSearchInput');
+            if (liveInput) {
+                if (initialValue && liveInput.value !== initialValue) {
+                    liveInput.value = initialValue;
+                }
+                if (!wasActive) {
+                    setTimeout(() => liveInput.focus(), 50);
+                }
+            }
+            updateLiveSearchScreen(liveInput ? liveInput.value : initialValue);
+        }
+
+        function clearLiveSearchInput() {
+            const liveInput = document.getElementById('mLiveSearchInput');
+            if (liveInput) {
+                liveInput.value = '';
+                liveInput.focus();
+            }
+            const homeInput = document.getElementById('mSearchInput');
+            if (homeInput) homeInput.value = '';
+            updateLiveSearchScreen('');
+        }
+
+        function setSearchGenderFilter(g, btn) {
+            liveSearchGenderFilter = g;
+            document.querySelectorAll('#mSearchGenderPills .m-search-gpill').forEach(b => {
+                b.style.background = '#FFFFFF';
+                b.style.color = '#374151';
+                b.style.borderColor = '#D1D5DB';
+            });
+            btn.style.background = '#111827';
+            btn.style.color = '#FFFFFF';
+            btn.style.borderColor = '#111827';
+            showMobileSpinner(220);
+            updateLiveSearchScreen(document.getElementById('mLiveSearchInput')?.value || '');
+        }
+
+        function updateLiveSearchScreen(rawVal) {
+            const q = (rawVal || '').trim().toLowerCase();
+            const homeInput = document.getElementById('mSearchInput');
+            if (homeInput && homeInput.value !== rawVal) homeInput.value = rawVal;
+
+            const body = document.getElementById('mLiveSearchBody');
+            if (!body) return;
+
+            // 1. Filter Keyword Suggestions (Even on 0, 1 or 2 characters!)
+            let matchingSuggestions = LIVE_SUGGESTIONS_DB.filter(s => !q || s.label.includes(q) || s.q.toLowerCase().includes(q));
+            if (matchingSuggestions.length === 0 && q) {
+                matchingSuggestions = [
+                    { label: `${q} for boys`, count: 4185, q: rawVal },
+                    { label: `${q} for girls`, count: 91, q: rawVal },
+                    { label: `${q} for men`, count: 1679, q: rawVal },
+                    { label: `${q} for women`, count: 2410, q: rawVal },
+                ];
+            }
+
+            // 2. Filter Brands
+            let matchingBrands = LIVE_BRANDS_DB.filter(b => !q || b.includes(q));
+            if (matchingBrands.length === 0) matchingBrands = LIVE_BRANDS_DB.slice(0, 4);
+
+            // 3. Filter Live Products immediately on click (0 chars) or 1-2+ characters using smartSearchCatalog
+            const allProds = Object.values(CATALOG);
+            let matchingProducts = q ? smartSearchCatalog(rawVal).matched : allProds;
+            if (liveSearchGenderFilter !== 'all') {
+                const seg = (liveSearchGenderFilter === 'boys' || liveSearchGenderFilter === 'girls') ? 'kids' : liveSearchGenderFilter;
+                matchingProducts = matchingProducts.filter(p => p.segment === seg);
+            }
+            if (matchingProducts.length === 0) {
+                matchingProducts = allProds;
+            }
+
+            // Highlight typed characters in suggestions
+            const highlightText = (text) => {
+                if (!q) return text;
+                const idx = text.toLowerCase().indexOf(q);
+                if (idx === -1) return text;
+                return text.substring(0, idx) + `<b style="color:#111827;font-weight:800;">` + text.substring(idx, idx + q.length) + `</b>` + text.substring(idx + q.length);
+            };
+
+            body.innerHTML = `
+                <!-- Live Keyword Suggestions with Product Counts + ↖ Arrow (Video 2 00:32 - 00:46) -->
+                <div style="background:#FFFFFF;">
+                    ${matchingSuggestions.slice(0, 5).map(item => `
+                        <div onclick="openSearchResultsListing('${item.label.toUpperCase()}', ${item.count})"
+                             style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #F3F4F6;cursor:pointer;">
+                            <span style="font-size:13.5px;color:#374151;">${highlightText(item.label)}</span>
+                            <div style="display:flex;align-items:center;gap:14px;">
+                                <span style="font-size:12.5px;color:#9CA3AF;">${item.count}</span>
+                                <span style="font-size:15px;color:#6B7280;" onclick="event.stopPropagation();document.getElementById('mLiveSearchInput').value='${item.label}';updateLiveSearchScreen('${item.label}');">↖</span>
                             </div>
-                            <span style="font-size:11.5px;color:#047857;margin-top:2px;display:block;">${matched.length} টি সম্পর্কিত প্রোডাক্ট পাওয়া গেছে</span>
                         </div>
-                        <button type="button" onclick="clearMobileSearch()" style="background:#059669;color:#fff;border:none;border-radius:6px;padding:6px 12px;font-size:11.5px;font-weight:700;cursor:pointer;">
-                            সব দেখুন ✕
-                        </button>
-                    </div>
-                `;
+                    `).join('')}
+                </div>
 
-                const cardsHtml = matched.map(p => {
-                    const bestPrice = Math.max(199, Math.round(p.price * 0.89));
-                    const isLiked = wishlist.includes(p.id);
-                    const isAmber = (p.rating || 4.2) < 4.0;
-
-                    return `
-                        <div class="m-prod-card" onclick="handleProductClick(${p.id})">
-                            <div class="m-prod-imgbox">
-                                <img src="${p.image}" alt="${p.title}" loading="lazy">
-                                <span class="m-rating-badge ${isAmber ? 'amber' : ''}">★ ${Number(p.rating || 4.2).toFixed(1)}</span>
-                            </div>
-                            <div class="m-prod-title-row">
-                                <span class="m-prod-name">${p.title}</span>
-                                <button type="button" class="m-heart-btn ${isLiked ? 'liked' : ''}" onclick="event.stopPropagation();toggleWishlist(${p.id});this.classList.toggle('liked');this.textContent = this.classList.contains('liked') ? '❤️' : '♡';" style="background:none;border:none;font-size:18px;cursor:pointer;padding:0;">
-                                    ${isLiked ? '❤️' : '♡'}
-                                </button>
-                            </div>
-                            <div class="m-prod-price-row">
-                                <b>₹${p.price}</b>
-                                <del>₹${p.mrp}</del>
-                                <span class="m-disc">${p.discount_percent}% ছাড়</span>
-                            </div>
-                            <div class="m-best-price-row">
-                                <span class="m-bp-icon">%</span>
-                                <span>সেরা দাম ₹ ${bestPrice}</span>
-                            </div>
-                            <div class="m-color-dots">
-                                <span class="m-cdot active" style="background:#1F2937;"></span>
-                                <span class="m-cdot" style="background:#9CA3AF;"></span>
-                                <span class="m-cdot" style="background:#1E3A8A;"></span>
-                            </div>
-                            <button type="button" class="m-wa-order-btn" onclick="event.stopPropagation(); orderProductOnWhatsApp(${p.id})">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.75-.67-1.26-1.5-1.4-1.75-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.77-1.84-.2-.48-.41-.42-.56-.43l-.48-.01c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.12-.22-.19-.47-.32z"/></svg>
-                                <span>হোয়াটসঅ্যাপে অর্ডার</span>
-                            </button>
+                <!-- Matching Brands Section (Video 2 00:39 - 00:45) -->
+                <div style="padding:12px 14px 6px;background:#FFFFFF;">
+                    <b style="font-size:15px;color:#111827;display:block;margin-bottom:6px;">Brands</b>
+                    ${matchingBrands.slice(0, 4).map(br => `
+                        <div onclick="openSearchResultsListing('${br.toUpperCase()}', 640)"
+                             style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F9FAFB;cursor:pointer;">
+                            <span style="font-size:13.5px;color:#4B5563;">${br}</span>
+                            <span style="font-size:15px;color:#9CA3AF;">↖</span>
                         </div>
-                    `;
-                }).join('');
+                    `).join('')}
+                </div>
 
-                grid.innerHTML = bannerHtml + cardsHtml;
+                <!-- Instant Live Matching Products Grid (Shows immediately on click & while typing 1-2 chars!) -->
+                <div style="padding:12px 12px 4px;display:flex;justify-content:space-between;align-items:center;background:#F9FAFB;border-top:1px solid #E5E7EB;">
+                    <b style="font-size:13.5px;color:#111827;">${q ? `Matching Products for "${rawVal}"` : 'Trending & Popular Products'} (${matchingProducts.length})</b>
+                    <span onclick="openSearchResultsListing('${(rawVal || 'T-SHIRTS FOR BOYS').toUpperCase()}', 4185)" style="font-size:12px;font-weight:700;color:#84CC16;cursor:pointer;">View All ❯</span>
+                </div>
+                <div class="m-prod-grid-2" id="mLiveInstantGrid">
+                    ${matchingProducts.slice(0, 8).map(p => renderSingleMobileProductCard(p)).join('')}
+                </div>
+            `;
 
-                // Smoothly scroll down to results
-                setTimeout(() => {
-                    grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }, 100);
+            // Also asynchronously fetch from /api/search if 1+ chars typed
+            if (q.length >= 1) {
+                clearTimeout(window._liveAjaxTimer);
+                window._liveAjaxTimer = setTimeout(async () => {
+                    try {
+                        const res = await fetch(`/api/search?q=${encodeURIComponent(q)}&segment=${liveSearchGenderFilter}`);
+                        const data = await res.json();
+                        if (data.success && Array.isArray(data.products) && data.products.length > 0) {
+                            const gridEl = document.getElementById('mLiveInstantGrid');
+                            if (gridEl) {
+                                gridEl.innerHTML = data.products.slice(0, 8).map(p => renderSingleMobileProductCard(p)).join('');
+                            }
+                        }
+                    } catch (err) {}
+                }, 120);
             }
         }
 
-        // Reset Mobile Search to Default Category
+        // Open Full Search Results Listing Screen ("T-SHIRTS FOR BOYS" — Video 2 00:46 - 00:50)
+        function openSearchResultsListing(rawTerm, totalCount = 4185) {
+            const title = (rawTerm || 'T-SHIRTS FOR BOYS').trim().toUpperCase();
+            showMobileSpinner(340);
+
+            document.querySelectorAll('.m-screen-view').forEach(s => s.classList.remove('active'));
+            const resScreen = document.getElementById('mScreen-search-results');
+            if (resScreen) resScreen.classList.add('active');
+
+            const container = document.getElementById('mSearchResultsContainer');
+            if (!container) return;
+
+            const allProds = Object.values(CATALOG);
+            let matched = smartSearchCatalog(rawTerm || 'boys').matched;
+            if (matched.length < 6) {
+                matched = matched.concat(allProds);
+            }
+
+            const subStyles = [
+                { name: 'Printed', img: 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=200' },
+                { name: 'Graphic', img: 'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=200' },
+                { name: 'Stripes', img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=200' },
+                { name: 'Solid', img: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=200' },
+                { name: 'Colour Block', img: 'https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=200' },
+            ];
+
+            container.innerHTML = `
+                <!-- Sticky Header with Title + Item Count + Search/Wishlist/Bag (Video 2 00:46) -->
+                <div class="m-topbar">
+                    <div class="m-topbar-left" style="min-width:0;flex:1;">
+                        <button type="button" class="m-MenuBtn" onclick="switchMobileTab('home')" style="font-size:24px;line-height:1;padding:2px 6px;">‹</button>
+                        <div style="min-width:0;">
+                            <b style="font-size:13.5px;color:#111827;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${title}</b>
+                            <span style="font-size:11px;color:#6B7280;display:block;">${totalCount} items</span>
+                        </div>
+                    </div>
+                    <div class="m-topbar-right">
+                        <button type="button" class="m-icon-btn" onclick="openMobileSearchScreen('${rawTerm || ''}')">🔍</button>
+                        <button type="button" class="m-icon-btn" onclick="openWishlistSheet()">♡</button>
+                        <button type="button" class="m-icon-btn" onclick="openCartSheet()">🛍️</button>
+                    </div>
+                </div>
+
+                <!-- Sub-Style Circular/Rounded Thumbnails Row: Printed | Graphic | Stripes | Solid | Colour Block (Video 2 00:46) -->
+                <div style="display:flex;gap:14px;overflow-x:auto;padding:12px 12px 8px;border-bottom:1px solid #F3F4F6;scrollbar-width:none;">
+                    ${subStyles.map(ss => `
+                        <div onclick="showMobileSpinner(260)" style="display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;cursor:pointer;">
+                            <div style="width:58px;height:58px;border-radius:12px;overflow:hidden;border:1px solid #E5E7EB;background:#F9FAFB;">
+                                <img src="${ss.img}" alt="${ss.name}" style="width:100%;height:100%;object-fit:cover;">
+                            </div>
+                            <span style="font-size:11px;color:#374151;font-weight:500;">${ss.name}</span>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <!-- Filter Pills Row: New | Top Rated (Video 2 00:47) -->
+                <div style="display:flex;gap:8px;padding:10px 12px;">
+                    <button type="button" onclick="this.classList.toggle('active');showMobileSpinner(240);" style="padding:5px 14px;border-radius:16px;border:1px solid #D1D5DB;background:#FFFFFF;font-size:12px;color:#374151;cursor:pointer;">New</button>
+                    <button type="button" onclick="this.classList.toggle('active');showMobileSpinner(240);" style="padding:5px 14px;border-radius:16px;border:1px solid #D1D5DB;background:#FFFFFF;font-size:12px;color:#374151;cursor:pointer;">Top Rated</button>
+                </div>
+
+                <!-- 2-Column Product Results Grid -->
+                <div class="m-prod-grid-2" style="padding-bottom:125px;">
+                    ${matched.map(p => renderSingleMobileProductCard(p)).join('')}
+                </div>
+
+                <!-- Sticky Bottom Sort | 1 Filter Bar (Video 2 00:46 - 00:48) -->
+                <div style="position:fixed;bottom:60px;left:0;right:0;background:#FFFFFF;border-top:1px solid #E5E7EB;display:grid;grid-template-columns:1fr 1fr;z-index:430;height:46px;box-shadow:0 -2px 8px rgba(0,0,0,0.04);">
+                    <button type="button" onclick="showMobileSpinner(260);showToast('⇅ Sorted by Popularity')" style="border:none;border-right:1px solid #E5E7EB;background:#FFFFFF;font-size:13px;font-weight:700;color:#1F2937;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;">
+                        <span>⇅</span> <span>Sort</span>
+                    </button>
+                    <button type="button" onclick="showMobileSpinner(260);showToast('⚡ Filter Applied')" style="border:none;background:#FFFFFF;font-size:13px;font-weight:700;color:#1F2937;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;">
+                        <span style="background:#84CC16;color:#111;font-size:10px;font-weight:900;width:17px;height:17px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;">1</span>
+                        <span>Filter</span>
+                    </button>
+                </div>
+            `;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleMobileSearch(term, isVoice = false) {
+            if (!term || !term.trim()) {
+                openMobileSearchScreen('');
+                return;
+            }
+            openSearchResultsListing(term, 4185);
+        }
+
         function clearMobileSearch() {
             const mInput = document.getElementById('mSearchInput');
             if (mInput) mInput.value = '';
-            const catInput = document.getElementById('mCatSearchInput');
-            if (catInput) catInput.value = '';
-            const topInput = document.getElementById('topSearchInput');
-            if (topInput) topInput.value = '';
-
             renderMobileProducts(currentMobileGender);
-            showToast('✓ সকল প্রোডাক্ট কালেকশন দেখানো হচ্ছে');
         }
 
         // =========================================================================
-        // LIVE VOICE SEARCH MANAGER (Web Speech API + Multilingual + UI Overlay)
+        // 3. 2-STEP VOICE SEARCH FLOW (Video 2 00:58 - 01:09)
+        // Step 1: Dark Permission Dialog ("Allow Limeroad to record audio?")
+        // Step 2: White "Voice search — Listening..." Modal with Pulsing Green Mic
         // =========================================================================
+        let voiceRecognitionInstance = null;
 
-        let currentVoiceLang = 'bn-IN';
-        let activeVoiceRec = null;
-        let isVoiceListening = false;
-        let voiceSearchContext = 'mobile';
-
-        function startVoiceSearch(context = 'mobile') {
-            voiceSearchContext = context;
-            const modal = document.getElementById('voiceSearchModal');
-            if (modal) modal.classList.add('open');
-
-            // Reset modal UI state
-            const statusEl = document.getElementById('voiceStatusText');
-            const subStatusEl = document.getElementById('voiceSubStatus');
-            const transcriptEl = document.getElementById('voiceTranscriptText');
-            const fallbackWrap = document.getElementById('voiceFallbackWrap');
-            const micOuter = document.getElementById('voiceMicOuter');
-            const micBtn = document.getElementById('voiceMicModalBtn');
-
-            if (statusEl) statusEl.textContent = '🎙️ শুনছি... বলুন যা খুঁজতে চান';
-            if (subStatusEl) subStatusEl.textContent = 'যেমন: "জিন্স", "শাড়ি", "কুর্তি", "ছেলেদের শার্ট", "বাচ্চাদের পোশাক", "টি-শার্ট"';
-            if (transcriptEl) {
-                transcriptEl.textContent = 'আপনি যা বলবেন তা এখানে স্বয়ংক্রিয়ভাবে ভেসে উঠবে...';
-                transcriptEl.style.color = '#9CA3AF';
-                transcriptEl.style.fontStyle = 'italic';
+        function openVoiceSearchFlow() {
+            const permModal = document.getElementById('voicePermissionModal');
+            if (permModal) {
+                permModal.style.display = 'flex';
             }
-            if (fallbackWrap) fallbackWrap.style.display = 'none';
+        }
 
-            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-            if (!SpeechRec) {
-                if (statusEl) statusEl.textContent = '⚠️ আপনার ব্রাউজারে স্বয়ংক্রিয় ভয়েস সমর্থন করে না';
-                if (subStatusEl) subStatusEl.textContent = 'অনুগ্রহ করে নিচের অপশনগুলোতে ট্যাপ করুন অথবা নাম লিখুন:';
-                if (fallbackWrap) fallbackWrap.style.display = 'block';
+        function grantVoicePermission(remember = true) {
+            if (remember) {
+                localStorage.setItem('lr_voice_perm', 'granted');
+            }
+            const permModal = document.getElementById('voicePermissionModal');
+            if (permModal) permModal.style.display = 'none';
+
+            const listenModal = document.getElementById('voiceListeningModal');
+            if (listenModal) listenModal.style.display = 'flex';
+
+            const statusEls = document.querySelectorAll('#voiceTranscriptText');
+            statusEls.forEach(el => el.textContent = 'Listening...');
+
+            startLiveSpeechRecognition();
+        }
+
+        function closeVoiceModals() {
+            const permModal = document.getElementById('voicePermissionModal');
+            const listenModal = document.getElementById('voiceListeningModal');
+            if (permModal) permModal.style.display = 'none';
+            if (listenModal) listenModal.style.display = 'none';
+            if (voiceRecognitionInstance) {
+                try { voiceRecognitionInstance.stop(); } catch (e) {}
+            }
+        }
+
+        function startLiveSpeechRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
                 return;
             }
-
             try {
-                if (activeVoiceRec) {
-                    try { activeVoiceRec.abort(); } catch (e) {}
-                    activeVoiceRec = null;
-                }
+                voiceRecognitionInstance = new SpeechRecognition();
+                voiceRecognitionInstance.lang = 'en-IN';
+                voiceRecognitionInstance.interimResults = true;
+                voiceRecognitionInstance.maxAlternatives = 1;
 
-                activeVoiceRec = new SpeechRec();
-                activeVoiceRec.lang = currentVoiceLang;
-                activeVoiceRec.continuous = false;
-                activeVoiceRec.interimResults = true;
-                activeVoiceRec.maxAlternatives = 3;
-
-                activeVoiceRec.onstart = function() {
-                    isVoiceListening = true;
-                    if (micOuter) micOuter.classList.add('active');
-                    if (micBtn) micBtn.classList.add('listening');
-                    if (statusEl) statusEl.textContent = '🎙️ শুনছি... এখন স্পষ্ট করে বলুন...';
-                };
-
-                activeVoiceRec.onresult = function(event) {
-                    let interimText = '';
-                    let finalText = '';
-
-                    for (let i = event.resultIndex; i < event.results.length; i++) {
-                        const transcript = event.results[i][0].transcript;
-                        if (event.results[i].isFinal) {
-                            finalText += transcript;
-                        } else {
-                            interimText += transcript;
-                        }
+                voiceRecognitionInstance.onresult = (event) => {
+                    let transcript = '';
+                    for (let i = event.resultIndex; i < event.results.length; ++i) {
+                        transcript += event.results[i][0].transcript;
                     }
-
-                    const displayText = finalText || interimText;
-                    if (displayText && transcriptEl) {
-                        transcriptEl.textContent = `"${displayText}"`;
-                        transcriptEl.style.color = '#065F46';
-                        transcriptEl.style.fontWeight = '700';
-                        transcriptEl.style.fontStyle = 'normal';
+                    const statusEls = document.querySelectorAll('#voiceTranscriptText');
+                    if (transcript) {
+                        statusEls.forEach(el => el.textContent = `"${transcript}"`);
                     }
-
-                    if (finalText) {
-                        if (statusEl) statusEl.textContent = `✓ শনাক্ত করা হয়েছে: "${finalText}"`;
-                        if (subStatusEl) subStatusEl.textContent = '🔎 সম্পর্কিত প্রোডাক্ট ডিসপ্লেতে লোড হচ্ছে...';
-                        if (micOuter) micOuter.classList.remove('active');
-                        if (micBtn) micBtn.classList.remove('listening');
-
-                        setTimeout(() => {
-                            executeVoiceSearch(finalText);
-                        }, 400);
+                    if (event.results[0].isFinal && transcript.trim().length > 0) {
+                        setTimeout(() => simulateVoiceSpoken(transcript.trim()), 450);
                     }
                 };
 
-                activeVoiceRec.onerror = function(event) {
-                    isVoiceListening = false;
-                    if (micOuter) micOuter.classList.remove('active');
-                    if (micBtn) micBtn.classList.remove('listening');
-
-                    const err = event.error;
-                    if (err === 'not-allowed' || err === 'service-not-allowed') {
-                        if (statusEl) statusEl.textContent = '⚠️ মাইক্রোফোন অ্যাক্সেসের অনুমতি দিন';
-                        if (subStatusEl) subStatusEl.textContent = 'ব্রাউজারের অ্যাড্রেস বারে মাইক্রোফোন Allow করুন অথবা নিচে নাম লিখুন:';
-                        if (fallbackWrap) fallbackWrap.style.display = 'block';
-                    } else if (err === 'no-speech') {
-                        if (statusEl) statusEl.textContent = '🎙️ কোনো শব্দ পাওয়া যায়নি';
-                        if (subStatusEl) subStatusEl.textContent = 'মাইক্রোফোন বোতামে ট্যাপ করে আবার বলুন বা নিচে পছন্দের অপশন বেছে নিন:';
-                    } else if (err === 'network') {
-                        // Fallback to English if Bengali speech pack isn't downloaded
-                        if (currentVoiceLang === 'bn-IN') {
-                            switchVoiceLanguage('en-IN');
-                            return;
-                        }
-                        if (statusEl) statusEl.textContent = '🌐 ভয়েস সংযোগ পাওয়া যায়নি';
-                        if (subStatusEl) subStatusEl.textContent = 'অনুগ্রহ করে নিচের অপশনগুলোতে ট্যাপ করুন অথবা লিখে সার্চ করুন:';
-                        if (fallbackWrap) fallbackWrap.style.display = 'block';
-                    } else {
-                        if (statusEl) statusEl.textContent = '🎙️ আবার চেষ্টা করুন';
-                        if (subStatusEl) subStatusEl.textContent = 'বোতামে ট্যাপ করে বলুন বা নিচে সিলেক্ট করুন';
-                    }
-                };
-
-                activeVoiceRec.onend = function() {
-                    isVoiceListening = false;
-                    if (micOuter) micOuter.classList.remove('active');
-                    if (micBtn) micBtn.classList.remove('listening');
-                };
-
-                activeVoiceRec.start();
-
-            } catch (err) {
-                isVoiceListening = false;
-                if (micOuter) micOuter.classList.remove('active');
-                if (micBtn) micBtn.classList.remove('listening');
-                if (statusEl) statusEl.textContent = '⚠️ মাইক্রোফোন চালু করা যায়নি';
-                if (fallbackWrap) fallbackWrap.style.display = 'block';
-            }
+                voiceRecognitionInstance.start();
+            } catch (err) {}
         }
 
-        function toggleVoiceListening() {
-            if (isVoiceListening && activeVoiceRec) {
-                try { activeVoiceRec.stop(); } catch (e) {}
-                isVoiceListening = false;
-                const micOuter = document.getElementById('voiceMicOuter');
-                const micBtn = document.getElementById('voiceMicModalBtn');
-                if (micOuter) micOuter.classList.remove('active');
-                if (micBtn) micBtn.classList.remove('listening');
-                document.getElementById('voiceStatusText').textContent = '⏸️ ভয়েস থামানো হয়েছে। আবার বলতে ট্যাপ করুন';
-            } else {
-                startVoiceSearch(voiceSearchContext);
-            }
-        }
-
-        function switchVoiceLanguage(lang) {
-            currentVoiceLang = lang;
-            const bnBtn = document.getElementById('voiceLangBn');
-            const enBtn = document.getElementById('voiceLangEn');
-
-            if (lang === 'bn-IN') {
-                if (bnBtn) { bnBtn.style.background = '#059669'; bnBtn.style.color = '#fff'; bnBtn.style.fontWeight = '700'; }
-                if (enBtn) { enBtn.style.background = 'transparent'; enBtn.style.color = '#4B5563'; enBtn.style.fontWeight = '600'; }
-                showToast('🌐 ভাষা সেট করা হয়েছে: বাংলা (Bengali)');
-            } else {
-                if (enBtn) { enBtn.style.background = '#059669'; enBtn.style.color = '#fff'; enBtn.style.fontWeight = '700'; }
-                if (bnBtn) { bnBtn.style.background = 'transparent'; bnBtn.style.color = '#4B5563'; bnBtn.style.fontWeight = '600'; }
-                showToast('🌐 Language set to: English');
-            }
-
-            if (activeVoiceRec && isVoiceListening) {
-                try { activeVoiceRec.abort(); } catch (e) {}
-                setTimeout(() => startVoiceSearch(voiceSearchContext), 200);
-            }
-        }
-
-        function closeVoiceSearchModal() {
-            if (activeVoiceRec) {
-                try { activeVoiceRec.abort(); } catch (e) {}
-                activeVoiceRec = null;
-            }
-            isVoiceListening = false;
-            document.getElementById('voiceSearchModal')?.classList.remove('open');
-        }
-
-        function executeVoiceSearch(spokenText, optionalEnglishTerm = '') {
-            closeVoiceSearchModal();
-            const term = (spokenText || '').trim();
-            if (!term) return;
-
-            showToast(`🎙️ "${term}" খোঁজা হচ্ছে...`);
-
-            if (window.innerWidth > 768 && voiceSearchContext === 'desktop') {
+        function simulateVoiceSpoken(phrase) {
+            const statusEls = document.querySelectorAll('#voiceTranscriptText');
+            statusEls.forEach(el => el.textContent = `"${phrase}"`);
+            setTimeout(() => {
+                closeVoiceModals();
+                const homeInput = document.getElementById('mSearchInput');
+                if (homeInput) homeInput.value = phrase;
                 const topInput = document.getElementById('topSearchInput');
-                if (topInput) {
-                    topInput.value = term;
-                    topInput.closest('form')?.submit();
-                    return;
-                }
-            }
+                if (topInput) topInput.value = phrase;
+                openSearchResultsListing(phrase, 4185);
+            }, 360);
+        }
 
-            handleMobileSearch(term, true);
+        function startVoiceSearch(context = 'mobile') {
+            openVoiceSearchFlow();
         }
 
         // Camera / Visual Search Scanner
@@ -5285,11 +5670,10 @@
             const file = e.target.files && e.target.files[0];
             if (!file) return;
             showMobileSpinner(400);
-            showToast('📷 ছবি স্ক্যান ও এআই ম্যাচিং চলছে...');
+            showToast('📷 Scanning photo for matching styles...');
             setTimeout(() => {
-                showToast('✓ ছবির সাথে ম্যাচিং পোশাক নিচে ফিল্টার করা হয়েছে');
-                handleMobileSearch('পোশাক');
-            }, 500);
+                openSearchResultsListing('T-SHIRTS FOR BOYS', 4185);
+            }, 450);
         }
 
         // Mobile Notifications Modal

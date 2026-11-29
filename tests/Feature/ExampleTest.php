@@ -18,12 +18,18 @@ class ExampleTest extends TestCase
         $response->assertSee('LimeRoad', false);
         $response->assertSee('Ankita Manot', false);
         $response->assertSee('LIMEROAD EXCLUSIVE STOR', false);
+        $response->assertSee('Allow Limeroad to record audio?', false);
+        $response->assertSee('mGTab-my', false);
+        $response->assertSee('mScreen-search-results', false);
 
         foreach (['women', 'men', 'kids', 'home', 'offers', 'all'] as $segment) {
             $this->get('/?segment=' . $segment)->assertStatus(200);
         }
 
-        $this->get('/admin')->assertStatus(200)->assertSee('LimeRoad E-Commerce Control Center');
+        // Verify live search API works for 1-2 character and full queries
+        $this->getJson('/api/search?q=bo')->assertStatus(200)->assertJson(['success' => true]);
+
+        $this->get('/admin')->assertStatus(200)->assertSee('LimeRoad Control Center');
     }
 
     public function test_admin_crud_and_storefront_checkout_work_end_to_end(): void

@@ -171,6 +171,43 @@ class LimeRoadController extends Controller
     }
 
     /**
+     * Live AJAX Search Endpoint: Returns matching keyword suggestions, brands & products
+     */
+    public function liveSearch(Request $request)
+    {
+        $this->ensureDatabaseReady();
+
+        $q = trim((string) $request->query('q', ''));
+        $seg = strtolower(trim((string) $request->query('segment', 'all')));
+
+        $query = Product::with('category');
+
+        if (in_array($seg, ['women', 'men', 'kids', 'home'])) {
+            $query->where('segment', $seg);
+        } elseif (in_array($seg, ['boys', 'girls'])) {
+            $query->where('segment', 'kids');
+        }
+
+        if ($q !== '') {
+            $query->where(function ($sub) use ($q) {
+                $sub->where('title', 'like', "%{$q}%")
+                    ->orWhere('brand', 'like', "%{$q}%")
+                    ->orWhere('description', 'like', "%{$q}%")
+                    ->orWhere('segment', 'like', "%{$q}%");
+            });
+        }
+
+        $products = $query->orderByDesc('is_trending')->take(24)->get();
+
+        return response()->json([
+            'success' => true,
+            'query' => $q,
+            'count' => $products->count(),
+            'products' => $products,
+        ]);
+    }
+
+    /**
      * Expand Bengali voice/text keywords into synonyms & English database terms
      */
     protected function expandSearchTerms(string $search): array

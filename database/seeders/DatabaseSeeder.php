@@ -18,78 +18,74 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $settings = [
-            'site_name' => 'MDX Fashion',
-            'site_sub_badge' => 'এক্সক্লুসিভ স্টোর',
-            'site_tagline' => 'আপনার পছন্দের বিশ্বস্ত অনলাইন ফ্যাশন শপ',
-            'primary_color' => '#111827',
-            'accent_color' => '#D4AF37',
-            'bg_color' => '#F9FAFB',
-            'promo_bar_enabled' => '1',
-            'promo_bar_text' => '১৫% অতিরিক্ত ছাড় - কুপন কোড: MDX15 | ক্যাশ অন ডেলিভারি সহজলভ্য',
-            'promo_bar_code' => 'MDX15',
-            'free_shipping_threshold' => '299',
-            'delivery_charge' => '0',
+            'site_name' => 'LimeRoad',
+            'site_sub_badge' => 'BY V-MART',
+            'site_tagline' => 'India\'s #1 Scrapbook & Fashion Discovery Destination',
+            'primary_color' => '#D3145A',
+            'accent_color' => '#84CC16',
+            'bg_color' => '#EEEEEE',
+            'promo_bar_enabled' => '0',
+            'promo_bar_text' => '15% OFF on prepaid orders | Code: PREPAID15',
+            'promo_bar_code' => 'PREPAID15',
+            'free_shipping_threshold' => '499',
+            'delivery_charge' => '49',
             'support_phone' => '+91 98833 98842',
-            'support_email' => 'ska903138@gmail.com',
+            'support_email' => 'customercare@limeroad.com',
             'whatsapp_number' => '919883398842',
-            'footer_about' => 'MDX Fashion হল আপনার নিজস্ব বিশ্বস্ত ফ্যাশন শপ। শাড়ি, কুর্তি, ড্রেস, পাঞ্জাবি, ছেলেদের ও বাচ্চাদের সেরা কালেকশন এখন হাতের মুঠোয় সহজ ক্যাশ অন ডেলিভারিতে।',
-            'copyright_text' => '© ২০২৬ MDX Fashion. সর্বস্বত্ব সংরক্ষিত।',
-            'apk_download_url' => '/download/MDX_Fashion.apk',
+            'footer_about' => 'LimeRoad is India\'s most loved fashion discovery & social scrapbook shopping destination for Women, Men, Kids & Home.',
+            'copyright_text' => '© 2026 LimeRoad.com (V-Mart Retail Ltd). All Rights Reserved.',
+            'apk_download_url' => '/download/LimeRoad.apk',
         ];
 
         foreach ($settings as $key => $val) {
             SiteSetting::setKey($key, $val);
-            // Call Video Products & Categories Seeder matching exact APK Video
-        $this->call(VideoProductsSeeder::class);
-    }
+        }
 
         // 1. Seed the Exact 14 Circular Bubble Categories from Screenshot 1 & 7 + Men/Kids/Home
         $categoriesData = [
-            ['name' => 'শীতকালীন', 'slug' => 'women-winter', 'segment' => 'women', 'badge' => null, 'sort_order' => 1, 'image' => 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'সোয়েটশার্ট', 'slug' => 'women-sweatshirts', 'segment' => 'women', 'badge' => null, 'sort_order' => 2, 'image' => 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'শাড়ি', 'slug' => 'women-sarees', 'segment' => 'women', 'badge' => null, 'sort_order' => 3, 'image' => 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'এথনিক সেট', 'slug' => 'women-ethnic-sets', 'segment' => 'women', 'badge' => null, 'sort_order' => 4, 'image' => 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'ড্রেস', 'slug' => 'women-dresses', 'segment' => 'women', 'badge' => null, 'sort_order' => 5, 'image' => 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'কুর্তি', 'slug' => 'women-kurtas', 'segment' => 'women', 'badge' => null, 'sort_order' => 6, 'image' => 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'জ্যাকেট', 'slug' => 'women-jackets', 'segment' => 'women', 'badge' => null, 'sort_order' => 7, 'image' => 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'টপস', 'slug' => 'women-tops', 'segment' => 'women', 'badge' => null, 'sort_order' => 8, 'image' => 'https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'কো-অর্ড সেট', 'slug' => 'women-coord-sets', 'segment' => 'women', 'badge' => null, 'sort_order' => 9, 'image' => 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'বটমওয়্যার', 'slug' => 'women-bottoms', 'segment' => 'women', 'badge' => null, 'sort_order' => 10, 'image' => 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'স্যুট', 'slug' => 'women-suits', 'segment' => 'women', 'badge' => null, 'sort_order' => 11, 'image' => 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'নাইটওয়্যার', 'slug' => 'women-lingerie', 'segment' => 'women', 'badge' => null, 'sort_order' => 12, 'image' => 'https://images.unsplash.com/photo-1516762689617-e1cffcef479d?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'জুতো', 'slug' => 'women-footwear', 'segment' => 'women', 'badge' => null, 'sort_order' => 13, 'image' => 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'অন্যান্য', 'slug' => 'women-accessories', 'segment' => 'women', 'badge' => null, 'sort_order' => 14, 'image' => 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'WINTER', 'slug' => 'women-winter', 'segment' => 'women', 'badge' => null, 'sort_order' => 1, 'image' => 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'SWEATSHIRTS', 'slug' => 'women-sweatshirts', 'segment' => 'women', 'badge' => null, 'sort_order' => 2, 'image' => 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'SAREES', 'slug' => 'women-sarees', 'segment' => 'women', 'badge' => null, 'sort_order' => 3, 'image' => 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'ETHNIC SETS', 'slug' => 'women-ethnic-sets', 'segment' => 'women', 'badge' => null, 'sort_order' => 4, 'image' => 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'DRESSES', 'slug' => 'women-dresses', 'segment' => 'women', 'badge' => null, 'sort_order' => 5, 'image' => 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'KURTAS', 'slug' => 'women-kurtas', 'segment' => 'women', 'badge' => null, 'sort_order' => 6, 'image' => 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'JACKETS', 'slug' => 'women-jackets', 'segment' => 'women', 'badge' => null, 'sort_order' => 7, 'image' => 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'TOPS', 'slug' => 'women-tops', 'segment' => 'women', 'badge' => null, 'sort_order' => 8, 'image' => 'https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'CO ORD SETS', 'slug' => 'women-coord-sets', 'segment' => 'women', 'badge' => null, 'sort_order' => 9, 'image' => 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'BOTTOMS', 'slug' => 'women-bottoms', 'segment' => 'women', 'badge' => null, 'sort_order' => 10, 'image' => 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'SUITS', 'slug' => 'women-suits', 'segment' => 'women', 'badge' => null, 'sort_order' => 11, 'image' => 'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'LINGERIE', 'slug' => 'women-lingerie', 'segment' => 'women', 'badge' => null, 'sort_order' => 12, 'image' => 'https://images.unsplash.com/photo-1516762689617-e1cffcef479d?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'FOOTWEAR', 'slug' => 'women-footwear', 'segment' => 'women', 'badge' => null, 'sort_order' => 13, 'image' => 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'ACCESSORIES', 'slug' => 'women-accessories', 'segment' => 'women', 'badge' => null, 'sort_order' => 14, 'image' => 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=240&q=80'],
 
             // MEN
-            ['name' => 'টি-শার্ট', 'slug' => 'men-tshirts', 'segment' => 'men', 'badge' => null, 'sort_order' => 15, 'image' => 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'শার্ট', 'slug' => 'men-shirts', 'segment' => 'men', 'badge' => null, 'sort_order' => 16, 'image' => 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'জিন্স', 'slug' => 'men-jeans', 'segment' => 'men', 'badge' => null, 'sort_order' => 17, 'image' => 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'কুর্তি ও পাঞ্জাবি', 'slug' => 'men-kurtas', 'segment' => 'men', 'badge' => null, 'sort_order' => 18, 'image' => 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'ট্রাউজার', 'slug' => 'men-trousers', 'segment' => 'men', 'badge' => null, 'sort_order' => 19, 'image' => 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'পুরুষদের জুতো', 'slug' => 'men-footwear', 'segment' => 'men', 'badge' => null, 'sort_order' => 20, 'image' => 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'উইন্টার ওয়্যার', 'slug' => 'men-winter', 'segment' => 'men', 'badge' => null, 'sort_order' => 21, 'image' => 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'ঘড়ি ও অ্যাক্সেসরিজ', 'slug' => 'men-watches', 'segment' => 'men', 'badge' => null, 'sort_order' => 22, 'image' => 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'T-SHIRTS', 'slug' => 'men-tshirts', 'segment' => 'men', 'badge' => null, 'sort_order' => 15, 'image' => 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'SHIRTS', 'slug' => 'men-shirts', 'segment' => 'men', 'badge' => null, 'sort_order' => 16, 'image' => 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'JEANS', 'slug' => 'men-jeans', 'segment' => 'men', 'badge' => null, 'sort_order' => 17, 'image' => 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'KURTAS', 'slug' => 'men-kurtas', 'segment' => 'men', 'badge' => null, 'sort_order' => 18, 'image' => 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'TROUSERS', 'slug' => 'men-trousers', 'segment' => 'men', 'badge' => null, 'sort_order' => 19, 'image' => 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'FOOTWEAR', 'slug' => 'men-footwear', 'segment' => 'men', 'badge' => null, 'sort_order' => 20, 'image' => 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'WINTER', 'slug' => 'men-winter', 'segment' => 'men', 'badge' => null, 'sort_order' => 21, 'image' => 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'ACCESSORIES', 'slug' => 'men-watches', 'segment' => 'men', 'badge' => null, 'sort_order' => 22, 'image' => 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=240&q=80'],
 
             // KIDS
-            ['name' => 'মেয়েদের ড্রেস', 'slug' => 'kids-girls-dresses', 'segment' => 'kids', 'badge' => null, 'sort_order' => 23, 'image' => 'https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'ছেলেদের পোশাক সেট', 'slug' => 'kids-boys-sets', 'segment' => 'kids', 'badge' => null, 'sort_order' => 24, 'image' => 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'বাচ্চাদের এথনিক', 'slug' => 'kids-ethnic', 'segment' => 'kids', 'badge' => null, 'sort_order' => 25, 'image' => 'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'বাচ্চাদের জুতো', 'slug' => 'kids-footwear', 'segment' => 'kids', 'badge' => null, 'sort_order' => 26, 'image' => 'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'GIRLS DRESSES', 'slug' => 'kids-girls-dresses', 'segment' => 'kids', 'badge' => null, 'sort_order' => 23, 'image' => 'https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'BOYS SETS', 'slug' => 'kids-boys-sets', 'segment' => 'kids', 'badge' => null, 'sort_order' => 24, 'image' => 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'KIDS ETHNIC', 'slug' => 'kids-ethnic', 'segment' => 'kids', 'badge' => null, 'sort_order' => 25, 'image' => 'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'KIDS FOOTWEAR', 'slug' => 'kids-footwear', 'segment' => 'kids', 'badge' => null, 'sort_order' => 26, 'image' => 'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=240&q=80'],
 
             // HOME
-            ['name' => 'বেডশিট', 'slug' => 'home-bedsheets', 'segment' => 'home', 'badge' => null, 'sort_order' => 27, 'image' => 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'কুশন কভার', 'slug' => 'home-cushions', 'segment' => 'home', 'badge' => null, 'sort_order' => 28, 'image' => 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'ঘর সাজানোর সামগ্রী', 'slug' => 'home-decor', 'segment' => 'home', 'badge' => null, 'sort_order' => 29, 'image' => 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=240&q=80'],
-            ['name' => 'রান্নাঘর সামগ্রী', 'slug' => 'home-kitchen', 'segment' => 'home', 'badge' => null, 'sort_order' => 30, 'image' => 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'BEDSHEETS', 'slug' => 'home-bedsheets', 'segment' => 'home', 'badge' => null, 'sort_order' => 27, 'image' => 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'CUSHIONS', 'slug' => 'home-cushions', 'segment' => 'home', 'badge' => null, 'sort_order' => 28, 'image' => 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'DECOR', 'slug' => 'home-decor', 'segment' => 'home', 'badge' => null, 'sort_order' => 29, 'image' => 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=240&q=80'],
+            ['name' => 'KITCHEN', 'slug' => 'home-kitchen', 'segment' => 'home', 'badge' => null, 'sort_order' => 30, 'image' => 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=240&q=80'],
         ];
 
         $catMap = [];
         foreach ($categoriesData as $cat) {
-            $created = Category::create($cat);
+            $created = Category::updateOrCreate(['slug' => $cat['slug']], $cat);
             $catMap[$cat['slug']] = $created->id;
-            // Call Video Products & Categories Seeder matching exact APK Video
-        $this->call(VideoProductsSeeder::class);
-    }
+        }
 
         // 2. Seed Exact Banners from Screenshot 1 & 7
         $banners = [
@@ -120,10 +116,8 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($banners as $b) {
-            Banner::create($b);
-            // Call Video Products & Categories Seeder matching exact APK Video
-        $this->call(VideoProductsSeeder::class);
-    }
+            Banner::updateOrCreate(['title' => $b['title']], $b);
+        }
 
         // 3. Seed Products with distinct 4-image galleries so EVERY product/story card renders the exact 4-photo collage from the screenshot
         $productsData = [
@@ -535,6 +529,141 @@ class DatabaseSeeder extends Seeder
                 'is_trending' => true,
             ],
             [
+                'category_id' => $catMap['kids-boys-sets'],
+                'title' => 'Boys Printed Long Sleeve Yellow Cotton T-Shirt',
+                'slug' => 'boys-printed-long-sleeve-yellow-tshirt',
+                'brand' => 'Crimsoune Club',
+                'segment' => 'kids',
+                'price' => 329,
+                'mrp' => 549,
+                'discount_percent' => 40,
+                'image' => 'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80',
+                'gallery' => [
+                    'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80',
+                    'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=400&q=80',
+                ],
+                'sizes' => ['2-3 Yrs', '4-5 Yrs', '6-7 Yrs', '8-9 Yrs'],
+                'colors' => ['Sunshine Yellow', 'Sky Blue'],
+                'specs' => ['Fabric' => '100% Pure Cotton', 'Style' => 'Printed Full Sleeve'],
+                'description' => 'Soft graphic printed full-sleeve cotton t-shirt for boys.',
+                'rating' => 3.5,
+                'reviews_count' => 240,
+                'likes_count' => 890,
+                'stock' => 70,
+                'badge' => '+19',
+                'is_trending' => true,
+            ],
+            [
+                'category_id' => $catMap['kids-boys-sets'],
+                'title' => 'Pack Of 2 Multi Colored Graphic Printed Boys T-Shirts',
+                'slug' => 'pack-of-2-multi-colored-graphic-boys-tshirts',
+                'brand' => 'V-Mart',
+                'segment' => 'kids',
+                'price' => 659,
+                'mrp' => 1998,
+                'discount_percent' => 67,
+                'image' => 'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=600&q=80',
+                'gallery' => [
+                    'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=600&q=80',
+                    'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=400&q=80',
+                ],
+                'sizes' => ['4-5 Yrs', '6-7 Yrs', '8-10 Yrs', '10-12 Yrs'],
+                'colors' => ['Olive & Sky Blue', 'Red & Navy'],
+                'specs' => ['Fabric' => 'Bio-Washed Cotton', 'Pack' => 'Pack of 2 Tees'],
+                'description' => 'Value pack of 2 typographic and camo printed cotton t-shirts for boys.',
+                'rating' => 5.0,
+                'reviews_count' => 410,
+                'likes_count' => 1520,
+                'stock' => 85,
+                'badge' => '+24',
+                'is_trending' => true,
+            ],
+            [
+                'category_id' => $catMap['kids-boys-sets'],
+                'title' => 'Orange Cotton Polo Collar Boys T-Shirt',
+                'slug' => 'orange-cotton-polo-collar-boys-tshirt',
+                'brand' => 'BLISS BOYS',
+                'segment' => 'kids',
+                'price' => 400,
+                'mrp' => 550,
+                'discount_percent' => 27,
+                'image' => 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80',
+                'gallery' => [
+                    'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80',
+                    'https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1514989940723-e8e51635b782?auto=format&fit=crop&w=400&q=80',
+                ],
+                'sizes' => ['3-4 Yrs', '5-6 Yrs', '7-8 Yrs'],
+                'colors' => ['Bright Orange', 'Navy'],
+                'specs' => ['Fabric' => 'Pique Cotton'],
+                'description' => 'Smart orange polo t-shirt with embroidered chest motif.',
+                'rating' => 5.0,
+                'reviews_count' => 185,
+                'likes_count' => 670,
+                'stock' => 60,
+                'badge' => '+16',
+                'is_trending' => true,
+            ],
+            [
+                'category_id' => $catMap['women-sarees'],
+                'title' => 'Women Light Blue Printed Art Silk Saree with Unstitched Blouse',
+                'slug' => 'women-light-blue-printed-art-silk-saree',
+                'brand' => 'SOCH',
+                'segment' => 'women',
+                'price' => 409,
+                'mrp' => 1799,
+                'discount_percent' => 77,
+                'image' => 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80',
+                'gallery' => [
+                    'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80',
+                    'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=400&q=80',
+                ],
+                'sizes' => ['Free Size (5.5m + 0.8m Blouse)'],
+                'colors' => ['Sky Blue & Silver', 'Emerald Green', 'Crimson Maroon'],
+                'specs' => ['Fabric' => 'Lightweight Georgette Silk', 'Occasion' => 'Festive & Party'],
+                'description' => 'Graceful printed saree with contrast zari border and matching blouse piece.',
+                'rating' => 5.0,
+                'reviews_count' => 940,
+                'likes_count' => 3150,
+                'stock' => 75,
+                'badge' => '+29',
+                'is_trending' => true,
+            ],
+            [
+                'category_id' => $catMap['women-kurtas'],
+                'title' => 'Women Three Quarter Sleeve Pink Embroidered Straight Kurta Set',
+                'slug' => 'women-three-quarter-sleeve-pink-embroidered-kurta',
+                'brand' => 'Vaamsi',
+                'segment' => 'women',
+                'price' => 589,
+                'mrp' => 699,
+                'discount_percent' => 16,
+                'image' => 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=600&q=80',
+                'gallery' => [
+                    'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=600&q=80',
+                    'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?auto=format&fit=crop&w=400&q=80',
+                    'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=400&q=80',
+                ],
+                'sizes' => ['S', 'M', 'L', 'XL', 'XXL'],
+                'colors' => ['Rose Pink', 'Powder Blue', 'Lilac'],
+                'specs' => ['Fabric' => 'Pure Liva Cotton Rayon', 'Collection' => 'Simply Desi'],
+                'description' => 'Simply Desi signature rose pink thread-embroidered straight kurta with white trousers.',
+                'rating' => 4.5,
+                'reviews_count' => 680,
+                'likes_count' => 2340,
+                'stock' => 90,
+                'badge' => '+26',
+                'is_trending' => true,
+            ],
+            [
                 'category_id' => $catMap['home-bedsheets'],
                 'title' => '300 TC Jaipuri Floral King Size Glace Cotton Bedsheet Set',
                 'slug' => '300-tc-jaipuri-floral-king-bedsheet-set',
@@ -565,19 +694,18 @@ class DatabaseSeeder extends Seeder
 
         $createdProducts = [];
         foreach ($productsData as $p) {
-            $prod = Product::create($p);
+            $prod = Product::updateOrCreate(['slug' => $p['slug']], $p);
             $createdProducts[$p['slug']] = $prod->id;
 
-            Review::create([
-                'product_id' => $prod->id,
-                'reviewer_name' => 'Priya Sharma',
-                'rating' => 5,
-                'comment' => 'Exact same quality and color as shown on LimeRoad!',
-                'verified_buyer' => true,
-            ]);
-            // Call Video Products & Categories Seeder matching exact APK Video
-        $this->call(VideoProductsSeeder::class);
-    }
+            Review::firstOrCreate(
+                ['product_id' => $prod->id, 'reviewer_name' => 'Priya Sharma'],
+                [
+                    'rating' => 5,
+                    'comment' => 'Exact same quality and color as shown on LimeRoad!',
+                    'verified_buyer' => true,
+                ]
+            );
+        }
 
         // 4. Seed 12 "By Ankita Manot / LIMEROAD EXCLUSIVE STOR" 4-Photo Collage Cards matching all rows of the screenshots!
         $ankitaAvatar = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80';
@@ -825,10 +953,8 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($looksData as $look) {
-            Look::create($look);
-            // Call Video Products & Categories Seeder matching exact APK Video
-        $this->call(VideoProductsSeeder::class);
-    }
+            Look::updateOrCreate(['slug' => $look['slug']], $look);
+        }
 
         // 5. Seed Active Coupons
         $coupons = [
@@ -852,15 +978,13 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($coupons as $c) {
-            Coupon::create($c);
-            // Call Video Products & Categories Seeder matching exact APK Video
-        $this->call(VideoProductsSeeder::class);
-    }
+            Coupon::updateOrCreate(['code' => $c['code']], $c);
+        }
 
         // 6. Seed Sample Initial Order
         $p1 = Product::find($createdProducts['blue-ivory-crochet-lace-sleeveless-top']);
         $p2 = Product::find($createdProducts['high-waist-ice-blue-wide-leg-palazzo-jeans']);
-        if ($p1 && $p2) {
+        if ($p1 && $p2 && !Order::where('order_number', 'LR-2026-VIP101')->exists()) {
             $sampleOrder = Order::create([
                 'order_number' => 'LR-2026-VIP101',
                 'customer_name' => 'Ananya Roy',
@@ -905,10 +1029,9 @@ class DatabaseSeeder extends Seeder
                 'mrp' => $p2->mrp,
                 'quantity' => 1,
             ]);
-            // Call Video Products & Categories Seeder matching exact APK Video
-        $this->call(VideoProductsSeeder::class);
-    }
-        // Call Video Products & Categories Seeder matching exact APK Video
+        }
+
+        // Call Video Products & Expanded Catalog Seeder matching exact APK Video
         $this->call(VideoProductsSeeder::class);
         $this->call(LimeRoadExpandedCatalogSeeder::class);
     }
