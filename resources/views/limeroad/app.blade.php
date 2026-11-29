@@ -821,8 +821,13 @@
             .lr-subnav-section,
             .banners-strip-wrap,
             .lr-feed-container,
-            .scroll-top-fab {
+            .scroll-top-fab,
+            .lr-desktop-footer,
+            footer {
                 display: none !important;
+                visibility: hidden !important;
+                height: 0 !important;
+                overflow: hidden !important;
             }
             html, body {
                 background: #FFFFFF !important;
@@ -1989,12 +1994,8 @@
     <header class="lr-top-header">
         <div class="lr-header-container">
             <div class="lr-header-left">
-                <a href="{{ route('home') }}" class="lr-brand-logo" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
-                    <img src="{{ asset('images/logo.png') }}" alt="MDX Fashion" style="height:44px;width:44px;object-fit:cover;border-radius:50%;border:2px solid #D4AF37;box-shadow:0 2px 6px rgba(0,0,0,0.12);">
-                    <div style="display:flex;flex-direction:column;line-height:1.15;">
-                        <span style="font-size:20px;font-weight:900;letter-spacing:0.5px;color:#111827;">MDX <span style="color:#D4AF37;">Fashion</span></span>
-                        <span style="font-size:10px;font-weight:700;color:#854D0E;">অনলাইন ফ্যাশন শপ</span>
-                    </div>
+                <a href="{{ route('home') }}" class="lr-brand-logo" style="display:flex;align-items:center;text-decoration:none;" title="MDX Fashion">
+                    <img src="{{ asset('images/logo.png') }}" alt="MDX Fashion" style="height:56px;width:56px;object-fit:cover;border-radius:50%;border:2px solid #D4AF37;box-shadow:0 2px 8px rgba(0,0,0,0.12);transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
                 </a>
 
                 <nav class="lr-primary-nav" id="primaryMegaNav">
@@ -2616,8 +2617,8 @@
         </div>
     </main>
 
-    <!-- Desktop Footer with Contact, WhatsApp & APK Download -->
-    <footer style="background:#111827;color:#F9FAFB;padding:48px 24px 32px;margin-top:60px;border-top:2px solid #D4AF37;">
+    <!-- Desktop Footer with Contact, WhatsApp & APK Download (Hidden on Mobile) -->
+    <footer class="lr-desktop-footer" style="background:#111827;color:#F9FAFB;padding:48px 24px 32px;margin-top:60px;border-top:2px solid #D4AF37;">
         <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:36px;">
             <div>
                 <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
@@ -2778,18 +2779,11 @@
                     <button type="button" class="m-MenuBtn" onclick="toggleMobileDarkDrawer(true)" aria-label="Menu">
                         <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
                     </button>
-                    <a href="javascript:void(0)" onclick="switchMobileTab('home');switchMobileGender('men')" class="m-logo-stack" style="display:flex;align-items:center;gap:8px;text-decoration:none;">
-                        <img src="{{ asset('images/logo.png') }}" alt="MDX Fashion" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:1.5px solid #D4AF37;">
-                        <div style="display:flex;flex-direction:column;line-height:1.1;">
-                            <span class="m-logo-title" style="font-size:16px;font-weight:900;color:#111827;letter-spacing:0.5px;">MDX <span style="color:#D4AF37;">Fashion</span></span>
-                            <span class="m-logo-sub" style="font-size:9.5px;font-weight:700;color:#854D0E;">অনলাইন ফ্যাশন শপ</span>
-                        </div>
+                    <a href="javascript:void(0)" onclick="switchMobileTab('home');switchMobileGender('men')" class="m-logo-stack" style="display:flex;align-items:center;text-decoration:none;" title="MDX Fashion">
+                        <img src="{{ asset('images/logo.png') }}" alt="MDX Fashion" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #D4AF37;box-shadow:0 2px 6px rgba(0,0,0,0.12);">
                     </a>
                 </div>
                 <div class="m-topbar-right">
-                    <a href="{{ asset('download/MDX_Fashion.apk') }}" download="MDX_Fashion.apk" style="background:#10B981;color:#fff;font-size:10px;font-weight:800;padding:4px 8px;border-radius:12px;text-decoration:none;display:flex;align-items:center;gap:3px;">
-                        📲 APK
-                    </a>
                     <button type="button" class="m-icon-btn" onclick="openWishlistSheet()" title="পছন্দের তালিকা">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                         <span class="m-wish-badge" id="mWishBadge">0</span>
