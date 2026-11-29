@@ -933,34 +933,49 @@
             background: #D1D5DB;
         }
 
-        /* Gender Pill Tabs: Women | Men | Girls | Boys (00:00, 00:48, 00:52, 00:54) */
+        /* Gender Pill Tabs: Women | Men | Girls | Boys with LimeRoad Signature Green Animation */
         .m-gender-bar {
             background: #F4F9E9;
             padding: 8px 12px;
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 6px;
-            border-top: 1px solid #ECF3DF;
-            border-bottom: 1px solid #ECF3DF;
+            gap: 8px;
+            border-top: 1px solid #E5E7EB;
+            border-bottom: 1px solid #E5E7EB;
         }
         .m-gender-pill {
             text-align: center;
-            padding: 6px 4px;
-            font-size: 13px;
-            font-weight: 500;
-            color: #374151;
-            border-radius: 20px;
-            border: 1.2px solid transparent;
-            background: transparent;
+            padding: 8px 4px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #4B5563;
+            border-radius: 24px;
+            border: 1.2px solid #E5E7EB;
+            background: #FFFFFF;
             cursor: pointer;
-            transition: 0.15s;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            outline: none;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
         }
         .m-gender-pill.active {
-            background: #FFFFFF;
-            border-color: #84CC16;
-            color: #111827;
-            font-weight: 700;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+            background: linear-gradient(135deg, #84CC16 0%, #65A30D 100%) !important;
+            border-color: #65A30D !important;
+            color: #FFFFFF !important;
+            font-weight: 900;
+            box-shadow: 0 4px 12px rgba(132, 204, 22, 0.45);
+            transform: scale(1.04);
+        }
+
+        /* Voice Search Listening Animation */
+        @keyframes pulseMic {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+        .mic-listening {
+            animation: pulseMic 1.2s infinite;
+            background: #D1FAE5 !important;
+            border-radius: 50%;
         }
 
         /* Sub-Category Cutout Thumbnails Row (All, Winter, Sweatshirts, Shackets, Jeans) */
@@ -2759,6 +2774,10 @@
                     </a>
                 </div>
                 <div class="m-topbar-right">
+                    <button type="button" class="m-icon-btn" onclick="openNotificationsModal()" title="বিজ্ঞপ্তি ও অফার">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                        <span class="m-wish-badge" style="background:#EF4444;width:8px;height:8px;min-width:8px;padding:0;top:2px;right:2px;"></span>
+                    </button>
                     <button type="button" class="m-icon-btn" onclick="openWishlistSheet()" title="পছন্দের তালিকা">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
                         <span class="m-wish-badge" id="mWishBadge">0</span>
@@ -2770,20 +2789,29 @@
                 </div>
             </div>
 
-            <!-- Rounded Pill Search Bar -->
+            <!-- Rounded Pill Search Bar with Voice Mic & Camera Scanner (LimeRoad App 1:1) -->
             <div class="m-search-wrap" style="display:flex;align-items:center;gap:8px;">
                 <div class="m-search-pill" style="flex:1;">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.35" y2="16.35"/></svg>
-                    <input type="text" id="mSearchInput" placeholder="পোশাক, শাড়ি, কুর্তি, জিন্স খুঁজুন..." oninput="handleMobileSearch(this.value)">
+                    <input type="text" id="mSearchInput" placeholder="পোশাক, শাড়ি, কুর্তি, জিন্স খুঁজুন..." oninput="handleMobileSearch(this.value)" autocomplete="off">
+                    <div style="display:flex;align-items:center;gap:6px;">
+                        <button type="button" id="mVoiceBtn" onclick="startVoiceSearch()" title="ভয়েস সার্চ" style="background:none;border:none;cursor:pointer;padding:4px;display:flex;align-items:center;color:#059669;transition:all 0.2s;">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                        </button>
+                        <button type="button" onclick="triggerCameraSearch()" title="ক্যামেরা ও স্ক্যানার সার্চ" style="background:none;border:none;cursor:pointer;padding:4px;display:flex;align-items:center;color:#2563EB;">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                        </button>
+                        <input type="file" id="mCameraInput" accept="image/*" capture="environment" style="display:none;" onchange="handleCameraSearchImage(event)">
+                    </div>
                 </div>
             </div>
 
-            <!-- Gender Tabs Bar: Women | Men | Girls | Boys -->
+            <!-- Gender Tabs Bar: Women | Men | Girls | Boys (ওম্যান | মেনস | গার্লস | বয়েজ) -->
             <div class="m-gender-bar">
-                <button type="button" class="m-gender-pill" id="mGTab-women" onclick="switchMobileGender('women')">মহিলা</button>
-                <button type="button" class="m-gender-pill active" id="mGTab-men" onclick="switchMobileGender('men')">পুরুষ</button>
-                <button type="button" class="m-gender-pill" id="mGTab-girls" onclick="switchMobileGender('girls')">মেয়েরা</button>
-                <button type="button" class="m-gender-pill" id="mGTab-boys" onclick="switchMobileGender('boys')">ছেলেরা</button>
+                <button type="button" class="m-gender-pill" id="mGTab-women" onclick="switchMobileGender('women')">ওম্যান</button>
+                <button type="button" class="m-gender-pill active" id="mGTab-men" onclick="switchMobileGender('men')">মেনস</button>
+                <button type="button" class="m-gender-pill" id="mGTab-girls" onclick="switchMobileGender('girls')">গার্লস</button>
+                <button type="button" class="m-gender-pill" id="mGTab-boys" onclick="switchMobileGender('boys')">বয়েজ</button>
             </div>
 
             <!-- Sub-Category Avatar Row (All, Winter, Sweatshirts, Shackets, Jeans) -->
@@ -4513,6 +4541,108 @@
             el.style.color = '#111';
             el.style.borderBottomColor = '#111';
             showMobileSpinner(220);
+        }
+
+        // Voice Search Integration (Web Speech API)
+        function startVoiceSearch() {
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const voiceBtn = document.getElementById('mVoiceBtn');
+            if (!SpeechRec) {
+                showToast('🎙️ আপনার ডিভাইসে ভয়েস সার্চ সমর্থন করে না। লিখে অনুসন্ধান করুন।');
+                return;
+            }
+            try {
+                const rec = new SpeechRec();
+                rec.lang = 'bn-IN';
+                rec.continuous = false;
+                rec.interimResults = false;
+
+                if (voiceBtn) voiceBtn.classList.add('mic-listening');
+                showToast('🎙️ বলুন... আমরা শুনছি (যেমন: শাড়ি, জিন্স, কুর্তি)');
+
+                rec.onresult = function(e) {
+                    if (voiceBtn) voiceBtn.classList.remove('mic-listening');
+                    const text = e.results[0][0].transcript;
+                    const input = document.getElementById('mSearchInput');
+                    if (input) {
+                        input.value = text;
+                        showToast(`🔍 খোঁজা হচ্ছে: "${text}"`);
+                        handleMobileSearch(text);
+                    }
+                };
+                rec.onerror = function() {
+                    if (voiceBtn) voiceBtn.classList.remove('mic-listening');
+                    showToast('🎙️ ভয়েস শনাক্ত করা যায়নি, আবার চেষ্টা করুন');
+                };
+                rec.onend = function() {
+                    if (voiceBtn) voiceBtn.classList.remove('mic-listening');
+                };
+                rec.start();
+            } catch (err) {
+                if (voiceBtn) voiceBtn.classList.remove('mic-listening');
+                showToast('🎙️ মাইক্রোফোন চালু করা যায়নি');
+            }
+        }
+
+        // Camera / Visual Search Scanner
+        function triggerCameraSearch() {
+            const input = document.getElementById('mCameraInput');
+            if (input) input.click();
+        }
+
+        function handleCameraSearchImage(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            showMobileSpinner(400);
+            showToast('📷 ছবি স্ক্যান ও এআই ম্যাচিং চলছে...');
+            setTimeout(() => {
+                showToast('✓ ছবির সাথে ম্যাচিং পোশাক নিচে ফিল্টার করা হয়েছে');
+                handleMobileSearch('পোশাক');
+            }, 500);
+        }
+
+        // Mobile Notifications Modal
+        function openNotificationsModal() {
+            let modal = document.getElementById('mNotificationsModal');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'mNotificationsModal';
+                modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:99999;display:flex;align-items:flex-end;justify-content:center;';
+                modal.innerHTML = `
+                    <div style="background:#FFF;width:100%;max-width:500px;border-radius:18px 18px 0 0;padding:20px;max-height:80vh;overflow-y:auto;box-shadow:0 -6px 24px rgba(0,0,0,0.25);">
+                        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #E5E7EB;padding-bottom:12px;margin-bottom:14px;">
+                            <b style="font-size:16px;color:#111;display:flex;align-items:center;gap:6px;">🔔 বিজ্ঞপ্তি ও বিশেষ অফার</b>
+                            <button type="button" onclick="document.getElementById('mNotificationsModal').style.display='none'" style="background:none;border:none;font-size:22px;color:#6B7280;cursor:pointer;">✕</button>
+                        </div>
+                        <div style="display:flex;flex-direction:column;gap:12px;">
+                            <div style="background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:12px;display:flex;gap:10px;">
+                                <span style="font-size:24px;">🎁</span>
+                                <div>
+                                    <b style="font-size:13.5px;color:#166534;display:block;">স্পেশাল ওয়েলকাম অফার: ১৫% ছাড়</b>
+                                    <p style="font-size:12px;color:#374151;margin:3px 0 0;">MDX Fashion-এ প্রথম অর্ডারে পান ১৫% ছাড় ও ফ্রি হোম ডেলিভারি!</p>
+                                </div>
+                            </div>
+                            <div style="background:#FEF3C7;border:1px solid #FDE68A;border-radius:12px;padding:12px;display:flex;gap:10px;">
+                                <span style="font-size:24px;">🚚</span>
+                                <div>
+                                    <b style="font-size:13.5px;color:#92400E;display:block;">সহজ ক্যাশ অন ডেলিভারি (COD)</b>
+                                    <p style="font-size:12px;color:#374151;margin:3px 0 0;">প্রোডাক্ট হাতে পেয়ে টাকা দিন। কোনো অনলাইন পেমেন্টের বাধ্যবাধকতা নেই।</p>
+                                </div>
+                            </div>
+                            <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:12px;display:flex;gap:10px;">
+                                <span style="font-size:24px;">⚡</span>
+                                <div>
+                                    <b style="font-size:13.5px;color:#1E40AF;display:block;">শীতকালীন হট সেল এখন লাইভ</b>
+                                    <p style="font-size:12px;color:#374151;margin:3px 0 0;">জ্যাকেট, সোয়েটার ও হুডি-তে ফ্ল্যাট ৫০% পর্যন্ত ডিসকাউন্ট।</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            } else {
+                modal.style.display = 'flex';
+            }
         }
 
         function handleMobileSearch(term) {

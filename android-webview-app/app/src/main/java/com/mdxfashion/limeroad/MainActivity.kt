@@ -23,7 +23,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var swipeRefresh: SwipeRefreshLayout
 
     companion object {
-        const val LIVE_DOMAIN = "https://your-hostinger-domain.com"
+        const val LIVE_DOMAIN = "https://favored-deepskyblue-goldfinch-02.hostingersite.com/"
     }
 
     @SuppressLint("SetJavaScriptEnabled")
